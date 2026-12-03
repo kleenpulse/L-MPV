@@ -714,7 +714,8 @@ L-MPV/
 ### Требования
 
 - **Git** для клонирования репозитория.
-- **Node.js 22.12+** с npm. Также поддерживается ветка Node.js 20 начиная с 20.19.
+- **Bun 1.4+** для установки пакетов и запуска скриптов.
+- **Node.js 22.12+**, на котором работают Vite и `tsc`. Также поддерживается ветка Node.js 20 начиная с 20.19. npm не используется.
 - **Rust** через [rustup](https://rustup.rs/), стабильный toolchain `stable-x86_64-pc-windows-msvc`.
 - **Microsoft C++ Build Tools** с рабочей нагрузкой «Разработка классических приложений на C++», средствами MSVC x64 и Windows SDK.
 - **Microsoft Edge WebView2 Runtime** для отображения интерфейса.
@@ -728,7 +729,7 @@ git clone https://github.com/Menely/L-MPV.git
 Set-Location L-MPV
 rustup toolchain install stable-x86_64-pc-windows-msvc
 rustup override set stable-x86_64-pc-windows-msvc
-npm ci
+bun install --ignore-scripts
 ```
 
 ### 2. Нативные библиотеки
@@ -750,17 +751,17 @@ bun scripts/fetch-binaries.ts
 ```powershell
 New-Item -ItemType Directory -Force -Path src-tauri/target/debug | Out-Null
 Copy-Item -Path "src-tauri/binaries/*" -Destination "src-tauri/target/debug/" -Force
-npm run tauri -- dev
+bun run tauri dev
 ```
 
-Команда запускает Vite и нативное окно Tauri. Первый запуск включает компиляцию Rust и загрузку зависимостей и может занять несколько минут. `npm run dev` отдельно запускает только веб-интерфейс: воспроизведение через Rust/libmpv в обычном браузере недоступно.
+Команда запускает Vite и нативное окно Tauri. Первый запуск включает компиляцию Rust и загрузку зависимостей и может занять несколько минут. `bun run dev` отдельно запускает только веб-интерфейс: воспроизведение через Rust/libmpv в обычном браузере недоступно.
 
 Для обычного воспроизведения AI-компоненты не нужны. Для апскейлинга загрузите движок в настройках плеера и добавьте совместимую ONNX-модель в папку `models/onnx/` рядом с запущенным `l-mpv.exe`. Производительность зависит от видеокарты и модели.
 
 ### Сборка и запуск release-версии
 
 ```powershell
-npm run build:exe
+bun run build:exe
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 Copy-Item -Path "src-tauri/binaries/*" -Destination "src-tauri/target/release/" -Force
 & "./src-tauri/target/release/l-mpv.exe"
@@ -771,7 +772,7 @@ Copy-Item -Path "src-tauri/binaries/*" -Destination "src-tauri/target/release/" 
 Для создания NSIS-установщика:
 
 ```powershell
-npm run build:bundle
+bun run build:bundle
 ```
 
 Установщик появится в `src-tauri/target/release/bundle/nsis/`. При первой сборке Tauri может загружать инструменты упаковки из сети.
@@ -779,7 +780,7 @@ npm run build:bundle
 ### Проверки перед релизом
 
 ```powershell
-npm run build
+bun run build
 cargo test --manifest-path src-tauri/Cargo.toml --locked
 ```
 
