@@ -1,4 +1,4 @@
-name: "Автоматический релиз L-MPV"
+name: "Автоматический релиз Aura"
 run-name: "Релиз ${{ inputs.version_tag != '' && inputs.version_tag || github.ref_name }}"
 
 on:
@@ -75,8 +75,8 @@ jobs:
         with:
           tauriScript: bun run tauri
           tagName: v__VERSION__
-          releaseName: 'L-MPV v__VERSION__'
-          releaseBody: 'Автоматический релиз медиаплеера L-MPV с поддержкой Real-Time 4K AI Upscaling (DirectML / TensorRT).'
+          releaseName: 'Aura v__VERSION__'
+          releaseBody: 'Aura media player: installer and portable build.'
           releaseDraft: false
           prerelease: false
 
@@ -97,7 +97,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path "Portable-L-MPV/fonts" | Out-Null
           Copy-Item "src/assets/fonts/*" -Destination "Portable-L-MPV/fonts/" -Force
           
-          Copy-Item "src-tauri/target/release/l-mpv.exe" -Destination "Portable-L-MPV/l-mpv.exe" -Force
+          Copy-Item "src-tauri/target/release/Aura.exe" -Destination "Portable-L-MPV/Aura.exe" -Force
           Copy-Item "src-tauri/binaries/libmpv-2.dll" -Destination "Portable-L-MPV/libmpv-2.dll" -Force
           Copy-Item "src-tauri/binaries/ffmpeg.exe" -Destination "Portable-L-MPV/ffmpeg.exe" -Force
           Copy-Item "src-tauri/binaries/mediainfo.dll" -Destination "Portable-L-MPV/mediainfo.dll" -Force
@@ -107,19 +107,19 @@ jobs:
           $includeMediainfo = ("${{ github.event.inputs.include_mediainfo }}" -eq "true")
           $includeLibmpv = ("${{ github.event.inputs.include_libmpv }}" -eq "true")
 
-          # Верификация того, что скомпилированный l-mpv.exe содержит точный BLAKE3-хэш упакованного libmpv-2.dll
+          # Верификация того, что скомпилированный Aura.exe содержит точный BLAKE3-хэш упакованного libmpv-2.dll
           Push-Location src-tauri
           $libmpvJson = & cargo run --release -q --example gen_checksums -- "../Portable-L-MPV/libmpv-2.dll" | Out-String | ConvertFrom-Json
           Pop-Location
           $expectedMpvHash = $libmpvJson.files."libmpv-2.dll"
-          $exeAscii = [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes("Portable-L-MPV/l-mpv.exe"))
+          $exeAscii = [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes("Portable-L-MPV/Aura.exe"))
           if (-not $exeAscii.Contains($expectedMpvHash)) {
-            throw "КРИТИЧЕСКАЯ ОШИБКА ЦЕЛОСТНОСТИ: В скомпилированном l-mpv.exe отсутствует BLAKE3-хэш ($expectedMpvHash) текущего libmpv-2.dll!"
+            throw "КРИТИЧЕСКАЯ ОШИБКА ЦЕЛОСТНОСТИ: В скомпилированном Aura.exe отсутствует BLAKE3-хэш ($expectedMpvHash) текущего libmpv-2.dll!"
           }
-          Write-Host "Проверка целостности пройдена: l-mpv.exe содержит актуальный хэш libmpv-2.dll ($expectedMpvHash)."
+          Write-Host "Проверка целостности пройдена: Aura.exe содержит актуальный хэш libmpv-2.dll ($expectedMpvHash)."
 
           # Формирование списка файлов для манифеста checksums.json и загрузки в релиз
-          $publishAssets = @("Portable-L-MPV/l-mpv.exe")
+          $publishAssets = @("Portable-L-MPV/Aura.exe")
           if ($includeFfmpeg) { $publishAssets += "Portable-L-MPV/ffmpeg.exe" }
           if ($includeMediainfo) { $publishAssets += "Portable-L-MPV/mediainfo.dll" }
           if ($includeLibmpv) { $publishAssets += "Portable-L-MPV/libmpv-2.dll" }
@@ -134,7 +134,7 @@ jobs:
 
           Copy-Item "checksums.json" -Destination "Portable-L-MPV/checksums.json" -Force
 
-          $portableZip = "L-MPV-$tag-portable.zip"
+          $portableZip = "Aura-$tag-portable.zip"
           Write-Host "Создание архива $portableZip..."
           Compress-Archive -Path "Portable-L-MPV/*" -DestinationPath $portableZip -Force
           

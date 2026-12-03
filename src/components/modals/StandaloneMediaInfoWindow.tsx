@@ -432,8 +432,8 @@ export const StandaloneMediaInfoWindow: React.FC = () => {
             </span>
             <span className="mediainfo-standalone__drag-sub">
               {useRussian
-                ? "L-MPV мгновенно сформирует отчёт MediaInfo"
-                : "L-MPV will instantly analyze media container properties"}
+                ? "Aura мгновенно сформирует отчёт MediaInfo"
+                : "Aura will instantly analyze media container properties"}
             </span>
           </div>
         </div>

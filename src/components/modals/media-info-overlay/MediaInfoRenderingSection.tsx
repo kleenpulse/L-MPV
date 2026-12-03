@@ -24,11 +24,11 @@ export const MediaInfoRenderingSection: React.FC<MediaInfoRenderingSectionProps>
   const { dict } = useTranslation();
 
   const cpuText = stats
-    ? `L-MPV: ${stats.cpu_app_percent.toFixed(1)}% | ${dict.mediaInfoModal.pcLabel}: ${stats.cpu_total_percent.toFixed(1)}%`
+    ? `Aura: ${stats.cpu_app_percent.toFixed(1)}% | ${dict.mediaInfoModal.pcLabel}: ${stats.cpu_total_percent.toFixed(1)}%`
     : "—";
 
   const ramText = stats
-    ? `L-MPV: ${formatBytes(stats.ram_app_bytes)} | ${dict.mediaInfoModal.pcLabel}: ${formatBytes(
+    ? `Aura: ${formatBytes(stats.ram_app_bytes)} | ${dict.mediaInfoModal.pcLabel}: ${formatBytes(
         stats.ram_total_used_bytes
       )} / ${formatBytes(stats.ram_total_bytes)}`
     : "—";
@@ -36,12 +36,12 @@ export const MediaInfoRenderingSection: React.FC<MediaInfoRenderingSectionProps>
   const gpuName = stats?.gpu_name || undefined;
   const gpuLoadText =
     stats && stats.gpu_load_available
-      ? `L-MPV: ${stats.gpu_app_percent.toFixed(1)}% | ${dict.mediaInfoModal.pcLabel}: ${stats.gpu_total_percent.toFixed(1)}%`
+      ? `Aura: ${stats.gpu_app_percent.toFixed(1)}% | ${dict.mediaInfoModal.pcLabel}: ${stats.gpu_total_percent.toFixed(1)}%`
       : "—";
   const vramText =
     stats && stats.vram_total_bytes > 0
       ? stats.vram_used_bytes > 0
-        ? `L-MPV: ${formatBytes(stats.vram_used_bytes)} / ${formatBytes(
+        ? `Aura: ${formatBytes(stats.vram_used_bytes)} / ${formatBytes(
             stats.vram_total_bytes
           )}`
         : formatBytes(stats.vram_total_bytes)

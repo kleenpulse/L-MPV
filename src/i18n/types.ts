@@ -469,6 +469,7 @@ export interface TranslationDict {
       panelPlacement: string;
       panelFloating: string;
       panelDocked: string;
+      panelCinema: string;
       controlBarStyleTitle: string;
       timePositionTitle: string;
       timeFormatTitle: string;

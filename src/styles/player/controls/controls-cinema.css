@@ -1,0 +1,621 @@
+/* ─── The "cinema" control style ─────────────────────────────────────────
+   No panel. A scrim at the bottom of the picture, one thin scrub line, one
+   row of round buttons, and a large play button in the middle while paused.
+
+   Controls are white on a black scrim whatever the palette, so they read on
+   any frame; only the scrub fill and its head carry the accent colour.
+   Everything here is scoped to the style, so the other three are untouched. */
+
+.player-controls-wrapper--cinema,
+.cinema-centre {
+  --cinema-ink: 255, 255, 255;
+  --cinema-shade: 0, 0, 0;
+  --cinema-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --cinema-fade: 300ms;
+}
+
+/* ─── Frame ─────────────────────────────────────────────────────────────── */
+
+/* Two classes: the narrow-window rule in responsive.css comes later in the
+   cascade and would otherwise put the side gaps back. */
+.player-controls-wrapper.player-controls-wrapper--cinema {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  transition: opacity var(--cinema-fade) var(--cinema-ease);
+}
+
+.player-controls-wrapper--cinema::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 144px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(var(--cinema-shade), 0.85) 0%,
+    rgba(var(--cinema-shade), 0.35) 50%,
+    rgba(var(--cinema-shade), 0) 100%
+  );
+}
+
+.player-controls-wrapper--cinema.player-controls-wrapper--fullscreen::before {
+  height: 256px;
+}
+
+/* Hiding is a plain fade: nothing slides. */
+.app-container--idle .player-controls-wrapper.player-controls-wrapper--cinema,
+.app-container--hide-controls .player-controls-wrapper.player-controls-wrapper--cinema {
+  opacity: 0;
+  transform: none;
+  pointer-events: none;
+  transition: opacity var(--cinema-fade) var(--cinema-ease);
+}
+
+.player-controls-wrapper--cinema .player-controls,
+.player-controls--cinema {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 16px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 0 !important;
+  box-shadow: none;
+  color: rgb(var(--cinema-ink));
+}
+
+.player-controls--cinema:hover {
+  box-shadow: none;
+}
+
+.player-controls--cinema.player-controls--fullscreen {
+  padding: 0 32px 24px;
+}
+
+.player-controls-wrapper--cinema {
+  --heatmap-controls-gap: 4px;
+  --heatmap-panel-inset: 0px;
+}
+
+/* ─── Scrub line ────────────────────────────────────────────────────────── */
+
+.player-controls--cinema .timeline-row {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.player-controls--cinema .timeline-row--full {
+  gap: 0;
+}
+
+.player-controls--cinema .timeline-row .timeline-col {
+  min-height: 24px;
+}
+
+.player-controls--cinema .timeline-row .timeline-col .timeline,
+.player-controls--cinema .timeline-row .timeline {
+  height: 24px;
+  margin: 0;
+}
+
+.player-controls--cinema .timeline__track {
+  height: 4px;
+  transition: height 150ms var(--ease-smooth);
+}
+
+.player-controls--cinema .timeline:not(.timeline--has-chapters):hover .timeline__track,
+.player-controls--cinema .timeline:not(.timeline--has-chapters).timeline--dragging .timeline__track,
+.player-controls--cinema .timeline:not(.timeline--has-chapters):focus-visible .timeline__track {
+  height: 6px;
+}
+
+.player-controls--cinema .timeline--has-chapters .timeline__segment {
+  height: 4px;
+}
+
+.player-controls--cinema .timeline--has-chapters .timeline__segment--hovered,
+.player-controls--cinema .timeline--has-chapters .timeline__segment:hover,
+.player-controls--cinema .timeline--has-chapters:focus-visible .timeline__segment {
+  height: 6px;
+}
+
+.player-controls--cinema .timeline__segment,
+.player-controls--cinema .timeline__segment-bg,
+.player-controls--cinema .timeline__segment-ghost,
+.player-controls--cinema .timeline__segment-progress {
+  border-radius: 9999px;
+}
+
+.player-controls--cinema .timeline__segment-bg {
+  background: rgba(var(--cinema-ink), 0.25);
+}
+
+.player-controls--cinema .timeline__segment-ghost {
+  background: rgba(var(--cinema-ink), 0.3);
+}
+
+.player-controls--cinema .timeline__segment-progress,
+.player-controls--cinema .timeline:hover .timeline__segment-progress,
+.player-controls--cinema .timeline--dragging .timeline__segment-progress {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.player-controls--cinema .timeline--dragging .timeline__segment-bg {
+  box-shadow: none;
+}
+
+/* The head: a plain dot in the accent with a soft halo, shown while the line is in hand. */
+.player-controls--cinema .timeline__thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border: none;
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 30%, transparent);
+  transition: transform 150ms var(--ease-smooth);
+}
+
+.player-controls--cinema .timeline__thumb::before {
+  display: none;
+}
+
+.player-controls--cinema .timeline:hover .timeline__thumb,
+.player-controls--cinema .timeline:focus-visible .timeline__thumb,
+.player-controls--cinema .timeline--dragging .timeline__thumb,
+.player-controls--cinema .timeline__thumb--dragging {
+  transform: translate(-50%, -50%) scale(1) !important;
+  border: none;
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+.player-controls--cinema .timeline__pulse {
+  display: none;
+}
+
+.player-controls--cinema .timeline:focus-visible {
+  border-radius: 9999px;
+  box-shadow: 0 0 0 2px rgba(var(--cinema-ink), 0.7);
+}
+
+/* The clock beside the line. */
+.player-controls--cinema .time-display {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgba(var(--cinema-ink), 0.85);
+  background: transparent;
+  border-radius: 9999px;
+  padding: 2px 6px;
+}
+
+.player-controls--cinema .timeline-row .time-display {
+  height: 24px;
+}
+
+.player-controls--cinema .time-display:hover {
+  background: transparent;
+  color: rgb(var(--cinema-ink));
+}
+
+.player-controls--cinema .time-display--floating-center {
+  background: rgba(var(--cinema-shade), 0.7);
+  border: none;
+  box-shadow: none;
+  padding: 4px 10px;
+}
+
+/* The bubble over the pointer: the frame, and a white time pill under it. */
+.player-controls--cinema .timeline-preview-card,
+.player-controls--cinema .timeline-preview-card.timeline-preview-card--with-frame {
+  bottom: calc(100% + 8px);
+  width: auto;
+  padding: 0 !important;
+  gap: 6px !important;
+  overflow: visible;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+  box-shadow: none !important;
+}
+
+.player-controls--cinema:has(.waveform-activity-strip--visible) .timeline-preview-card {
+  bottom: calc(100% + var(--heatmap-strip-height, 34px) + 14px);
+}
+
+.player-controls--cinema.player-controls--has-visualizer-above .timeline-preview-card {
+  bottom: calc(100% + var(--visualizer-height, 22px) + 12px);
+}
+
+.player-controls--cinema.player-controls--has-visualizer-above:has(.waveform-activity-strip--visible) .timeline-preview-card {
+  bottom: calc(100% + var(--visualizer-height, 22px) + var(--heatmap-strip-height, 34px) + 18px);
+}
+
+.player-controls--cinema .timeline-preview-card__frame {
+  width: 168px;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(var(--cinema-shade), 0.55), 0 2px 8px rgba(var(--cinema-shade), 0.4);
+}
+
+.player-controls--cinema .timeline-preview-card .timeline-preview-card__info,
+.player-controls--cinema .timeline-preview-card--with-frame .timeline-preview-card__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: auto;
+  max-width: 240px;
+  gap: 1px;
+  padding: 3px 8px;
+  background: rgb(var(--cinema-ink));
+  border: none;
+  border-radius: 9999px;
+  box-shadow: none;
+}
+
+.player-controls--cinema .timeline-preview-card--with-chapter .timeline-preview-card__info {
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+
+.player-controls--cinema .timeline-preview-card__time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  color: rgb(var(--cinema-shade));
+}
+
+.player-controls--cinema .timeline-preview-card__chapter {
+  color: rgba(var(--cinema-shade), 0.7);
+}
+
+/* ─── Button row ────────────────────────────────────────────────────────── */
+
+.player-controls--cinema .controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 36px;
+}
+
+.player-controls--cinema .controls-row__left,
+.player-controls--cinema .controls-row__right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.player-controls--cinema .controls-row__right {
+  justify-content: flex-end;
+}
+
+.player-controls--cinema .control-btn,
+.player-controls--cinema .control-btn--play,
+.player-controls--cinema .volume-slider #btn-volume {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: rgba(var(--cinema-ink), 0.85);
+  transition: background-color 150ms var(--ease-smooth),
+              color 150ms var(--ease-smooth),
+              transform 150ms var(--ease-smooth);
+}
+
+.player-controls--cinema .control-btn svg,
+.player-controls--cinema .control-btn--play svg,
+.player-controls--cinema .volume-slider #btn-volume svg,
+.player-controls--cinema .control-btn svg.control-btn__fullscreen-icon,
+.player-controls--cinema #btn-fullscreen > svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+  filter: none !important;
+  transform: none !important;
+}
+
+.player-controls--cinema .control-btn:hover,
+.player-controls--cinema .control-btn--play:hover {
+  background: rgba(var(--cinema-ink), 0.12);
+  color: rgb(var(--cinema-ink));
+}
+
+.player-controls--cinema .control-btn:active,
+.player-controls--cinema .control-btn--play:active {
+  transform: scale(0.9);
+}
+
+.player-controls--cinema .control-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(var(--cinema-ink), 0.7);
+}
+
+.player-controls--cinema .control-btn--active,
+.player-controls--cinema .control-btn--active:hover {
+  background: rgba(var(--cinema-ink), 0.15);
+  color: rgb(var(--cinema-ink));
+}
+
+/* Buttons that carry a value (speed, skip opening) become small pills. */
+.player-controls--cinema .control-btn--with-label {
+  width: auto !important;
+  min-width: 0;
+  height: 24px;
+  margin: 0 4px;
+  padding: 0 8px !important;
+  gap: 4px;
+  border-radius: 9999px !important;
+  background: rgba(var(--cinema-ink), 0.12);
+}
+
+.player-controls--cinema .control-btn--with-label:hover {
+  background: rgba(var(--cinema-ink), 0.2);
+}
+
+.player-controls--cinema .control-btn--with-label svg {
+  width: 14px;
+  height: 14px;
+}
+
+.player-controls--cinema .control-btn__label {
+  display: inline !important;
+  max-width: none !important;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 24px;
+  color: inherit;
+}
+
+/* A track button with a name: one click moves to the next track, so the
+   name is the feedback. Long titles are cut short. */
+.player-controls--cinema #btn-audio-tracks .control-btn__label,
+.player-controls--cinema #btn-sub-tracks .control-btn__label {
+  display: inline-block !important;
+  max-width: 96px !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Track menus open above their buttons, which sit on the right here. */
+.player-controls--cinema .track-popover:not(.track-popover--speed) {
+  left: auto;
+  right: 16px;
+  bottom: calc(100% + 8px);
+  transform-origin: bottom right;
+}
+
+.player-controls--cinema.player-controls--fullscreen .track-popover:not(.track-popover--speed) {
+  right: 32px;
+}
+
+.player-controls--cinema .time-display--toolbar {
+  height: 24px;
+  margin: 0 4px;
+}
+
+.player-controls--cinema .audio-visualizer--toolbar {
+  margin-left: 8px;
+}
+
+/* ─── Volume ────────────────────────────────────────────────────────────── */
+
+/* The slider paints its fill from --accent; here that fill is white. */
+.player-controls--cinema .volume-slider {
+  --accent: rgb(var(--cinema-ink));
+}
+
+.player-controls--cinema .volume-slider__expandable {
+  height: 24px;
+  transition: max-width 200ms var(--cinema-ease),
+              opacity 200ms var(--cinema-ease),
+              padding 200ms var(--cinema-ease);
+  transform: none;
+}
+
+.player-controls--cinema .volume-slider:hover .volume-slider__expandable,
+.player-controls--cinema .volume-slider__expandable:focus-within {
+  max-width: 80px;
+  padding: 0 6px;
+}
+
+.player-controls--cinema .volume-slider__input::-webkit-slider-runnable-track {
+  height: 4px;
+}
+
+.player-controls--cinema .volume-slider__input::-webkit-slider-thumb {
+  width: 4px;
+  height: 4px;
+  margin-top: 0;
+  opacity: 0;
+}
+
+.player-controls--cinema .volume-slider__input:focus-visible {
+  outline: 2px solid rgba(var(--cinema-ink), 0.7) !important;
+  border-radius: 9999px;
+}
+
+/* The number matters only while the level is being changed. */
+.player-controls--cinema .volume-slider__value {
+  max-width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: rgba(var(--cinema-ink), 0.85);
+  transition: max-width 200ms var(--cinema-ease), opacity 200ms var(--cinema-ease);
+}
+
+.player-controls--cinema .volume-slider:hover .volume-slider__value,
+.player-controls--cinema .volume-slider:focus-within .volume-slider__value {
+  max-width: 48px;
+  margin-left: 2px;
+  opacity: 1;
+}
+
+/* Wide enough, the slider stays open. */
+@container controls (min-width: 720px) {
+  .player-controls--cinema .volume-slider__expandable {
+    max-width: 80px;
+    padding: 0 6px;
+    opacity: 1;
+    overflow: visible;
+    pointer-events: auto;
+  }
+}
+
+/* ─── Narrow windows ────────────────────────────────────────────────────── */
+
+@container controls (max-width: 580px) {
+  .player-controls--cinema {
+    padding: 0 10px 8px;
+  }
+}
+
+@container controls (max-width: 460px) {
+  .player-controls--cinema .control-btn,
+  .player-controls--cinema .control-btn--play {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ─── Centre controls ───────────────────────────────────────────────────── */
+
+.cinema-centre {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-controls);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 8vw, 80px);
+  pointer-events: none;
+  animation: cinema-centre-in var(--cinema-fade) var(--cinema-ease);
+}
+
+@keyframes cinema-centre-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cinema-centre__btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(var(--cinema-ink), 0.08);
+  border-radius: 50%;
+  background: rgba(var(--bg-glass-rgb, 13, 30, 31), 0.8);
+  color: var(--text-primary, #eaf2f1);
+  box-shadow: 0 10px 30px rgba(var(--cinema-shade), 0.45);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: filter 150ms var(--ease-smooth), transform 150ms var(--ease-smooth);
+}
+
+.cinema-centre__btn:hover {
+  filter: brightness(1.1);
+}
+
+.cinema-centre__btn:focus-visible {
+  outline: 2px solid var(--focus-ring, #fff);
+  outline-offset: 2px;
+}
+
+.cinema-centre__btn--skip {
+  width: 56px;
+  height: 56px;
+}
+
+.cinema-centre__btn--skip:active {
+  transform: scale(0.9);
+}
+
+.cinema-centre__btn--skip svg {
+  width: 36px;
+  height: 36px;
+}
+
+.cinema-centre__btn--skip span {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.cinema-centre__btn--play {
+  width: clamp(56px, 11vw, 88px);
+  height: clamp(56px, 11vw, 88px);
+}
+
+.cinema-centre__btn--play:active {
+  transform: scale(0.95);
+}
+
+.cinema-centre__btn--play svg {
+  width: 40%;
+  height: 40%;
+}
+
+/* A triangle's weight sits left of its box: nudge it to look centred. */
+.cinema-centre__btn--play svg.cinema-centre__play-glyph {
+  transform: translateX(6%);
+}
+
+/* ─── Messages ──────────────────────────────────────────────────────────── */
+
+/* Two classes: glass-hud.css comes later in the cascade. */
+.glass-hud-pill.glass-hud-pill--cinema {
+  padding: 6px 16px 6px 8px;
+  background: rgba(0, 0, 0, 0.7);
+  border: none;
+  border-radius: 9999px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #fff;
+}
+
+.glass-hud-pill.glass-hud-pill--cinema .glass-hud-pill__icon-slot {
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+}
+
+/* ─── Settings preview ──────────────────────────────────────────────────── */
+
+/* Three panel styles sit on one row instead of wrapping the third. */
+.player-appearance__details .settings-window-compact-grid:has(> :nth-child(3)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.visual-bar-preview__docked-bar--cinema {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0)) !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-controls-wrapper.player-controls-wrapper--cinema,
+  .cinema-centre {
+    transition: none;
+    animation: none;
+  }
+}

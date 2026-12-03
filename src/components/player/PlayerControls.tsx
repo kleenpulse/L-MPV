@@ -20,6 +20,8 @@ import {
   FileText,
   AudioWaveform,
   MoreHorizontal,
+  Pause,
+  Play,
 } from "lucide-react";
 import { Timeline } from "./Timeline";
 import {
@@ -65,6 +67,8 @@ import {
   CapsuleControlsLayout,
   ModernControlsLayout,
   DockedControlsLayout,
+  CinemaControlsLayout,
+  CinemaCentreControls,
   TrackPopovers,
 } from "./controls";
 import {
@@ -252,7 +256,7 @@ export function PlayerControls({
       // Базовый отступ обертки панели от нижней границы окна:
       // В docked-режиме панель прижата ко дну (0px), в обычном режиме — 12px (8px на узких экранах)
       const wrapper = el.parentElement;
-      let bottomBase = controlBarStyle === "docked" ? 0 : 12;
+      let bottomBase = controlBarStyle === "docked" || controlBarStyle === "cinema" ? 0 : 12;
       if (wrapper) {
         const parsed = parseFloat(window.getComputedStyle(wrapper).bottom);
         if (!Number.isNaN(parsed) && Number.isFinite(parsed)) {
@@ -924,7 +928,11 @@ export function PlayerControls({
         id="btn-play-pause"
         aria-label={paused ? dict.controls.play : dict.controls.pause}
       >
-        <PlayPauseMorphIcon paused={paused} theme={playerTheme} />
+        {controlBarStyle === "cinema" ? (
+          paused ? <Play fill="currentColor" /> : <Pause fill="currentColor" />
+        ) : (
+          <PlayPauseMorphIcon paused={paused} theme={playerTheme} />
+        )}
       </button>
 
       {visibleButtons.seekButtons !== false && (
@@ -1392,6 +1400,8 @@ export function PlayerControls({
   };
 
   return (
+    <ControlsVisibilityContext value={controlsVisible}>
+    {controlBarStyle === "cinema" && <CinemaCentreControls />}
     <div
       className={`player-controls-wrapper ${
         isFullscreen ? "player-controls-wrapper--fullscreen" : ""
@@ -1401,6 +1411,8 @@ export function PlayerControls({
         controlBarStyle === "capsule" ? "player-controls-wrapper--capsule" : ""
       } ${
         controlBarStyle === "modern" ? "player-controls-wrapper--modern" : ""
+      } ${
+        controlBarStyle === "cinema" ? "player-controls-wrapper--cinema" : ""
       }`}
       onMouseEnter={() => setIsControlsHovered(true)}
       onMouseLeave={() => {
@@ -1408,11 +1420,11 @@ export function PlayerControls({
         setIsStripHovered(false);
       }}
     >
-      <ControlsVisibilityContext value={controlsVisible}>
-        {controlBarStyle === "capsule" && <CapsuleControlsLayout {...layoutProps} />}
-        {controlBarStyle === "modern" && <ModernControlsLayout {...layoutProps} />}
-        {controlBarStyle === "docked" && <DockedControlsLayout {...layoutProps} />}
-      </ControlsVisibilityContext>
+      {controlBarStyle === "capsule" && <CapsuleControlsLayout {...layoutProps} />}
+      {controlBarStyle === "modern" && <ModernControlsLayout {...layoutProps} />}
+      {controlBarStyle === "docked" && <DockedControlsLayout {...layoutProps} />}
+      {controlBarStyle === "cinema" && <CinemaControlsLayout {...layoutProps} />}
     </div>
+    </ControlsVisibilityContext>
   );
 }

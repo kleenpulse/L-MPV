@@ -1309,7 +1309,7 @@ export async function exportPresetToFile(preset: SettingsPreset): Promise<string
       defaultPath: defaultFileName,
       filters: [
         {
-          name: "Пресет L-MPV (*.json)",
+          name: "Пресет Aura (*.json)",
           extensions: ["json"],
         },
       ],
@@ -1341,7 +1341,7 @@ export async function exportAllPresetsToFile(presets: SettingsPreset[]): Promise
       defaultPath: defaultFileName,
       filters: [
         {
-          name: "Пресеты L-MPV (*.json)",
+          name: "Пресеты Aura (*.json)",
           extensions: ["json"],
         },
       ],
@@ -1445,7 +1445,7 @@ export function parseImportedPresets(jsonString: string): SettingsPreset[] {
               : undefined,
           uiFont: typeof d.uiFont === "string" && d.uiFont.trim() ? d.uiFont : undefined,
           controlBarStyle: d.controlBarStyle === "floating" ? "modern"
-            : ["capsule", "modern", "docked"].includes(d.controlBarStyle) ? d.controlBarStyle : undefined,
+            : ["capsule", "modern", "docked", "cinema"].includes(d.controlBarStyle) ? d.controlBarStyle : undefined,
           timePosition: ["timeline_right", "timeline_left", "volume_right", "toolbar_right", "timeline_floating_center", "titlebar"].includes(d.timePosition) ? d.timePosition : undefined,
           timeFormat: ["elapsed_total", "elapsed_remaining", "remaining_only", "finish_time"].includes(d.timeFormat) ? d.timeFormat : undefined,
           settingsStyle: d.settingsStyle === "modal" || d.settingsStyle === "sidebar" ? d.settingsStyle : undefined,

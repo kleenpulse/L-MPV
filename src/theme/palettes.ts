@@ -1,6 +1,6 @@
 import { buildThemeRoles, colorRgb, contrastRatio, shiftLightness } from "./colorMath";
 
-export type PlayerThemeId = "graphite" | "oled" | "sapphire" | "emerald" | "amethyst" | "nord" | "discord" | "pine" | "mint" | "ruby" | "bordeaux" | "coffee" | "abyss" | "slate" | "indigo";
+export type PlayerThemeId = "nebula" | "graphite" | "oled" | "sapphire" | "emerald" | "amethyst" | "nord" | "discord" | "pine" | "mint" | "ruby" | "bordeaux" | "coffee" | "abyss" | "slate" | "indigo";
 
 export interface PlayerThemeTokens {
   bgPrimary: string;
@@ -43,6 +43,7 @@ export const STANDARD_PRESETS = [
 ];
 
 const PAIRINGS: Record<PlayerThemeId, string[]> = {
+  nebula: ["#e5d2a3", "#e8a236", "#a7f3d0", "#9bc9bf", "#f5ad18", "#00bed6", "#00c98d"],
   graphite: ["#7fc7ff", "#e8a236", "#f9a8d4", "#a7f3d0", "#3978f6", "#7c4dff", "#00c98d", "#f5ad18"],
   oled: ["#7fc7ff", "#f9a8d4", "#a7f3d0", "#c3c8d0", "#00bed6", "#e52d79", "#00c98d", "#f5ad18"],
   sapphire: ["#7fc7ff", "#e8a236", "#aebcdd", "#e5d2a3", "#3978f6", "#00bed6", "#f5ad18"],
@@ -90,7 +91,8 @@ function defineTheme(d: ThemeDefinition): PlayerThemeConfig {
 }
 
 export const PLAYER_THEMES: Record<PlayerThemeId, PlayerThemeConfig> = {
-  graphite: defineTheme({id:"graphite",name:"Тёмный графит",desc:"Нейтральный фирменный графит L-MPV",base:"#0b0d12",surface:"#13161d",dot:"#383f4c",badge:"Стандарт"}),
+  nebula: defineTheme({id:"nebula",name:"Небула",desc:"Глубокий бирюзово-чёрный фон под золотой акцент",base:"#050a0b",surface:"#0d1d1e",glass:"#0d1e1f",dot:"#1f4a4b",badge:"Aura"}),
+  graphite: defineTheme({id:"graphite",name:"Тёмный графит",desc:"Нейтральный фирменный графит",base:"#0b0d12",surface:"#13161d",dot:"#383f4c",}),
   oled: defineTheme({id:"oled",name:"Глубокий OLED",desc:"Настоящий чёрный и отдельные тёмные островки интерфейса",base:"#000000",surface:"#09090b",dot:"#08080a"}),
   sapphire: defineTheme({id:"sapphire",name:"Ночной кобальт",desc:"Чернильная глубина с чистым синим подтоном",base:"#060d1d",surface:"#101e38"}),
   emerald: defineTheme({id:"emerald",name:"Тёмный изумруд",desc:"Глубокий хвойно-нефритовый фон",base:"#06130e",surface:"#0a1d15",glass:"#0b1f17",dot:"#1b5844"}),

@@ -1,8 +1,8 @@
-//! Модуль системной интеграции L-MPV с операционной системой Windows.
+//! Модуль системной интеграции Aura с операционной системой Windows.
 //!
 //! Отвечает за:
 //! - Регистрацию и удаление файловых ассоциаций (ProgID, OpenWith, Default Programs) в реестре Windows.
-//! - Добавление и удаление пункта контекстного меню Проводника Windows («Открыть в L-MPV MediaInfo»).
+//! - Добавление и удаление пункта контекстного меню Проводника Windows («Открыть в Aura MediaInfo»).
 //! - Получение системного акцентного цвета Windows (DWM ColorizationColor).
 //! - Переход в системные настройки сопоставления приложений по умолчанию Windows 10/11.
 //! - Оповещение оболочки Windows Shell (SHChangeNotify) для немедленного обновления кэша иконок и меню.
@@ -89,13 +89,13 @@ pub fn register_file_associations(locale: Option<String>) -> Result<Vec<String>,
             }
         };
 
-        let video_prog_id = "L-MPV.Video";
-        let audio_prog_id = "L-MPV.Audio";
+        let video_prog_id = "AuraPlayer.Video";
+        let audio_prog_id = "AuraPlayer.Audio";
 
         // 1. Создаем ProgID для видео
         match classes.create_subkey(video_prog_id) {
             Ok((prog_key, _)) => {
-                let video_desc = if is_ru { "Видеофайл L-MPV" } else { "L-MPV Video File" };
+                let video_desc = if is_ru { "Видеофайл Aura" } else { "Aura Video File" };
                 let _ = prog_key.set_value("", &video_desc);
                 if let Ok((icon_key, _)) = prog_key.create_subkey("DefaultIcon") {
                     let _ = icon_key.set_value("", &format!("{},0", exe_path_str));
@@ -122,7 +122,7 @@ pub fn register_file_associations(locale: Option<String>) -> Result<Vec<String>,
         // 2. Создаем ProgID для аудио
         match classes.create_subkey(audio_prog_id) {
             Ok((prog_key, _)) => {
-                let audio_desc = if is_ru { "Аудиофайл L-MPV" } else { "L-MPV Audio File" };
+                let audio_desc = if is_ru { "Аудиофайл Aura" } else { "Aura Audio File" };
                 let _ = prog_key.set_value("", &audio_desc);
                 if let Ok((icon_key, _)) = prog_key.create_subkey("DefaultIcon") {
                     let _ = icon_key.set_value("", &format!("{},0", exe_path_str));
@@ -147,13 +147,13 @@ pub fn register_file_associations(locale: Option<String>) -> Result<Vec<String>,
 
         // 3. Регистрация Capabilities для системных настроек Windows 10/11
         if let Ok((software, _)) = hkcu.create_subkey("Software") {
-            if let Ok((lmpv_key, _)) = software.create_subkey("L-MPV") {
+            if let Ok((lmpv_key, _)) = software.create_subkey("AuraPlayer") {
                 if let Ok((cap_key, _)) = lmpv_key.create_subkey("Capabilities") {
-                    let _ = cap_key.set_value("ApplicationName", &"L-MPV");
+                    let _ = cap_key.set_value("ApplicationName", &"Aura");
                     let app_desc = if is_ru {
-                        "Современный медиаплеер L-MPV"
+                        "Современный медиаплеер Aura"
                     } else {
-                        "L-MPV Modern Media Player"
+                        "Aura Modern Media Player"
                     };
                     let _ = cap_key.set_value("ApplicationDescription", &app_desc);
                     if let Ok((assoc_key, _)) = cap_key.create_subkey("FileAssociations") {
@@ -167,7 +167,7 @@ pub fn register_file_associations(locale: Option<String>) -> Result<Vec<String>,
                 }
             }
             if let Ok((reg_apps, _)) = software.create_subkey("RegisteredApplications") {
-                let _ = reg_apps.set_value("L-MPV", &"Software\\L-MPV\\Capabilities");
+                let _ = reg_apps.set_value("AuraPlayer", &"Software\\AuraPlayer\\Capabilities");
                 logs.push(if is_ru {
                     "[OK] Зарегистрировано в 'Приложениях по умолчанию' Windows".to_string()
                 } else {
@@ -225,16 +225,16 @@ pub fn register_file_associations(locale: Option<String>) -> Result<Vec<String>,
         }
 
         // 6. Регистрация пункта в контекстном меню Windows Explorer
-        if let Ok((shell_key, _)) = classes.create_subkey("*\\shell\\LMPV.MediaInfo") {
-            let _ = shell_key.set_value("", &"L-MPV MediaInfo");
+        if let Ok((shell_key, _)) = classes.create_subkey("*\\shell\\AuraPlayer.MediaInfo") {
+            let _ = shell_key.set_value("", &"Aura MediaInfo");
             let _ = shell_key.set_value("Icon", &format!("\"{}\",0", exe_path_str));
             if let Ok((cmd_key, _)) = shell_key.create_subkey("command") {
                 let _ = cmd_key.set_value("", &format!("\"{}\" --mediainfo \"%1\"", exe_path_str));
             }
             logs.push(if is_ru {
-                "[OK] Зарегистрирован пункт контекстного меню Explorer: 'L-MPV MediaInfo'".to_string()
+                "[OK] Зарегистрирован пункт контекстного меню Explorer: 'Aura MediaInfo'".to_string()
             } else {
-                "[OK] Registered Explorer context menu item: 'L-MPV MediaInfo'".to_string()
+                "[OK] Registered Explorer context menu item: 'Aura MediaInfo'".to_string()
             });
         }
 
@@ -282,25 +282,25 @@ pub fn unregister_file_associations(locale: Option<String>) -> Result<Vec<String
 
         let hkcu = RegKey::predef(HKEY_CURRENT_USER);
         if let Ok(classes) = hkcu.open_subkey_with_flags("Software\\Classes", KEY_ALL_ACCESS) {
-            let _ = classes.delete_subkey_all("L-MPV.Video");
-            let _ = classes.delete_subkey_all("L-MPV.Audio");
-            let _ = classes.delete_subkey_all("*\\shell\\LMPV.MediaInfo");
+            let _ = classes.delete_subkey_all("AuraPlayer.Video");
+            let _ = classes.delete_subkey_all("AuraPlayer.Audio");
+            let _ = classes.delete_subkey_all("*\\shell\\AuraPlayer.MediaInfo");
             logs.push(if is_ru {
-                "[OK] ProgID L-MPV.Video, L-MPV.Audio и пункт меню MediaInfo удалены".to_string()
+                "[OK] ProgID AuraPlayer.Video, AuraPlayer.Audio и пункт меню MediaInfo удалены".to_string()
             } else {
-                "[OK] Removed L-MPV.Video, L-MPV.Audio ProgIDs and MediaInfo menu item".to_string()
+                "[OK] Removed AuraPlayer.Video, AuraPlayer.Audio ProgIDs and MediaInfo menu item".to_string()
             });
 
             for &ext in VIDEO_EXTENSIONS.iter().chain(AUDIO_EXTENSIONS.iter()) {
                 if let Ok(ext_key) = classes.open_subkey_with_flags(ext, KEY_ALL_ACCESS) {
                     if let Ok(val) = ext_key.get_value::<String, _>("") {
-                        if val == "L-MPV.Video" || val == "L-MPV.Audio" {
+                        if val == "AuraPlayer.Video" || val == "AuraPlayer.Audio" {
                             let _ = ext_key.delete_value("");
                         }
                     }
                     if let Ok(open_with) = ext_key.open_subkey_with_flags("OpenWithProgids", KEY_ALL_ACCESS) {
-                        let _ = open_with.delete_value("L-MPV.Video");
-                        let _ = open_with.delete_value("L-MPV.Audio");
+                        let _ = open_with.delete_value("AuraPlayer.Video");
+                        let _ = open_with.delete_value("AuraPlayer.Audio");
                     }
                     logs.push(if is_ru {
                         format!("[OK] Очищено расширение: {}", ext)
@@ -312,9 +312,9 @@ pub fn unregister_file_associations(locale: Option<String>) -> Result<Vec<String
         }
 
         if let Ok(software) = hkcu.open_subkey_with_flags("Software", KEY_ALL_ACCESS) {
-            let _ = software.delete_subkey_all("L-MPV");
+            let _ = software.delete_subkey_all("AuraPlayer");
             if let Ok(reg_apps) = software.open_subkey_with_flags("RegisteredApplications", KEY_ALL_ACCESS) {
-                let _ = reg_apps.delete_value("L-MPV");
+                let _ = reg_apps.delete_value("AuraPlayer");
             }
             logs.push(if is_ru {
                 "[OK] Записи RegisteredApplications удалены".to_string()
@@ -349,7 +349,7 @@ pub fn unregister_file_associations(locale: Option<String>) -> Result<Vec<String
     Ok(logs)
 }
 
-/// Проверка наличия пункта «Открыть в L-MPV MediaInfo» в контекстном меню Windows Explorer.
+/// Проверка наличия пункта «Открыть в Aura MediaInfo» в контекстном меню Windows Explorer.
 #[tauri::command]
 pub fn is_explorer_context_menu_registered() -> Result<bool, String> {
     #[cfg(target_os = "windows")]
@@ -359,7 +359,7 @@ pub fn is_explorer_context_menu_registered() -> Result<bool, String> {
 
         let hkcu = RegKey::predef(HKEY_CURRENT_USER);
         if let Ok(classes) = hkcu.open_subkey("Software\\Classes") {
-            if classes.open_subkey("*\\shell\\LMPV.MediaInfo\\command").is_ok() {
+            if classes.open_subkey("*\\shell\\AuraPlayer.MediaInfo\\command").is_ok() {
                 return Ok(true);
             }
         }
@@ -367,7 +367,7 @@ pub fn is_explorer_context_menu_registered() -> Result<bool, String> {
     Ok(false)
 }
 
-/// Регистрация пункта «Открыть в L-MPV MediaInfo» в контекстном меню Windows Explorer.
+/// Регистрация пункта «Открыть в Aura MediaInfo» в контекстном меню Windows Explorer.
 #[tauri::command]
 pub fn register_explorer_context_menu(locale: Option<String>) -> Result<Vec<String>, String> {
     let is_ru = locale.as_deref().unwrap_or("ru").starts_with("ru");
@@ -397,17 +397,17 @@ pub fn register_explorer_context_menu(locale: Option<String>) -> Result<Vec<Stri
             })?;
 
         let (shell_key, _) = classes
-            .create_subkey("*\\shell\\LMPV.MediaInfo")
+            .create_subkey("*\\shell\\AuraPlayer.MediaInfo")
             .map_err(|e| {
                 if is_ru {
-                    format!("Ошибка создания ключа *\\shell\\LMPV.MediaInfo: {e}")
+                    format!("Ошибка создания ключа *\\shell\\AuraPlayer.MediaInfo: {e}")
                 } else {
-                    format!("Failed to create *\\shell\\LMPV.MediaInfo key: {e}")
+                    format!("Failed to create *\\shell\\AuraPlayer.MediaInfo key: {e}")
                 }
             })?;
 
         shell_key
-            .set_value("", &"L-MPV MediaInfo")
+            .set_value("", &"Aura MediaInfo")
             .map_err(|e| {
                 if is_ru {
                     format!("Ошибка установки названия пункта: {e}")
@@ -439,9 +439,9 @@ pub fn register_explorer_context_menu(locale: Option<String>) -> Result<Vec<Stri
             })?;
 
         logs.push(if is_ru {
-            "[OK] Пункт 'L-MPV MediaInfo' успешно зарегистрирован в контекстном меню Windows!".to_string()
+            "[OK] Пункт 'Aura MediaInfo' успешно зарегистрирован в контекстном меню Windows!".to_string()
         } else {
-            "[OK] 'L-MPV MediaInfo' item registered in Windows context menu!".to_string()
+            "[OK] 'Aura MediaInfo' item registered in Windows context menu!".to_string()
         });
 
         notify_shell_associations_changed();
@@ -464,7 +464,7 @@ pub fn register_explorer_context_menu(locale: Option<String>) -> Result<Vec<Stri
     Ok(logs)
 }
 
-/// Удаление пункта «Открыть в L-MPV MediaInfo» из контекстного меню Windows Explorer.
+/// Удаление пункта «Открыть в Aura MediaInfo» из контекстного меню Windows Explorer.
 #[tauri::command]
 pub fn unregister_explorer_context_menu(locale: Option<String>) -> Result<Vec<String>, String> {
     let is_ru = locale.as_deref().unwrap_or("ru").starts_with("ru");
@@ -476,11 +476,11 @@ pub fn unregister_explorer_context_menu(locale: Option<String>) -> Result<Vec<St
 
         let hkcu = RegKey::predef(HKEY_CURRENT_USER);
         if let Ok(classes) = hkcu.open_subkey_with_flags("Software\\Classes", KEY_ALL_ACCESS) {
-            let _ = classes.delete_subkey_all("*\\shell\\LMPV.MediaInfo");
+            let _ = classes.delete_subkey_all("*\\shell\\AuraPlayer.MediaInfo");
             logs.push(if is_ru {
-                "[OK] Пункт 'L-MPV MediaInfo' удален из реестра Windows.".to_string()
+                "[OK] Пункт 'Aura MediaInfo' удален из реестра Windows.".to_string()
             } else {
-                "[OK] 'L-MPV MediaInfo' item removed from Windows registry.".to_string()
+                "[OK] 'Aura MediaInfo' item removed from Windows registry.".to_string()
             });
         }
 
@@ -530,7 +530,7 @@ pub fn open_default_apps_settings() -> Result<(), String> {
 /// Структурированные диагностические данные обо всех компонентах системы, плеера и ОС.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SystemDiagnosticsInfo {
-    /// Версия приложения L-MPV (например, "2.7.2")
+    /// Версия приложения Aura (например, "2.7.2")
     pub app_version: String,
     /// Архитектура сборки ("x86_64")
     pub app_arch: String,

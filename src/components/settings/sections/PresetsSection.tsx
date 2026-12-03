@@ -513,7 +513,7 @@ export const PresetsSection: React.FC<PresetsSectionProps> = ({ onPresetApplied 
     const interfaceLabel = data.playerInterfaceTheme
       ? isGlassPreset
         ? "Liquid Glass"
-        : "L-MPV"
+        : "Aura"
       : null;
     const rawBarStyle = isGlassPreset
       ? (data.liquidGlassStyle || data.controlBarStyle)
@@ -521,6 +521,8 @@ export const PresetsSection: React.FC<PresetsSectionProps> = ({ onPresetApplied 
     const barStyleLabel =
       rawBarStyle === "capsule"
         ? dict.settings.appearance.styleCapsule
+        : rawBarStyle === "cinema"
+          ? `Classic · ${dict.settings.appearance.panelCinema}`
         : rawBarStyle === "docked"
           ? `Classic · ${dict.settings.appearance.panelDocked}`
           : rawBarStyle
