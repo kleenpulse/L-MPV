@@ -1332,6 +1332,7 @@ export const ru: TranslationDict = {
       upToDate: "Актуальная версия",
       updateFound: (version: string) => `Доступна версия ${version}`,
       checkFailed: "Не удалось проверить обновления",
+      updatesDisabled: "Обновления отключены в этой сборке",
       portableEdition: "Portable-редакция",
       versionLabel: "Версия",
       pickFolderTitle: "Выберите папку, где расположен mpv.exe",

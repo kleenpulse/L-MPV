@@ -1127,6 +1127,7 @@ export interface TranslationDict {
       upToDate: string;
       updateFound: (version: string) => string;
       checkFailed: string;
+      updatesDisabled: string;
       portableEdition: string;
       versionLabel: string;
       pickFolderTitle: string;

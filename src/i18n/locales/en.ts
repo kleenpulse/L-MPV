@@ -1328,6 +1328,7 @@ export const en: TranslationDict = {
       upToDate: "Current version",
       updateFound: (version: string) => `Version ${version} available`,
       checkFailed: "Failed to check updates",
+      updatesDisabled: "Updates are turned off in this build",
       portableEdition: "Portable Edition",
       versionLabel: "Version",
       pickFolderTitle: "Select the folder where mpv.exe is located",

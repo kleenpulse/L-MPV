@@ -12,6 +12,7 @@ mod fonts_bundle;
 mod liquid_glass;
 pub mod logging;
 mod media_report_cache;
+pub mod fork_policy;
 mod mediainfo;
 mod mpv_manager;
 #[cfg(windows)]

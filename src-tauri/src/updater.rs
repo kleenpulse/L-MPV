@@ -190,8 +190,7 @@ fn is_portable_update_asset(name: &str) -> bool {
 
 use tokio::io::AsyncWriteExt;
 
-const REPO_API_URL: &str = "https://api.github.com/repos/Menely/L-MPV/releases/latest";
-const REPO_ALL_RELEASES_URL: &str = "https://api.github.com/repos/Menely/L-MPV/releases?per_page=30";
+use crate::fork_policy::{update_repo, UPDATE_REPO};
 
 /// Определение рабочей папки приложения (директории исполняемого файла)
 fn get_app_dir() -> Result<std::path::PathBuf, String> {
@@ -244,7 +243,11 @@ fn release_to_update_info(release: GitHubRelease, current_version: &str) -> Upda
         String::new()
     };
     let release_url = release.html_url.unwrap_or_else(|| {
-        format!("https://github.com/Menely/L-MPV/releases/tag/{}", release.tag_name)
+        format!(
+            "https://github.com/{}/releases/tag/{}",
+            UPDATE_REPO.unwrap_or_default(),
+            release.tag_name
+        )
     });
 
     UpdateInfo {
@@ -261,8 +264,9 @@ fn release_to_update_info(release: GitHubRelease, current_version: &str) -> Upda
 
 /// Загрузка метаданных последнего релиза из репозитория GitHub
 async fn fetch_latest_github_release(client: &reqwest::Client) -> Result<GitHubRelease, String> {
+    let url = format!("https://api.github.com/repos/{}/releases/latest", update_repo()?);
     let response = client
-        .get(REPO_API_URL)
+        .get(&url)
         .send()
         .await
         .map_err(|e| format!("Ошибка подключения к GitHub API: {}", e))?;
@@ -284,7 +288,11 @@ async fn fetch_github_release_by_tag(client: &reqwest::Client, tag: &str) -> Res
     } else {
         format!("v{}", tag)
     };
-    let url = format!("https://api.github.com/repos/Menely/L-MPV/releases/tags/{}", clean_tag);
+    let url = format!(
+        "https://api.github.com/repos/{}/releases/tags/{}",
+        update_repo()?,
+        clean_tag
+    );
     let response = client
         .get(&url)
         .send()
@@ -426,8 +434,12 @@ async fn fetch_latest_release_internal() -> Result<UpdateInfo, String> {
 pub async fn get_available_releases() -> Result<Vec<UpdateInfo>, String> {
     let current_version = env!("CARGO_PKG_VERSION");
     let client = create_http_client()?;
+    let url = format!(
+        "https://api.github.com/repos/{}/releases?per_page=30",
+        update_repo()?
+    );
     let response = client
-        .get(REPO_ALL_RELEASES_URL)
+        .get(&url)
         .send()
         .await
         .map_err(|e| format!("Ошибка подключения к GitHub API: {}", e))?;
@@ -475,7 +487,7 @@ pub async fn check_launch_and_update() -> Result<Option<UpdateInfo>, String> {
         println!("L-MPV запуск №{}", settings.launch_count);
     }
 
-    if !should_check {
+    if !should_check || UPDATE_REPO.is_none() {
         return Ok(None);
     }
 
@@ -541,6 +553,7 @@ async fn prepare_and_stage_update(
     app: &tauri::AppHandle,
     tag: Option<String>,
 ) -> Result<StagedUpdateState, String> {
+    update_repo()?;
     let api_client = create_http_client()?;
     let release = match tag.as_deref().map(str::trim).filter(|t| !t.is_empty()) {
         Some(target_tag) => fetch_github_release_by_tag(&api_client, target_tag).await?,
@@ -751,6 +764,7 @@ fn apply_staged_state(
     mut state: StagedUpdateState,
     restart_after: bool,
 ) -> Result<(), String> {
+    update_repo()?;
     let updates_dir = state.staging.path().to_owned();
     let bat_path = updates_dir.join("update.bat");
     let bat_content = build_transactional_update_bat(
