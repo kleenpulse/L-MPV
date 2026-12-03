@@ -34,11 +34,10 @@ jobs:
       - name: Проверка исходного кода
         uses: actions/checkout@v7
 
-      - name: Настройка Node.js
-        uses: actions/setup-node@v7
+      - name: Настройка Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: 20
-          cache: 'npm'
+          bun-version: 1.4.5
 
       - name: Настройка Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -48,44 +47,11 @@ jobs:
         with:
           workspaces: './src-tauri -> target'
 
-      - name: Установка npm-зависимостей
-        run: npm ci
+      - name: Установка зависимостей
+        run: bun install --frozen-lockfile --ignore-scripts
 
-      - name: Python для проверки полученного комплекта deps-v1
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
-          architecture: x64
-
-      - name: Загрузка и распаковка внешних библиотек (libmpv-2.dll, ffmpeg.exe, mediainfo.dll)
-        shell: pwsh
-        run: |
-          Write-Host "Скачивание зависимостей из релиза deps-v1..."
-          Invoke-WebRequest -Uri "https://github.com/Menely/L-MPV/releases/download/deps-v1/mpv_libs.zip" -OutFile "mpv_libs.zip"
-          Write-Host "Распаковка в src-tauri/binaries/..."
-          Expand-Archive -Path mpv_libs.zip -DestinationPath src-tauri/binaries/ -Force
-          Remove-Item mpv_libs.zip -Force
-
-          # Проверка наличия, целостности и обновление LastWriteTime всех трех нативных компонентов
-          $binFiles = @("src-tauri/binaries/libmpv-2.dll", "src-tauri/binaries/ffmpeg.exe", "src-tauri/binaries/mediainfo.dll")
-          foreach ($f in $binFiles) {
-            if (-not (Test-Path $f)) { throw "КРИТИЧЕСКАЯ ОШИБКА: Нативные зависимости отсутствуют в каталоге src-tauri/binaries! Нет файла: $f" }
-            $item = Get-Item $f
-            if ($item.Length -eq 0) { throw "КРИТИЧЕСКАЯ ОШИБКА: файл $f пуст!" }
-            $item.LastWriteTime = Get-Date
-          }
-          Invoke-WebRequest -Uri "https://github.com/Menely/L-MPV/releases/download/deps-v1/dependency-sources.json" -OutFile "deps-sources.json"
-          $sources = Get-Content deps-sources.json -Raw | ConvertFrom-Json
-          $pins = Get-Content scripts/animejanai-dependencies.json -Raw | ConvertFrom-Json
-          $expectedMpv = "https://github.com/the-database/mpv-winbuild/releases/download/$($pins.mpv_release)/$($pins.mpv_asset)"
-          if ($sources.libmpv -ne $expectedMpv) { throw "deps-v1 содержит другой libmpv. Сначала обновите deps-v1." }
-          if ($sources.ffmpeg -notmatch '/ffmpeg-(\d{4}-\d{2}-\d{2}-git-[a-f0-9]+)-essentials_build\.7z$') { throw "Неверный источник FFmpeg в deps-v1" }
-          $ffmpegTag = $Matches[1]
-          if ($sources.mediainfo -notmatch '/libmediainfo0/(\d+\.\d+(?:\.\d+)?)/') { throw "Неверный источник MediaInfo в deps-v1" }
-          $mediaInfoVersion = $Matches[1]
-          python scripts/verify-native-dependencies.py src-tauri/binaries --ffmpeg-tag $ffmpegTag --mediainfo-version $mediaInfoVersion
-          if ($LASTEXITCODE -ne 0) { throw "deps-v1 не соответствует версиям/архитектуре текущей сборки" }
-          Write-Host "Все нативные зависимости успешно проверены (libmpv-2.dll с vf_animejanai, ffmpeg.exe, mediainfo.dll)."
+      - name: Закреплённые нативные библиотеки (libmpv-2.dll, ffmpeg.exe, mediainfo.dll)
+        run: bun scripts/fetch-binaries.ts
 
       - name: Синхронизация версии из Git-тега в package.json и Cargo.toml
         shell: pwsh
@@ -107,6 +73,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
+          tauriScript: bun run tauri
           tagName: v__VERSION__
           releaseName: 'L-MPV v__VERSION__'
           releaseBody: 'Автоматический релиз медиаплеера L-MPV с поддержкой Real-Time 4K AI Upscaling (DirectML / TensorRT).'

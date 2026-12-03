@@ -714,7 +714,8 @@ L-MPV/
 ### Требования
 
 - **Git** для клонирования репозитория.
-- **Node.js 22.12+** с npm. Также поддерживается ветка Node.js 20 начиная с 20.19.
+- **Bun 1.4+** для установки пакетов и запуска скриптов.
+- **Node.js 22.12+**, на котором работают Vite и `tsc`. Также поддерживается ветка Node.js 20 начиная с 20.19. npm не используется.
 - **Rust** через [rustup](https://rustup.rs/), стабильный toolchain `stable-x86_64-pc-windows-msvc`.
 - **Microsoft C++ Build Tools** с рабочей нагрузкой «Разработка классических приложений на C++», средствами MSVC x64 и Windows SDK.
 - **Microsoft Edge WebView2 Runtime** для отображения интерфейса.
@@ -728,28 +729,20 @@ git clone https://github.com/Menely/L-MPV.git
 Set-Location L-MPV
 rustup toolchain install stable-x86_64-pc-windows-msvc
 rustup override set stable-x86_64-pc-windows-msvc
-npm ci
+bun install --ignore-scripts
 ```
 
 ### 2. Нативные библиотеки
 
-Файлы `libmpv-2.dll`, `ffmpeg.exe` и `mediainfo.dll` не хранятся в Git. Загрузите пакет из релиза `deps-v1`, который использует и автоматическая сборка проекта:
+Файлы `libmpv-2.dll`, `ffmpeg.exe` и `mediainfo.dll` не хранятся в Git. Этот форк загружает их у издателей и сверяет размер и SHA-256 каждого файла с закреплёнными значениями в `scripts/binary-pins.ts`:
 
 ```powershell
-New-Item -ItemType Directory -Force -Path src-tauri/binaries | Out-Null
-Invoke-WebRequest -Uri "https://github.com/Menely/L-MPV/releases/download/deps-v1/mpv_libs.zip" -OutFile "mpv_libs.zip"
-Expand-Archive -LiteralPath "mpv_libs.zip" -DestinationPath "src-tauri/binaries" -Force
-Remove-Item -LiteralPath "mpv_libs.zip"
-
-foreach ($name in @("libmpv-2.dll", "ffmpeg.exe", "mediainfo.dll")) {
-    $nativeFile = Join-Path "src-tauri/binaries" $name
-    if (!(Test-Path -LiteralPath $nativeFile) -or (Get-Item -LiteralPath $nativeFile).Length -eq 0) {
-        throw "Missing or empty file: $nativeFile"
-    }
-}
+bun scripts/fetch-binaries.ts
 ```
 
-При недоступности загрузки откройте [релиз deps-v1](https://github.com/Menely/L-MPV/releases/tag/deps-v1), скачайте `mpv_libs.zip` вручную и распакуйте три файла непосредственно в `src-tauri/binaries/`.
+Первый запуск загружает около 200 МБ в `.binaries-cache/` и помещает три файла в `src-tauri/binaries/`. Если файл уже есть на диске, укажите его папку через `--from <dir>`: копия используется только при совпадении с закреплёнными значениями. Команда `bun scripts/fetch-binaries.ts --check` проверяет файлы без загрузки и выполняется перед каждой сборкой.
+
+Закреплённая libmpv собрана под LGPL и не содержит фильтра `vf_animejanai`, поэтому ИИ-апскейлинг в этом форке недоступен.
 
 ### 3. Запуск в режиме разработки
 
@@ -758,17 +751,17 @@ foreach ($name in @("libmpv-2.dll", "ffmpeg.exe", "mediainfo.dll")) {
 ```powershell
 New-Item -ItemType Directory -Force -Path src-tauri/target/debug | Out-Null
 Copy-Item -Path "src-tauri/binaries/*" -Destination "src-tauri/target/debug/" -Force
-npm run tauri -- dev
+bun run tauri dev
 ```
 
-Команда запускает Vite и нативное окно Tauri. Первый запуск включает компиляцию Rust и загрузку зависимостей и может занять несколько минут. `npm run dev` отдельно запускает только веб-интерфейс: воспроизведение через Rust/libmpv в обычном браузере недоступно.
+Команда запускает Vite и нативное окно Tauri. Первый запуск включает компиляцию Rust и загрузку зависимостей и может занять несколько минут. `bun run dev` отдельно запускает только веб-интерфейс: воспроизведение через Rust/libmpv в обычном браузере недоступно.
 
 Для обычного воспроизведения AI-компоненты не нужны. Для апскейлинга загрузите движок в настройках плеера и добавьте совместимую ONNX-модель в папку `models/onnx/` рядом с запущенным `l-mpv.exe`. Производительность зависит от видеокарты и модели.
 
 ### Сборка и запуск release-версии
 
 ```powershell
-npm run build:exe
+bun run build:exe
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 Copy-Item -Path "src-tauri/binaries/*" -Destination "src-tauri/target/release/" -Force
 & "./src-tauri/target/release/l-mpv.exe"
@@ -779,7 +772,7 @@ Copy-Item -Path "src-tauri/binaries/*" -Destination "src-tauri/target/release/" 
 Для создания NSIS-установщика:
 
 ```powershell
-npm run build:bundle
+bun run build:bundle
 ```
 
 Установщик появится в `src-tauri/target/release/bundle/nsis/`. При первой сборке Tauri может загружать инструменты упаковки из сети.
@@ -787,7 +780,7 @@ npm run build:bundle
 ### Проверки перед релизом
 
 ```powershell
-npm run build
+bun run build
 cargo test --manifest-path src-tauri/Cargo.toml --locked
 ```
 

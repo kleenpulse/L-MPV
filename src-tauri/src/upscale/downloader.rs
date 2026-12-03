@@ -351,6 +351,9 @@ pub async fn download_inference_engine_impl(
     app: tauri::AppHandle,
     engine: String,
 ) -> Result<String, String> {
+    if !crate::fork_policy::UPSCALE_RUNTIME_DOWNLOADS {
+        return Err(crate::fork_policy::UPSCALE_DOWNLOADS_DISABLED.into());
+    }
     println!("[L-MPV][Upscale] Запуск процедуры загрузки компонентов движка: {}", engine);
     let operation = super::operation::try_acquire(&super::config::get_app_root_dir())?;
     super::compatibility::required_runtime_files(&engine)?;

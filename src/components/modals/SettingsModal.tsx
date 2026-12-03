@@ -671,7 +671,11 @@ export function SettingsModal({ onClose, onShowUpdate }: SettingsModalProps) {
     } catch (err) {
       if (!updateMountedRef.current || !updatePresentRef.current || request !== updateRequestRef.current) return;
       console.error("Ошибка проверки обновлений:", err);
-      setUpdateStatus(dict.settings.integration.checkFailed);
+      setUpdateStatus(
+        String(err).includes("UPDATES_DISABLED")
+          ? dict.settings.integration.updatesDisabled
+          : dict.settings.integration.checkFailed,
+      );
       updateStatusTimerRef.current = setTimeout(() => setUpdateStatus(null), 4000);
     } finally {
       if (updateMountedRef.current && request === updateRequestRef.current) setIsCheckingUpdate(false);

@@ -1,0 +1,4 @@
+[install]
+# Only install releases that are at least 7 days old (seconds). A hijacked
+# package is usually caught and pulled within days of being published.
+minimumReleaseAge = 604800

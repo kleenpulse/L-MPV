@@ -761,6 +761,7 @@ export interface TranslationDict {
       playerUpdateRequired: string;
       runtimeRestartRequired: string;
       downloadMismatch: string;
+      downloadsDisabled: string;
       upscaleBusy: string;
       btnUpdateEngine: string;
       trtRebuildBadge: string;
@@ -1127,6 +1128,7 @@ export interface TranslationDict {
       upToDate: string;
       updateFound: (version: string) => string;
       checkFailed: string;
+      updatesDisabled: string;
       portableEdition: string;
       versionLabel: string;
       pickFolderTitle: string;
