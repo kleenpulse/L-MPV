@@ -7,7 +7,7 @@ import { CapsuleControlsPreview } from "../components/CapsuleControlsPreview";
 import { AppearanceDetailsScroll } from "./AppearanceDetailsScroll";
 import { PlayerStyleDetails } from "./PlayerStyleDetails";
 import { getPlayerTheme, setPlayerTheme, subscribePlayerTheme } from "../../../theme/liquidGlass/preferences";
-import { getSavedControlBarStyle, saveControlBarStyle as saveThemeControlBarStyle } from "../../../theme/controlBarStyle";
+import { getSavedControlBarStyle, saveControlBarStyle as saveThemeControlBarStyle, type ClassicControlBarStyle } from "../../../theme/controlBarStyle";
 import type { PlayerAppearanceProps } from "./appearanceTypes";
 import "../../../styles/modals/settings/player-appearance-settings.css";
 
@@ -19,7 +19,7 @@ export function PlayerAppearanceCard(props: PlayerAppearanceProps) {
   const theme = useSyncExternalStore(subscribePlayerTheme, getPlayerTheme);
   const glassStyle = useSyncExternalStore(subscribePlayerTheme, getGlassStyle);
   const activeStyle = theme === "glass" ? glassStyle : controlBarStyle;
-  const classicStyle = useRef<"modern" | "docked">(activeStyle === "docked" ? "docked" : "modern");
+  const classicStyle = useRef<ClassicControlBarStyle>(activeStyle === "capsule" ? "modern" : activeStyle);
   useEffect(() => {
     if (activeStyle !== "capsule") classicStyle.current = activeStyle;
   }, [activeStyle]);
@@ -32,7 +32,8 @@ export function PlayerAppearanceCard(props: PlayerAppearanceProps) {
     saveControlBarStyle(style);
   };
   const classic = activeStyle !== "capsule";
-  const previewDocked = (classic ? activeStyle : classicStyle.current) === "docked";
+  const previewStyle = classic ? activeStyle : classicStyle.current;
+  const previewDocked = previewStyle === "docked" || previewStyle === "cinema";
   return (
     <section
       className={`option-card player-appearance ${theme === "glass" ? "player-appearance--glass" : ""}`}
@@ -46,7 +47,7 @@ export function PlayerAppearanceCard(props: PlayerAppearanceProps) {
       <div className="player-appearance__body">
         <div className="player-appearance__selector">
           <SelectionRail activeKey={theme} className="media-info__tabs player-appearance__themes" role="tablist" aria-label={dict.settings.appearance.interfaceTheme}>
-            <button type="button" className={`media-info__tab-btn ${theme === "lmpv" ? "media-info__tab-btn--active" : ""}`} role="tab" aria-selected={theme === "lmpv"} onClick={() => setPlayerTheme("lmpv")}>L-MPV</button>
+            <button type="button" className={`media-info__tab-btn ${theme === "lmpv" ? "media-info__tab-btn--active" : ""}`} role="tab" aria-selected={theme === "lmpv"} onClick={() => setPlayerTheme("lmpv")}>Aura</button>
             <button type="button" className={`media-info__tab-btn ${theme === "glass" ? "media-info__tab-btn--active" : ""}`} role="tab" aria-selected={theme === "glass"} onClick={() => setPlayerTheme("glass")}>Liquid Glass</button>
           </SelectionRail>
           <div className="player-appearance__styles" role="group" aria-label={dict.settings.appearance.controlBarStyleTitle}>
@@ -57,7 +58,7 @@ export function PlayerAppearanceCard(props: PlayerAppearanceProps) {
             <button type="button" className="player-appearance__style" aria-pressed={classic} onClick={() => chooseStyle(classicStyle.current)}>
               <div className="visual-bar-preview" aria-hidden="true"><div className="visual-bar-preview__screen"><div className="visual-bar-preview__glow" />
                 {previewDocked ? (
-                  <div className="visual-bar-preview__docked-bar">
+                  <div className={`visual-bar-preview__docked-bar${previewStyle === "cinema" ? " visual-bar-preview__docked-bar--cinema" : ""}`}>
                     <div className="visual-bar-preview__docked-timeline"><div className="visual-bar-preview__progress" style={{ width: "45%" }} /></div>
                     <div className="visual-bar-preview__docked-controls"><div className="visual-bar-preview__btn-play" /><div className="visual-bar-preview__line" /><div className="visual-bar-preview__dot" /></div>
                   </div>
@@ -75,6 +76,7 @@ export function PlayerAppearanceCard(props: PlayerAppearanceProps) {
             <div className="settings-window-compact-grid" role="group" aria-label={dict.settings.appearance.panelPlacement}>
               <button type="button" className={`compact-segment-btn${activeStyle === "modern" ? " compact-segment-btn--active" : ""}`} aria-pressed={activeStyle === "modern"} onClick={() => chooseStyle("modern")}>{dict.settings.appearance.panelFloating}</button>
               <button type="button" className={`compact-segment-btn${activeStyle === "docked" ? " compact-segment-btn--active" : ""}`} aria-pressed={activeStyle === "docked"} onClick={() => chooseStyle("docked")}>{dict.settings.appearance.panelDocked}</button>
+              {theme !== "glass" && <button type="button" className={`compact-segment-btn${activeStyle === "cinema" ? " compact-segment-btn--active" : ""}`} aria-pressed={activeStyle === "cinema"} onClick={() => chooseStyle("cinema")}>{dict.settings.appearance.panelCinema}</button>}
             </div>
           </div>}
           <PlayerStyleDetails {...props} theme={theme} />

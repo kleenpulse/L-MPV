@@ -71,7 +71,7 @@ export const UI_RADIUS_PRESETS: Record<Exclude<UiRadiusLevel, "custom">, UiRadiu
     id: "default",
     label: "Стандартный",
     badge: "16 px (Стандарт)",
-    desc: "Фирменный сбалансированный стиль L-MPV по умолчанию",
+    desc: "Фирменный сбалансированный стиль по умолчанию",
     controlsRadius: 16,
     tokens: calculateRadiusTokens(16),
   },

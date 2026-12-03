@@ -1,8 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "L-MPV",
+  "productName": "Aura",
+  "mainBinaryName": "Aura",
   "version": "../package.json",
-  "identifier": "com.lmpv.player",
+  "identifier": "io.github.kleenpulse.aura",
   "build": {
     "beforeDevCommand": "bun scripts/fetch-binaries.ts --check && bun run dev",
     "devUrl": "http://localhost:1420",
@@ -13,7 +14,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "L-MPV",
+        "title": "Aura",
         "width": 1280,
         "height": 720,
         "minWidth": 560,
@@ -27,7 +28,7 @@
       {
         "label": "mediainfo",
         "create": false,
-        "title": "L-MPV MediaInfo",
+        "title": "Aura MediaInfo",
         "width": 655,
         "height": 685,
         "minWidth": 460,

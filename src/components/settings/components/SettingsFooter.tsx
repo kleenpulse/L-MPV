@@ -81,7 +81,7 @@ export function SettingsFooter({
 
   const brandNode = (
     <span className="settings-footer__title">
-      L<span className="settings-footer__title-hyphen">-</span>MPV
+      Aura
     </span>
   );
 
@@ -89,7 +89,7 @@ export function SettingsFooter({
     <>
       <button
         type="button"
-        onClick={() => openUrl("https://github.com/Menely/L-MPV")}
+        onClick={() => openUrl("https://github.com/kleenpulse/L-MPV")}
         className="settings-footer__icon-btn"
         title={dict.settings.integration.githubTooltip}
         aria-label={dict.settings.integration.githubTooltip}

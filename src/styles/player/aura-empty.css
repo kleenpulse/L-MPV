@@ -1,0 +1,28 @@
+/* The screen with nothing open: the name over a halo in the accent colour. */
+
+.aura-empty__halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(72vmin, 620px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--accent) 22%, transparent) 0%,
+    color-mix(in oklab, var(--accent) 9%, transparent) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.aura-empty__name {
+  position: relative;
+  font-family: var(--font-outfit);
+  font-size: clamp(40px, 7vw, 76px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}

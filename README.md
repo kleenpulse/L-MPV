@@ -1,3 +1,13 @@
+# Aura
+
+> **Aura is a fork of [L-MPV](https://github.com/Menely/L-MPV)** by Menely, under the same GPL-3.0 licence.
+>
+> What this fork changes: its own name, a "Cinema" control style that draws the controls straight on the picture, and the Nebula palette with a gold accent as the default look. The updater and AI upscaling are switched off here, and the native libraries are fetched from their publishers and checked against pinned hashes (see [Native libraries](#2-native-libraries) below).
+>
+> Everything below this note is upstream's documentation for L-MPV. Its screenshots show upstream's look, and its download, release and Telegram links belong to upstream, not to this fork.
+
+---
+
 <p align="center">
   <img src="./assets/banner.png" alt="L-MPV Banner" width="100%" style="border-radius: 12px;">
 </p>

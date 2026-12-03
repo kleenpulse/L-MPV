@@ -19,7 +19,7 @@ import { useOsd, showOsd } from "./hooks/useOsd";
 import { useAutoUpscale } from "./hooks/useAutoUpscale";
 import { getCurrentWindow, PhysicalSize } from "@tauri-apps/api/window";
 import { open } from "@tauri-apps/plugin-dialog";
-import { EmptyScreen } from "./components/player/EmptyScreen";
+import { AuraEmptyScreen as EmptyScreen } from "./components/player/AuraEmptyScreen";
 import "./index.css";
 import { Titlebar } from "./components/player/Titlebar";
 import { FileDragPreview } from "./components/player/FileDragPreview";
@@ -35,6 +35,7 @@ import { GlassHud } from "./components/player/GlassHud";
 import { triggerVolumeFeedback } from "./utils/volumeFeedback";
 import { UpdateInfo } from "./components/modals/UpdateModal";
 import { useAppUpdater } from "./hooks/useAppUpdater";
+import { useHoldControlsWhilePaused } from "./hooks/useHoldControlsWhilePaused";
 import { getVisualizerConfig, saveVisualizerConfig, VisualizerMode } from "./components/player/AudioVisualizer";
 import { applyAccentColor } from "./theme/colors";
 import {
@@ -334,7 +335,9 @@ function App() {
   }, [hideControlsInUpperHalf, isFullscreen]);
 
   const shouldHideControlsInUpperHalf = hasMedia && hideControlsInUpperHalf && isCursorInUpperHalf;
-  const isControlsVisible = hasMedia && !isIdle && !shouldHideControlsInUpperHalf;
+  const holdControls = useHoldControlsWhilePaused(hasMedia && mediaInfo?.paused === true);
+  const isChromeIdle = isIdle && !holdControls;
+  const isControlsVisible = hasMedia && !isChromeIdle && !shouldHideControlsInUpperHalf;
   const playerTheme = useSyncExternalStore(subscribePlayerTheme, getPlayerTheme);
   const subtitleUpdateQueueRef = useRef<Promise<unknown>>(Promise.resolve());
   // Measure the rendered panel: capsule, modern, docked and CSS zoom have
@@ -1363,7 +1366,7 @@ function App() {
   return (
     <div
       className={`app-container ${
-        isIdle && hasMedia ? "app-container--idle" : ""
+        isChromeIdle && hasMedia ? "app-container--idle" : ""
       } ${!hasMedia ? "app-container--empty" : ""} ${
         shouldHideControlsInUpperHalf ? "app-container--hide-controls" : ""
       } ${isPlaylistOpen ? "app-container--playlist-open" : ""}`}
@@ -1371,7 +1374,7 @@ function App() {
       onDragOver={handleDragOver}
       >
       <FileDragPreview onFileDrop={handleDroppedFile} />
-      <Titlebar title="L-MPV" mediaTitle={mediaTitle} />
+      <Titlebar title="Aura" mediaTitle={mediaTitle} />
 
       {/* Футуристичный стеклянный Glass HUD: парящие уведомления и центральный Flash-глиф Play/Pause */}
       <GlassHud

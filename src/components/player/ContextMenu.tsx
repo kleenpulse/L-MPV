@@ -28,6 +28,7 @@ import {
   saveTimeFormat,
 } from "../../utils/timeFormatUtils";
 import {
+  type ClassicControlBarStyle,
   type ControlBarStyle,
   getSavedControlBarStyle,
   saveControlBarStyle,
@@ -177,8 +178,8 @@ export function ContextMenu({
   const [controlBarStyle, setControlBarStyle] = useState<ControlBarStyle>(() =>
     getSavedControlBarStyle(getPlayerTheme()),
   );
-  const lastClassicStyleRef = useRef<"modern" | "docked">(
-    controlBarStyle === "docked" ? "docked" : "modern",
+  const lastClassicStyleRef = useRef<ClassicControlBarStyle>(
+    controlBarStyle === "capsule" ? "modern" : controlBarStyle,
   );
   useEffect(() => {
     if (controlBarStyle !== "capsule") {

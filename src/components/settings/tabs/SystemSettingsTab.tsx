@@ -115,9 +115,9 @@ export function SystemSettingsTab(): React.ReactElement {
     const vramGb = (diag.gpu_vram_mb / 1024).toFixed(1);
     const report = [
       "========================================",
-      `=== L-MPV System Diagnostics Report ===`,
+      `=== Aura System Diagnostics Report ===`,
       "========================================",
-      `Application: L-MPV v${diag.app_version} (${diag.app_arch})`,
+      `Application: Aura v${diag.app_version} (${diag.app_arch})`,
       `Mode: ${diag.is_portable ? "Portable" : "Installed"}`,
       `OS: ${diag.os_name}${diag.os_build ? ` (build ${diag.os_build})` : ""}`,
       `Exe Directory: ${diag.app_exe_dir}${diag.exe_dir_writable === false ? " [READ-ONLY]" : ""}`,
@@ -152,7 +152,7 @@ export function SystemSettingsTab(): React.ReactElement {
       `TensorRT Acceleration: ${diag.gpu_supports_tensorrt ? "Supported" : "Not supported"}`,
       "",
       `[Windows Shell Integration]`,
-      `Explorer Context Menu ("L-MPV MediaInfo"): ${isContextMenuRegistered ? "Registered" : "Not registered"}`,
+      `Explorer Context Menu ("Aura MediaInfo"): ${isContextMenuRegistered ? "Registered" : "Not registered"}`,
       "========================================",
     ].join("\n");
 

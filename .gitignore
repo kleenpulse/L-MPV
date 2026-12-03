@@ -159,3 +159,6 @@ unpacked-*/
 /docs/color-audit-*/
 /docs/interaction-audit-*/
 /docs/mockups*/
+
+# Local design-lint tool settings and cache (not part of the project)
+/.impeccable/

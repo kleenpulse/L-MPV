@@ -9,6 +9,10 @@
 /// Set this only to a repository whose releases you control. The updater
 /// trusts a `checksums.json` published in the same release as the files it
 /// replaces, so whoever can publish there can replace this executable.
+///
+/// The updater still looks for a release asset named `l-mpv.exe`, upstream's
+/// name. This fork's release workflow publishes `Aura.exe`, so make the two
+/// agree before setting a repository here.
 pub const UPDATE_REPO: Option<&str> = None;
 
 /// Whether the AI-upscale runtime (AnimeJaNai bridge, TensorRT, DirectML,

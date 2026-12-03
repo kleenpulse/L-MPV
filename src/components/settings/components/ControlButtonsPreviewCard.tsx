@@ -615,7 +615,7 @@ export const ControlButtonsPreviewCard: React.FC<ControlButtonsPreviewCardProps>
 
   const canvasStyleClass = isCapsule
     ? "control-buttons-builder__canvas--capsule"
-    : controlBarStyle === "docked"
+    : controlBarStyle === "docked" || controlBarStyle === "cinema"
       ? "control-buttons-builder__canvas--docked"
       : "control-buttons-builder__canvas--modern";
 

@@ -38,7 +38,7 @@ import type { ModelFileItem } from "../../upscale/types";
 import type { AmbientMode } from "../../../utils/ambientSettingsUtils";
 import type { TimeDisplayPosition } from "../../../utils/timePositionUtils";
 import type { TimeFormatMode } from "../../../utils/timeFormatUtils";
-import type { ControlBarStyle } from "../../../theme/controlBarStyle";
+import type { ClassicControlBarStyle, ControlBarStyle } from "../../../theme/controlBarStyle";
 import type { PlayerTheme } from "../../../theme/liquidGlass/preferences";
 import type {
   HeatmapConfig,
@@ -140,7 +140,7 @@ export interface ContextMenuBuilderParams {
   timeFormat: TimeFormatMode;
   playerTheme: PlayerTheme;
   controlBarStyle: ControlBarStyle;
-  classicStyle: "modern" | "docked";
+  classicStyle: ClassicControlBarStyle;
   userPresets: SettingsPreset[];
   activePresetId: string | null;
   upscaleModels: ModelFileItem[];
@@ -765,10 +765,10 @@ export function buildContextMenuItems(params: ContextMenuBuilderParams): MenuIte
           { type: "header" as const, label: dict.settings.appearance.interfaceTheme },
           {
             type: "item" as const,
-            label: "L-MPV",
+            label: "Aura",
             active: playerTheme === "lmpv",
             indicator: "dot" as const,
-            action: () => handleSelectPlayerTheme("lmpv", "L-MPV"),
+            action: () => handleSelectPlayerTheme("lmpv", "Aura"),
           },
           {
             type: "item" as const,
@@ -811,6 +811,14 @@ export function buildContextMenuItems(params: ContextMenuBuilderParams): MenuIte
                 action: () =>
                   handleSelectControlBarStyle("docked", dict.settings.appearance.panelDocked),
               },
+              ...(playerTheme === "glass" ? [] : [{
+                type: "item" as const,
+                label: dict.settings.appearance.panelCinema,
+                active: isClassic && classicStyle === "cinema",
+                indicator: "dot" as const,
+                action: () =>
+                  handleSelectControlBarStyle("cinema", dict.settings.appearance.panelCinema),
+              }]),
             ],
           },
         ],

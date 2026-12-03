@@ -19,6 +19,7 @@
 @import "./styles/player/controls/controls-modern.css";
 @import "./styles/player/controls/controls-docked.css";
 @import "./styles/player/controls/controls-capsule.css";
+@import "./styles/player/controls/controls-cinema.css";
 @import "./styles/player/controls/speed-control.css";
 @import "./styles/player/controls/controls-overflow.css";
 @import "./styles/player/controls/seek-indicator.css";
