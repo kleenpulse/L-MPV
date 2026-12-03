@@ -4,9 +4,9 @@
   "version": "../package.json",
   "identifier": "com.lmpv.player",
   "build": {
-    "beforeDevCommand": "npm run dev",
+    "beforeDevCommand": "bun scripts/fetch-binaries.ts --check && npm run dev",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "npm run build",
+    "beforeBuildCommand": "bun scripts/fetch-binaries.ts --check && npm run build",
     "frontendDist": "../dist"
   },
   "app": {

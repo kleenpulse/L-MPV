@@ -733,23 +733,15 @@ npm ci
 
 ### 2. Нативные библиотеки
 
-Файлы `libmpv-2.dll`, `ffmpeg.exe` и `mediainfo.dll` не хранятся в Git. Загрузите пакет из релиза `deps-v1`, который использует и автоматическая сборка проекта:
+Файлы `libmpv-2.dll`, `ffmpeg.exe` и `mediainfo.dll` не хранятся в Git. Этот форк загружает их у издателей и сверяет размер и SHA-256 каждого файла с закреплёнными значениями в `scripts/binary-pins.ts`:
 
 ```powershell
-New-Item -ItemType Directory -Force -Path src-tauri/binaries | Out-Null
-Invoke-WebRequest -Uri "https://github.com/Menely/L-MPV/releases/download/deps-v1/mpv_libs.zip" -OutFile "mpv_libs.zip"
-Expand-Archive -LiteralPath "mpv_libs.zip" -DestinationPath "src-tauri/binaries" -Force
-Remove-Item -LiteralPath "mpv_libs.zip"
-
-foreach ($name in @("libmpv-2.dll", "ffmpeg.exe", "mediainfo.dll")) {
-    $nativeFile = Join-Path "src-tauri/binaries" $name
-    if (!(Test-Path -LiteralPath $nativeFile) -or (Get-Item -LiteralPath $nativeFile).Length -eq 0) {
-        throw "Missing or empty file: $nativeFile"
-    }
-}
+bun scripts/fetch-binaries.ts
 ```
 
-При недоступности загрузки откройте [релиз deps-v1](https://github.com/Menely/L-MPV/releases/tag/deps-v1), скачайте `mpv_libs.zip` вручную и распакуйте три файла непосредственно в `src-tauri/binaries/`.
+Первый запуск загружает около 200 МБ в `.binaries-cache/` и помещает три файла в `src-tauri/binaries/`. Если файл уже есть на диске, укажите его папку через `--from <dir>`: копия используется только при совпадении с закреплёнными значениями. Команда `bun scripts/fetch-binaries.ts --check` проверяет файлы без загрузки и выполняется перед каждой сборкой.
+
+Закреплённая libmpv собрана под LGPL и не содержит фильтра `vf_animejanai`, поэтому ИИ-апскейлинг в этом форке недоступен.
 
 ### 3. Запуск в режиме разработки
 
