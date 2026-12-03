@@ -19,5 +19,6 @@ export function upscaleErrorMessage(error: unknown, dict: TranslationDict): stri
   if (text.includes("UPSCALE_MODEL_REBUILD")) return ui.trtRebuildRequired;
   if (text.includes("UPSCALE_DOWNLOAD_MISMATCH")) return ui.downloadMismatch;
   if (text.includes("UPSCALE_BUSY")) return ui.upscaleBusy;
+  if (text.includes("UPSCALE_DOWNLOADS_DISABLED")) return ui.downloadsDisabled;
   return text;
 }

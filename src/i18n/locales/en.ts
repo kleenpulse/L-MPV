@@ -900,6 +900,7 @@ export const en: TranslationDict = {
       playerUpdateRequired: "libmpv does not match this player build. Update the player and libmpv from the same package.",
       runtimeRestartRequired: "Before replacing libraries, restart the player and click Update engine without enabling upscaling first.",
       downloadMismatch: "The available engine package does not match this player version. Check for a player update or try again later.",
+      downloadsDisabled: "Engine downloads are turned off in this build.",
       upscaleBusy: "Wait for engine installation or compilation to finish.",
       btnUpdateEngine: "Update engine",
       trtRebuildBadge: "Rebuild",
