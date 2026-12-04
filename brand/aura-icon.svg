@@ -1,0 +1,31 @@
+<!--
+  Aura app icon: the letter A in gold on a dark tile, with the play shape
+  where the bar of the letter would be.
+
+  Every file in src-tauri/icons is generated from this one:
+    bun run tauri icon brand/aura-icon.svg
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#143031"/>
+      <stop offset=".5" stop-color="#0a1819"/>
+      <stop offset="1" stop-color="#050a0b"/>
+    </linearGradient>
+    <radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="512" cy="512" r="470">
+      <stop offset="0" stop-color="#e6c27a" stop-opacity=".2"/>
+      <stop offset=".6" stop-color="#e6c27a" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#e6c27a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="512" y1="220" x2="512" y2="820">
+      <stop offset="0" stop-color="#f7e6b9"/>
+      <stop offset=".55" stop-color="#e6c27a"/>
+      <stop offset="1" stop-color="#cf9f4c"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="url(#tile)"/>
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="url(#halo)"/>
+  <rect x="37" y="37" width="950" height="950" rx="219" fill="none" stroke="#2b5d5e" stroke-opacity=".6" stroke-width="10"/>
+  <path d="M306 770 L512 262 L718 770" fill="none" stroke="url(#gold)" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M582 676 L468 610.18 L468 741.82 Z" fill="#eaf2f1" stroke="#eaf2f1" stroke-width="34" stroke-linejoin="round"/>
+</svg>
