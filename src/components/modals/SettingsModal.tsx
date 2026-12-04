@@ -38,6 +38,7 @@ import {
   normalizeAmbientSettings,
 } from "../../utils/ambientSettingsUtils";
 import type { AmbientSettings } from "../../utils/ambientSettingsUtils";
+import { AURA_RELEASES_URL } from "../../utils/auraLinks";
 import {
   getSavedSeekStepSeconds,
   getSavedSkipOpeningSeconds,
@@ -709,7 +710,7 @@ export function SettingsModal({ onClose, onShowUpdate }: SettingsModalProps) {
         download_url: "",
         asset_name: "",
         published_at: "",
-        release_url: `https://github.com/Menely/L-MPV/releases/tag/v${appVersion}`,
+        release_url: AURA_RELEASES_URL,
       };
       setFoundUpdate(fallbackInfo);
       onShowUpdate(fallbackInfo);
