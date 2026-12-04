@@ -1,0 +1,8 @@
+<!--
+  Aura mark in one colour. It takes the colour of the text around it
+  (currentColor), so it works on any surface.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" color="#0a1819">
+  <path d="M306 770 L512 262 L718 770" fill="none" stroke="currentColor" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M582 676 L468 610.18 L468 741.82 Z" fill="currentColor" stroke="currentColor" stroke-width="34" stroke-linejoin="round"/>
+</svg>

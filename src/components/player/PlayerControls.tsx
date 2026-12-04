@@ -55,7 +55,7 @@ import {
   ControlBarStyle,
   getSavedControlBarStyle,
 } from "../../theme/controlBarStyle";
-import { getPlayerTheme, type PlayerTheme } from "../../theme/liquidGlass/preferences";
+import { getPlayerTheme } from "../../theme/liquidGlass/preferences";
 import {
   type UtilityButtonId,
   getSavedUtilityCards,
@@ -76,7 +76,6 @@ import {
   formatSpeedValue,
   SPEED_PRESETS,
   SpeedIcon,
-  PlayPauseMorphIcon,
   VolumeMorphIcon,
   FullscreenMorphIcon,
   PinMorphIcon,
@@ -202,7 +201,6 @@ export function PlayerControls({
   const [hotkeys, setHotkeys] = useState<Record<string, string[]>>(() => getCustomHotkeys());
   const [timePosition, setTimePosition] = useState<TimeDisplayPosition>(() => getSavedTimePosition());
   const [timeFormat, setTimeFormat] = useState<TimeFormatMode>(() => getSavedTimeFormat());
-  const [playerTheme, setPlayerThemeState] = useState<PlayerTheme>(() => getPlayerTheme());
   const [controlBarStyle, setControlBarStyle] = useState<ControlBarStyle>(() =>
     getSavedControlBarStyle(getPlayerTheme()),
   );
@@ -231,7 +229,6 @@ export function PlayerControls({
       setTimePosition(getSavedTimePosition());
       setTimeFormat(getSavedTimeFormat());
       const activeTheme = getPlayerTheme();
-      setPlayerThemeState(activeTheme);
       setControlBarStyle(getSavedControlBarStyle(activeTheme));
       setUtilityCards(getSavedUtilityCards());
     };
@@ -928,11 +925,7 @@ export function PlayerControls({
         id="btn-play-pause"
         aria-label={paused ? dict.controls.play : dict.controls.pause}
       >
-        {controlBarStyle === "cinema" ? (
-          paused ? <Play fill="currentColor" /> : <Pause fill="currentColor" />
-        ) : (
-          <PlayPauseMorphIcon paused={paused} theme={playerTheme} />
-        )}
+        {paused ? <Play fill="currentColor" /> : <Pause fill="currentColor" />}
       </button>
 
       {visibleButtons.seekButtons !== false && (
