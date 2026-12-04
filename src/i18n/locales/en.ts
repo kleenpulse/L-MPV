@@ -1025,7 +1025,7 @@ export const en: TranslationDict = {
     },
     integrationFields: {
       fileAssocTitle: "File Associations (Windows)",
-      fileAssocSubtitle: "Associate video and audio files with Aura by default in Explorer",
+      fileAssocSubtitle: "Add Aura to “Open with” for video and audio files, then choose it as the default in Windows Settings",
       fileAssocDesc: "Configure video and audio file associations with Aura. This allows opening files directly via double-click in Windows Explorer.",
       errReg: (err) => `[ERROR] Failed to register: ${err}`,
       statusLinking: "Linking files…",

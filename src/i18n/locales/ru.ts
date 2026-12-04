@@ -1029,7 +1029,7 @@ export const ru: TranslationDict = {
     },
     integrationFields: {
       fileAssocTitle: "Ассоциации файлов (Windows)",
-      fileAssocSubtitle: "Связывание видео- и аудиофайлов с Aura по умолчанию в Проводнике",
+      fileAssocSubtitle: "Добавляет Aura в «Открыть с помощью» для видео- и аудиофайлов; сделать её приложением по умолчанию можно в параметрах Windows",
       fileAssocDesc: "Настройте ассоциации видео- и аудиофайлов с Aura. Это позволит открывать файлы напрямую по двойному клику в Проводнике Windows.",
       errReg: (err) => `[ERROR] Не удалось зарегистрировать: ${err}`,
       statusLinking: "Связывание файлов…",
