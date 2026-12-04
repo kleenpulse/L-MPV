@@ -1123,7 +1123,6 @@ export interface TranslationDict {
     };
     integration: {
       githubTooltip: string;
-      telegramTooltip: string;
       checkUpdates: string;
       checking: string;
       upToDate: string;

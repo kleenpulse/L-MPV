@@ -1329,7 +1329,6 @@ export const ru: TranslationDict = {
     },
     integration: {
       githubTooltip: "Сорсы на GitHub",
-      telegramTooltip: "Telegram-канал автора",
       checkUpdates: "Проверить обновления",
       checking: "Проверка…",
       upToDate: "Актуальная версия",

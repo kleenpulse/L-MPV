@@ -1325,7 +1325,6 @@ export const en: TranslationDict = {
     },
     integration: {
       githubTooltip: "GitHub Source",
-      telegramTooltip: "Author's Telegram",
       checkUpdates: "Check for Updates",
       checking: "Checking…",
       upToDate: "Current version",

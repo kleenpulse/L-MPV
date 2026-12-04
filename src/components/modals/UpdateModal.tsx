@@ -19,6 +19,7 @@ import {
 } from "../../theme/controlBarStyle";
 import { notifyLiquidGlassAnimation } from "../../theme/liquidGlass/LiquidGlassSync";
 import type { AppUpdaterController } from "../../hooks/useAppUpdater";
+import { AURA_RELEASES_URL } from "../../utils/auraLinks";
 import {
   AppLogoIcon,
   VersionPicker,
@@ -165,7 +166,7 @@ export const UpdateModal: React.FC<UpdateModalProps> = ({
   const releasePageUrl =
     selectedRelease.release_url && selectedRelease.release_url.trim()
       ? selectedRelease.release_url
-      : `https://github.com/Menely/L-MPV/releases/tag/v${targetVersion}`;
+      : AURA_RELEASES_URL;
 
   const handleInstall = async () => {
     if (updater) {

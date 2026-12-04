@@ -38,6 +38,7 @@ import {
   normalizeAmbientSettings,
 } from "../../utils/ambientSettingsUtils";
 import type { AmbientSettings } from "../../utils/ambientSettingsUtils";
+import { AURA_RELEASES_URL } from "../../utils/auraLinks";
 import { UpdateInfo } from "../modals/UpdateModal";
 import { PresetsSection } from "./sections/PresetsSection";
 import { UpscalingSettingsSection } from "./sections/UpscalingSettingsSection";
@@ -802,7 +803,7 @@ export function SettingsPanel({ onClose, onShowUpdate }: SettingsPanelProps) {
         download_url: "",
         asset_name: "",
         published_at: "",
-        release_url: `https://github.com/Menely/L-MPV/releases/tag/v${appVersion}`,
+        release_url: AURA_RELEASES_URL,
       };
       setFoundUpdate(fallbackInfo);
       onShowUpdate(fallbackInfo);
