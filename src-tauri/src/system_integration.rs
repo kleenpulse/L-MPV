@@ -36,6 +36,49 @@ fn notify_shell_associations_changed() {
     }
 }
 
+const AURA_PROG_IDS: [&str; 2] = ["AuraPlayer.Video", "AuraPlayer.Audio"];
+
+/// Lists Aura under "Open with" for one extension in `classes`
+/// (HKCU\Software\Classes).
+///
+/// The extension key's default value is deliberately left alone. It belongs to
+/// whichever program already handles the type: `.ts` is both MPEG transport
+/// stream and TypeScript, and overwriting it took TypeScript files away from
+/// the editor. Windows 10/11 ignore that value once the user has chosen a
+/// default, and the user makes Aura the default in Settings → Default apps,
+/// where the Capabilities key lists it.
+#[cfg(target_os = "windows")]
+fn offer_for_extension(classes: &winreg::RegKey, ext: &str, prog_id: &str) -> std::io::Result<()> {
+    let (ext_key, _) = classes.create_subkey(ext)?;
+    let (open_with, _) = ext_key.create_subkey("OpenWithProgids")?;
+    open_with.set_value(prog_id, &"")
+}
+
+/// Removes Aura's entries for one extension and leaves everything else as it
+/// was. Returns whether the extension key existed.
+///
+/// The default value is deleted only when it names an Aura ProgID, which only
+/// older builds wrote there; another program's default is never touched.
+#[cfg(target_os = "windows")]
+fn withdraw_from_extension(classes: &winreg::RegKey, ext: &str) -> bool {
+    use winreg::enums::KEY_ALL_ACCESS;
+
+    let Ok(ext_key) = classes.open_subkey_with_flags(ext, KEY_ALL_ACCESS) else {
+        return false;
+    };
+    if let Ok(current) = ext_key.get_value::<String, _>("") {
+        if AURA_PROG_IDS.contains(&current.as_str()) {
+            let _ = ext_key.delete_value("");
+        }
+    }
+    if let Ok(open_with) = ext_key.open_subkey_with_flags("OpenWithProgids", KEY_ALL_ACCESS) {
+        for prog_id in AURA_PROG_IDS {
+            let _ = open_with.delete_value(prog_id);
+        }
+    }
+    true
+}
+
 /// Получение акцентного цвета Windows из настроек DWM реестра.
 #[tauri::command]
 pub fn get_windows_accent_color() -> Result<String, String> {
@@ -176,51 +219,23 @@ pub fn register_file_associations(locale: Option<String>) -> Result<Vec<String>,
             }
         }
 
-        // 4. Привязка видеоформатов
-        for &ext in VIDEO_EXTENSIONS {
-            match classes.create_subkey(ext) {
-                Ok((ext_key, _)) => {
-                    let _ = ext_key.set_value("", &video_prog_id);
-                    if let Ok((open_with, _)) = ext_key.create_subkey("OpenWithProgids") {
-                        let _ = open_with.set_value(video_prog_id, &"");
-                    }
-                    logs.push(if is_ru {
-                        format!("[OK] Привязано видео: {}", ext)
-                    } else {
-                        format!("[OK] Associated video: {}", ext)
-                    });
-                }
-                Err(e) => {
-                    logs.push(if is_ru {
-                        format!("[WARN] Ошибка привязки {}: {}", ext, e)
-                    } else {
-                        format!("[WARN] Failed to associate {}: {}", ext, e)
-                    });
-                }
-            }
-        }
-
-        // 5. Привязка аудиоформатов
-        for &ext in AUDIO_EXTENSIONS {
-            match classes.create_subkey(ext) {
-                Ok((ext_key, _)) => {
-                    let _ = ext_key.set_value("", &audio_prog_id);
-                    if let Ok((open_with, _)) = ext_key.create_subkey("OpenWithProgids") {
-                        let _ = open_with.set_value(audio_prog_id, &"");
-                    }
-                    logs.push(if is_ru {
-                        format!("[OK] Привязано аудио: {}", ext)
-                    } else {
-                        format!("[OK] Associated audio: {}", ext)
-                    });
-                }
-                Err(e) => {
-                    logs.push(if is_ru {
-                        format!("[WARN] Ошибка привязки {}: {}", ext, e)
-                    } else {
-                        format!("[WARN] Failed to associate {}: {}", ext, e)
-                    });
-                }
+        // 4–5. Offer Aura for each format through "Open with" only.
+        let offers = VIDEO_EXTENSIONS
+            .iter()
+            .map(|&ext| (ext, video_prog_id))
+            .chain(AUDIO_EXTENSIONS.iter().map(|&ext| (ext, audio_prog_id)));
+        for (ext, prog_id) in offers {
+            match offer_for_extension(&classes, ext, prog_id) {
+                Ok(()) => logs.push(if is_ru {
+                    format!("[OK] Добавлено в «Открыть с помощью»: {}", ext)
+                } else {
+                    format!("[OK] Added to 'Open with': {}", ext)
+                }),
+                Err(e) => logs.push(if is_ru {
+                    format!("[WARN] Ошибка привязки {}: {}", ext, e)
+                } else {
+                    format!("[WARN] Failed to associate {}: {}", ext, e)
+                }),
             }
         }
 
@@ -292,16 +307,7 @@ pub fn unregister_file_associations(locale: Option<String>) -> Result<Vec<String
             });
 
             for &ext in VIDEO_EXTENSIONS.iter().chain(AUDIO_EXTENSIONS.iter()) {
-                if let Ok(ext_key) = classes.open_subkey_with_flags(ext, KEY_ALL_ACCESS) {
-                    if let Ok(val) = ext_key.get_value::<String, _>("") {
-                        if val == "AuraPlayer.Video" || val == "AuraPlayer.Audio" {
-                            let _ = ext_key.delete_value("");
-                        }
-                    }
-                    if let Ok(open_with) = ext_key.open_subkey_with_flags("OpenWithProgids", KEY_ALL_ACCESS) {
-                        let _ = open_with.delete_value("AuraPlayer.Video");
-                        let _ = open_with.delete_value("AuraPlayer.Audio");
-                    }
+                if withdraw_from_extension(&classes, ext) {
                     logs.push(if is_ru {
                         format!("[OK] Очищено расширение: {}", ext)
                     } else {
@@ -1050,5 +1056,134 @@ pub fn open_path_in_explorer(path: String) -> Result<(), String> {
     #[cfg(not(windows))]
     {
         return Err("Только Windows".into());
+    }
+}
+
+#[cfg(all(test, windows))]
+mod association_tests {
+    use super::*;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use winreg::enums::{HKEY_CURRENT_USER, KEY_ALL_ACCESS};
+    use winreg::RegKey;
+
+    static NEXT: AtomicUsize = AtomicUsize::new(0);
+
+    /// A throwaway key under HKCU\Software that stands in for Software\Classes,
+    /// so the tests never touch the machine's real file associations.
+    struct ScratchClasses {
+        name: String,
+        key: RegKey,
+    }
+
+    impl ScratchClasses {
+        fn new() -> Self {
+            let name = format!(
+                "AuraAssocTest-{}-{}",
+                std::process::id(),
+                NEXT.fetch_add(1, Ordering::Relaxed)
+            );
+            let software = RegKey::predef(HKEY_CURRENT_USER)
+                .open_subkey_with_flags("Software", KEY_ALL_ACCESS)
+                .unwrap();
+            let (key, _) = software.create_subkey(&name).unwrap();
+            Self { name, key }
+        }
+
+        fn ext_with(&self, ext: &str, default: Option<&str>, open_with: &[&str]) {
+            let (ext_key, _) = self.key.create_subkey(ext).unwrap();
+            if let Some(default) = default {
+                ext_key.set_value("", &default).unwrap();
+            }
+            let (list, _) = ext_key.create_subkey("OpenWithProgids").unwrap();
+            for prog_id in open_with {
+                list.set_value(*prog_id, &"").unwrap();
+            }
+        }
+
+        fn default_of(&self, ext: &str) -> Option<String> {
+            self.key.open_subkey(ext).unwrap().get_value::<String, _>("").ok()
+        }
+
+        fn open_with_of(&self, ext: &str) -> Vec<String> {
+            let mut names: Vec<String> = self
+                .key
+                .open_subkey(format!("{ext}\\OpenWithProgids"))
+                .unwrap()
+                .enum_values()
+                .map(|value| value.unwrap().0)
+                .collect();
+            names.sort();
+            names
+        }
+    }
+
+    impl Drop for ScratchClasses {
+        fn drop(&mut self) {
+            assert!(self.name.starts_with("AuraAssocTest-"));
+            let software = RegKey::predef(HKEY_CURRENT_USER)
+                .open_subkey_with_flags("Software", KEY_ALL_ACCESS)
+                .unwrap();
+            let _ = software.delete_subkey_all(&self.name);
+        }
+    }
+
+    #[test]
+    fn offering_keeps_another_programs_default() {
+        let classes = ScratchClasses::new();
+        classes.ext_with(".ts", Some("VSCode.ts"), &["VSCode.ts"]);
+
+        offer_for_extension(&classes.key, ".ts", "AuraPlayer.Video").unwrap();
+
+        assert_eq!(classes.default_of(".ts").as_deref(), Some("VSCode.ts"));
+        assert_eq!(classes.open_with_of(".ts"), ["AuraPlayer.Video", "VSCode.ts"]);
+    }
+
+    #[test]
+    fn offering_a_new_extension_sets_no_default() {
+        let classes = ScratchClasses::new();
+
+        offer_for_extension(&classes.key, ".flv", "AuraPlayer.Video").unwrap();
+
+        assert_eq!(classes.default_of(".flv"), None);
+        assert_eq!(classes.open_with_of(".flv"), ["AuraPlayer.Video"]);
+    }
+
+    #[test]
+    fn offer_then_withdraw_leaves_the_extension_as_it_was() {
+        let classes = ScratchClasses::new();
+        classes.ext_with(".mp4", Some("VLC.mp4"), &["VLC.mp4", "SomePlayer.mp4"]);
+
+        offer_for_extension(&classes.key, ".mp4", "AuraPlayer.Video").unwrap();
+        assert!(withdraw_from_extension(&classes.key, ".mp4"));
+
+        assert_eq!(classes.default_of(".mp4").as_deref(), Some("VLC.mp4"));
+        assert_eq!(classes.open_with_of(".mp4"), ["SomePlayer.mp4", "VLC.mp4"]);
+    }
+
+    #[test]
+    fn withdrawing_clears_a_default_written_by_an_older_build() {
+        let classes = ScratchClasses::new();
+        classes.ext_with(".mp3", Some("AuraPlayer.Audio"), &["AuraPlayer.Audio", "VLC.mp3"]);
+
+        assert!(withdraw_from_extension(&classes.key, ".mp3"));
+
+        assert_eq!(classes.default_of(".mp3"), None);
+        assert_eq!(classes.open_with_of(".mp3"), ["VLC.mp3"]);
+    }
+
+    #[test]
+    fn withdrawing_an_extension_that_was_never_registered_creates_nothing() {
+        let classes = ScratchClasses::new();
+
+        assert!(!withdraw_from_extension(&classes.key, ".wma"));
+        assert!(classes.key.open_subkey(".wma").is_err());
+    }
+
+    #[test]
+    fn every_listed_extension_is_a_plain_dotted_name() {
+        for ext in VIDEO_EXTENSIONS.iter().chain(AUDIO_EXTENSIONS.iter()) {
+            assert!(ext.starts_with('.') && ext.len() > 1, "{ext}");
+            assert!(!ext.contains(['\\', '/', ' ']), "{ext}");
+        }
     }
 }
