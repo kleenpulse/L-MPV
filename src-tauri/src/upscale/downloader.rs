@@ -368,10 +368,8 @@ pub async fn download_inference_engine_impl(
 
     let staging = std::sync::Arc::new(InstallStaging::new(&root)?);
     let inf_dir = staging.0.clone();
-    let published = client.get("https://github.com/Menely/L-MPV/releases/download/inference-v1/dependency-sources.json")
-        .timeout(Duration::from_secs(30)).send().await.map_err(|e| e.to_string())?
-        .error_for_status().map_err(|e| e.to_string())?.text().await.map_err(|e| e.to_string())?;
-    let contract: serde_json::Value = serde_json::from_str(published.trim_start_matches('\u{feff}')).map_err(|e| e.to_string())?;
+    // The pinned manifest is compiled in: a republished release cannot change what is accepted.
+    let contract: serde_json::Value = serde_json::from_str(crate::fork_policy::INFERENCE_SOURCES.trim_start_matches('\u{feff}')).map_err(|e| e.to_string())?;
     let pins: serde_json::Value = serde_json::from_str(include_str!("../../../scripts/animejanai-dependencies.json")).map_err(|e| e.to_string())?;
     super::compatibility::verify_download_contract(&contract)?;
     let _ = fs::create_dir_all(&inf_dir);
@@ -402,7 +400,7 @@ pub async fn download_inference_engine_impl(
 
     let result: Result<String, String> = async {
         // 1. Загрузка и распаковка базовых мостов aji (aji.dll, aji_dml.dll, aji_trt.dll)
-        let aji_url = "https://github.com/Menely/L-MPV/releases/download/inference-v1/aji-windows-x64.zip";
+        let aji_url = crate::fork_policy::inference_asset_url("aji-windows-x64.zip");
         let aji_zip = inf_dir.join("temp_aji.zip");
 
         let aji_end_pct = if engine.eq_ignore_ascii_case("DirectML") { 5.0 } else { 3.0 };
@@ -410,7 +408,7 @@ pub async fn download_inference_engine_impl(
             &client,
             &app,
             &engine,
-            aji_url,
+            &aji_url,
             &aji_zip,
             "Скачивание базовых библиотек aji (1/3)...",
             0.0,
@@ -637,14 +635,14 @@ pub async fn download_inference_engine_impl(
                     }
                 }
             } else {
-                let trt_runtime_url = "https://github.com/Menely/L-MPV/releases/download/inference-v1/component-trt-runtime.7z";
+                let trt_runtime_url = crate::fork_policy::inference_asset_url("component-trt-runtime.7z");
                 let trt_runtime_path = inf_dir.join("component-trt-runtime.7z");
 
                 download_file_with_progress(
                     &client,
                     &app,
                     &engine,
-                    trt_runtime_url,
+                    &trt_runtime_url,
                     &trt_runtime_path,
                     "Скачивание рантайма NVIDIA TensorRT 11 (2/4)...",
                     3.0,
@@ -676,14 +674,14 @@ pub async fn download_inference_engine_impl(
                 println!("[L-MPV][Upscale] Базовый рантайм TensorRT 11 успешно установлен.");
 
                 // L-MPV Нативный конвертер FP16
-                let conv_url = "https://github.com/Menely/L-MPV/releases/download/inference-v1/l-mpv_convert_fp16.zip";
+                let conv_url = crate::fork_policy::inference_asset_url("l-mpv_convert_fp16.zip");
                 let conv_zip = inf_dir.join("temp_conv.zip");
 
                 download_file_with_progress(
                     &client,
                     &app,
                     &engine,
-                    conv_url,
+                    &conv_url,
                     &conv_zip,
                     "Скачивание нативного конвертера FP16 (3/4)...",
                     45.0,
@@ -720,10 +718,7 @@ pub async fn download_inference_engine_impl(
                 let _ = fs::remove_file(&conv_zip);
 
                 let sm_archive_name = format!("component-trt-{}.7z", sm);
-                let sm_url = format!(
-                    "https://github.com/Menely/L-MPV/releases/download/inference-v1/{}",
-                    sm_archive_name
-                );
+                let sm_url = crate::fork_policy::inference_asset_url(&sm_archive_name);
                 let sm_path = inf_dir.join(&sm_archive_name);
                 let sm_stage = format!("Скачивание билдера TensorRT ({}) (4/4)...", sm);
 
@@ -744,14 +739,14 @@ pub async fn download_inference_engine_impl(
                         "[L-MPV][Upscale] Архитектура {} не найдена ({}), пробуем универсальный ptx...",
                         sm, e
                     );
-                    let ptx_url = "https://github.com/Menely/L-MPV/releases/download/inference-v1/component-trt-ptx.7z";
+                    let ptx_url = crate::fork_policy::inference_asset_url("component-trt-ptx.7z");
                     let _ = fs::remove_file(&sm_path); // Удаляем возможный пустой/битый файл
                     let ptx_path = inf_dir.join("component-trt-ptx.7z");
                     download_file_with_progress(
                         &client,
                         &app,
                         &engine,
-                        ptx_url,
+                        &ptx_url,
                         &ptx_path,
                         "Скачивание универсального билдера TensorRT (ptx) (4/4)...",
                         52.0,

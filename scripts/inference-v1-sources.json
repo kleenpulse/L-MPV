@@ -1,0 +1,77 @@
+{
+  "animejanai": "3.10.0",
+  "aji": "v0.25.0",
+  "tensorrt": "11.4.0.106",
+  "libmpv": "https://github.com/the-database/mpv-winbuild/releases/download/2026-11-09-484611bce0/mpv-dev-x86_64-20261109-git-484611bce0.7z",
+  "aji_url": "https://github.com/the-database/animejanai-inference/releases/download/v0.25.0/aji-windows-x64.zip",
+  "component-trt-runtime.7z": "https://github.com/the-database/animejanai-inference/releases/download/runtime-2/trt-runtime-windows-x64.7z",
+  "component-trt-sm120.7z": "https://github.com/the-database/animejanai-inference/releases/download/runtime-2/trt-sm120-windows-x64.7z",
+  "component-trt-sm100.7z": "https://github.com/the-database/animejanai-inference/releases/download/runtime-2/trt-sm100-windows-x64.7z",
+  "component-trt-sm90.7z": "https://github.com/the-database/animejanai-inference/releases/download/runtime-2/trt-sm90-windows-x64.7z",
+  "component-trt-sm89.7z": "https://github.com/the-database/animejanai-inference/releases/download/runtime-2/trt-sm89-windows-x64.7z",
+  "component-trt-sm86.7z": "https://github.com/the-database/animejanai-inference/releases/download/runtime-2/trt-sm86-windows-x64.7z",
+  "component-trt-sm80.7z": "https://github.com/the-database/animejanai-inference/releases/download/runtime-2/trt-sm80-windows-x64.7z",
+  "component-trt-sm75.7z": "https://github.com/the-database/animejanai-inference/releases/download/runtime-2/trt-sm75-windows-x64.7z",
+  "component-trt-ptx.7z": "https://github.com/the-database/animejanai-inference/releases/download/runtime-2/trt-ptx-windows-x64.7z",
+  "build_date": "2026-11-11 06:23:58 UTC",
+  "upstream_tags": {
+    "animejanai": "https://github.com/the-database/mpv-AnimeJaNai/releases/tag/3.10.0",
+    "aji": "https://github.com/the-database/animejanai-inference/releases/tag/v0.25.0",
+    "tensorrt": "NVIDIA TensorRT 11.4.0.106",
+    "mpv_target": "https://github.com/the-database/mpv-winbuild/releases/tag/2026-11-09-484611bce0"
+  },
+  "archives": {
+    "aji-windows-x64.zip": {
+      "sha256": "0c946356e515edb0f1365287650d5ad3cb9a460a6eca385912aa502e6e165ab3",
+      "size": 1277472
+    },
+    "microsoft.ml.onnxruntime.directml.1.24.4.nupkg": {
+      "sha256": "57e9f11b73437bef7a309496135d4c1f96b1a8e9ddba60013fa27bfc1d788681",
+      "size": 12458649
+    },
+    "microsoft.ai.directml.1.15.4.nupkg": {
+      "sha256": "4e7cb7ddce8cf837a7a75dc029209b520ca0101470fcdf275c1f49736a3615b9",
+      "size": 202292617
+    },
+    "l-mpv_convert_fp16.zip": {
+      "sha256": "07e9cae47e7a3f74550c04a4dc8aacf31dfe42e130bf7e2bb97e1aaa8f09d443",
+      "size": 23122475
+    },
+    "component-trt-runtime.7z": {
+      "sha256": "5fec10a2af80e3f894ef48d2c62bd4f15da2aea4b89580077484906d48843d64",
+      "size": 175994538
+    },
+    "component-trt-sm120.7z": {
+      "sha256": "2fd9ce8a5a877241f5db0d60bff5a475856cd2867adf1836094a38ba06edd2c9",
+      "size": 218414669
+    },
+    "component-trt-sm100.7z": {
+      "sha256": "e739b54452a1db39d3044f9317a68fd3c8392402b34d2b5dd3853fcd649ef5d3",
+      "size": 240514040
+    },
+    "component-trt-sm90.7z": {
+      "sha256": "ae898b38bf897a03e58beb3520e7ef6f690937aebd23d8694d82d4a0b42598df",
+      "size": 410582752
+    },
+    "component-trt-sm89.7z": {
+      "sha256": "e06b468c7d3ef8e93d4ba221aba487be7ef02501ae73ba195b7048875dd59e05",
+      "size": 152961918
+    },
+    "component-trt-sm86.7z": {
+      "sha256": "660e2190998dc6248bc0b920c92a256552f2f26ae53d11085c02614ba6dd8b8b",
+      "size": 144119848
+    },
+    "component-trt-sm80.7z": {
+      "sha256": "a67f96b07f963bf7f15fd111adc9c756e412ab4a0895f9fad6a33a6831ce0f20",
+      "size": 154637280
+    },
+    "component-trt-sm75.7z": {
+      "sha256": "3fe4103b96427a00603ecb9a7885cc7e4a57143962545e215b8a516df05597b0",
+      "size": 84917341
+    },
+    "component-trt-ptx.7z": {
+      "sha256": "4fd09b819811e41ca8c1ffc569a7097a4cf7403359c9a55009588ce211bdbc9e",
+      "size": 199554787
+    }
+  }
+}
