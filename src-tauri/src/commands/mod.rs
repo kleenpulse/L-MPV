@@ -10,6 +10,7 @@ mod config;
 pub(crate) mod background_io;
 mod dir_scan;
 pub(crate) mod ebu128;
+mod elastic;
 mod explorer;
 pub mod heatmap;
 mod history;
@@ -36,6 +37,7 @@ pub use types::*;
 
 // ─── Реэкспорт IPC-команд ──────────────────────────────
 pub use config::*;
+pub use elastic::*;
 pub use explorer::*;
 pub use history::*;
 pub use playback::*;

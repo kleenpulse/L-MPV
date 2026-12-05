@@ -1,0 +1,38 @@
+/* Elastic time button. The multiplier keeps one width, so the bar does not
+   shift each time the speed changes during playback. */
+.elastic-btn .control-btn__label {
+  display: inline-block;
+  min-width: 4ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* While a quiet stretch is playing fast, the button takes the accent. */
+.elastic-btn.elastic-btn--fast,
+.elastic-btn.elastic-btn--fast:hover {
+  color: var(--accent);
+}
+
+/* The audio is being read: the icon breathes. */
+.elastic-btn--reading svg {
+  animation: reading-pulse 1.2s ease-in-out infinite;
+}
+
+/* Switched on, but this source has nothing to read. */
+.elastic-btn--unavailable svg,
+.elastic-btn--unavailable .control-btn__label {
+  opacity: 0.5;
+}
+
+@keyframes reading-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elastic-btn--reading svg {
+    animation: none;
+    opacity: 0.6;
+  }
+}

@@ -5,6 +5,7 @@ import { AnimatePresence } from "motion/react";
 import { useControlPopover } from "./controls/useControlPopover";
 import { ControlsVisibilityContext } from "./controls/ControlsVisibilityContext";
 import { MorphTooltip } from "./controls/MorphTooltip";
+import { ElasticTimeButton } from "./controls/ElasticTimeButton";
 import { useTranslation } from "../../i18n/LanguageContext";
 import { showOsd } from "../../hooks/useOsd";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -1047,6 +1048,8 @@ export function PlayerControls({
   };
 
   const renderMoreButton = () => (
+    <>
+    <ElasticTimeButton />
     <button
       key="more"
       ref={moreButtonRef}
@@ -1069,6 +1072,7 @@ export function PlayerControls({
     >
       <MoreHorizontal size={18} aria-hidden="true" />
     </button>
+    </>
   );
 
   const renderUtilityButtonById = (id: UtilityButtonId): React.ReactNode => {

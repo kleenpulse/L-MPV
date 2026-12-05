@@ -17,6 +17,7 @@ import { listen, emit } from "@tauri-apps/api/event";
 import { usePlayerState } from "./contexts/PlayerStateContext";
 import { useOsd, showOsd } from "./hooks/useOsd";
 import { useAutoUpscale } from "./hooks/useAutoUpscale";
+import { toggleElasticTime } from "./utils/elasticTime";
 import { getCurrentWindow, PhysicalSize } from "@tauri-apps/api/window";
 import { open } from "@tauri-apps/plugin-dialog";
 import { AuraEmptyScreen as EmptyScreen } from "./components/player/AuraEmptyScreen";
@@ -951,6 +952,9 @@ function App() {
       case "speedReset":
         invoke("set_speed", { speed: 1.0 }).catch(console.error);
         triggerOsd(dict.osd.speed(formatSpeedValue(1.0)), 1400, false, "speed");
+        break;
+      case "toggleElasticTime":
+        toggleElasticTime();
         break;
       case "toggleShuffle":
         invoke("toggle_shuffle").catch(console.error);
