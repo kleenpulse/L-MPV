@@ -318,6 +318,12 @@ pub fn run() {
             commands::clear_waveform_cache,
             commands::get_elastic_envelope,
             commands::cancel_elastic_analysis,
+            commands::ghost_open,
+            commands::ghost_save_session,
+            commands::ghost_add_guest,
+            commands::ghost_remove,
+            commands::ghost_read_file,
+            commands::ghost_write_file,
             // Пресеты настроек
             commands::get_settings_presets,
             commands::save_settings_presets,

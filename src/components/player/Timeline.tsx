@@ -9,6 +9,7 @@ import { formatTime } from "../../utils/timeUtils";
 import { AudioVisualizer } from "./AudioVisualizer";
 import { useLiveScrubbing } from "./useLiveScrubbing";
 import { TimelinePreview } from "./timeline/TimelinePreview";
+import { GhostMarks } from "./timeline/GhostMarks";
 import { useNeonPulse } from "./useNeonPulse";
 import { isMotionAllowed } from "../../utils/animationUtils";
 import { getSavedSeekStepSeconds, triggerSeekIndicator } from "../../utils/seekUtils";
@@ -532,6 +533,7 @@ export const Timeline = React.memo(() => {
       )}
 
       <div className="timeline__track">
+        <GhostMarks />
         <div
           className="timeline__segments"
           style={{

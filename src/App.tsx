@@ -18,6 +18,7 @@ import { usePlayerState } from "./contexts/PlayerStateContext";
 import { useOsd, showOsd } from "./hooks/useOsd";
 import { useAutoUpscale } from "./hooks/useAutoUpscale";
 import { toggleElasticTime } from "./utils/elasticTime";
+import { toggleGhosts } from "./utils/ghosts";
 import { getCurrentWindow, PhysicalSize } from "@tauri-apps/api/window";
 import { open } from "@tauri-apps/plugin-dialog";
 import { AuraEmptyScreen as EmptyScreen } from "./components/player/AuraEmptyScreen";
@@ -955,6 +956,9 @@ function App() {
         break;
       case "toggleElasticTime":
         toggleElasticTime();
+        break;
+      case "toggleGhosts":
+        toggleGhosts();
         break;
       case "toggleShuffle":
         invoke("toggle_shuffle").catch(console.error);

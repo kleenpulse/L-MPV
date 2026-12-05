@@ -6,6 +6,7 @@ import { save } from "@tauri-apps/plugin-dialog";
 import { getDict, getEffectiveLocale } from "../i18n";
 import { playbackPollDelay } from "../utils/playbackPolling";
 import { elasticOnPoll } from "../utils/elasticTime";
+import { ghostsOnPoll } from "../utils/ghosts";
 
 export interface PlaylistItem {
   index: number;
@@ -542,6 +543,7 @@ export function PlayerStateProvider({ children }: { children: ReactNode }) {
         const dynState = await invoke<PlaybackState>("get_playback_state");
         if (isCancelled) return;
         elasticOnPoll(dynState);
+        ghostsOnPoll(dynState);
         nextDelay = playbackPollDelay(dynState, hasMediaInfoRef.current);
         
         if (!hasMediaInfoRef.current || dynState.path !== currentPathRef.current) {
