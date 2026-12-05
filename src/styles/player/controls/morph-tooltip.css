@@ -124,7 +124,12 @@
   display: inline-flex;
   align-items: center;
   padding: 6px 12px;
-  white-space: nowrap;
+  /* A long label wraps inside the pill's width limit instead of spilling past
+     it, and a label may ask for a second line with a line break. The measuring
+     copy carries this class too, so the pill is sized for the wrapped text. */
+  box-sizing: border-box;
+  max-width: 320px;
+  white-space: pre-line;
   transition-property: opacity, filter;
   transition-duration: 160ms;
   transition-delay: 60ms;
