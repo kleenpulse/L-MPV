@@ -157,6 +157,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .manage(commands::HeatmapTaskManager::new())
+        .manage(commands::ElasticTaskManager::default())
         .manage(commands::LiveVideoBitrateService::default())
         .manage(commands::ThumbnailService::default())
         .manage(liquid_glass::LiquidGlass::default())
@@ -315,6 +316,8 @@ pub fn run() {
             commands::get_live_video_bitrate,
             commands::cancel_media_heatmap_analysis,
             commands::clear_waveform_cache,
+            commands::get_elastic_envelope,
+            commands::cancel_elastic_analysis,
             // Пресеты настроек
             commands::get_settings_presets,
             commands::save_settings_presets,

@@ -37,6 +37,7 @@ export const DEFAULT_HOTKEYS: Record<string, string[]> = {
   speedUp: ["BracketRight"],
   speedDown: ["BracketLeft"],
   speedReset: ["Backspace"],
+  toggleElasticTime: ["KeyE"],
   toggleAmbient: ["KeyB"],
   toggleLanguage: ["Ctrl+KeyL"],
   chapters: ["KeyC"],
@@ -87,6 +88,7 @@ export const HOTKEY_ACTIONS: HotkeyAction[] = [
   { id: "speedUp", label: "Увеличить скорость", defaultKeys: DEFAULT_HOTKEYS["speedUp"], category: "speed" },
   { id: "speedDown", label: "Уменьшить скорость", defaultKeys: DEFAULT_HOTKEYS["speedDown"], category: "speed" },
   { id: "speedReset", label: "Сбросить скорость (1.0x)", defaultKeys: DEFAULT_HOTKEYS["speedReset"], category: "speed" },
+  { id: "toggleElasticTime", label: "Эластичное время (выкл / вкл)", defaultKeys: DEFAULT_HOTKEYS["toggleElasticTime"], category: "speed" },
 
   // Интерфейс и Окно
   { id: "fullscreen", label: "Полноэкранный режим", defaultKeys: DEFAULT_HOTKEYS["fullscreen"], category: "interface" },
