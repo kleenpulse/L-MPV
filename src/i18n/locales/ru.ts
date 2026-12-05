@@ -917,6 +917,23 @@ export const ru: TranslationDict = {
       downloadingProgress: (pct) => `Загрузка ${pct}%`,
       btnDownloadEngine: "Скачать движок",
       downloadingLibs: "Загрузка библиотек инференса…",
+      downloadStage: {
+        component: {
+          aji: "базовых библиотек aji",
+          onnxruntime: "ONNX Runtime для DirectML",
+          directml: "Microsoft DirectML",
+          trtRuntime: "рантайма NVIDIA TensorRT 11",
+          converter: "конвертера FP16",
+          trtBuilder: (arch) =>
+            arch === "ptx" ? "универсального билдера TensorRT (ptx)" : `билдера TensorRT (${arch})`,
+        },
+        download: (component, index, count) => `Скачивание ${component} (${index}/${count})…`,
+        extract: (component) => `Распаковка ${component}…`,
+        reuse: "Проверка установленного рантайма TensorRT 11…",
+        doneDirectMl: "Движок DirectML установлен",
+        doneTensorRt: (gpu, arch) => `Движок TensorRT установлен для ${gpu} (${arch})`,
+        failed: "Не удалось загрузить движок",
+      },
       extractingArchive: "Распаковка архива…",
       errorLabel: "Ошибка",
       recommended: "Рекомендуется",

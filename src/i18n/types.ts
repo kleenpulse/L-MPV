@@ -773,6 +773,23 @@ export interface TranslationDict {
       downloadingProgress: (pct: number) => string;
       btnDownloadEngine: string;
       downloadingLibs: string;
+      /** Engine download stages, from the backend's DownloadStep. */
+      downloadStage: {
+        component: {
+          aji: string;
+          onnxruntime: string;
+          directml: string;
+          trtRuntime: string;
+          converter: string;
+          trtBuilder: (arch: string) => string;
+        };
+        download: (component: string, index: number, count: number) => string;
+        extract: (component: string) => string;
+        reuse: string;
+        doneDirectMl: string;
+        doneTensorRt: (gpu: string, arch: string) => string;
+        failed: string;
+      };
       extractingArchive: string;
       errorLabel: string;
       recommended: string;
