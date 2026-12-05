@@ -4,6 +4,7 @@ import { usePlayerState } from "../../contexts/PlayerStateContext";
 import { AnimatePresence } from "motion/react";
 import { useControlPopover } from "./controls/useControlPopover";
 import { ControlsVisibilityContext } from "./controls/ControlsVisibilityContext";
+import { MorphTooltip } from "./controls/MorphTooltip";
 import { useTranslation } from "../../i18n/LanguageContext";
 import { showOsd } from "../../hooks/useOsd";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -889,7 +890,6 @@ export function PlayerControls({
         <button
           className={`control-btn control-btn--priority-low ${repeatMode !== 0 ? "control-btn--active" : ""}`}
           onClick={handleToggleRepeat}
-          title={repeatLabel}
           aria-label={repeatLabel}
         >
           <RepeatMorphIcon mode={repeatMode} size={18} />
@@ -955,7 +955,6 @@ export function PlayerControls({
         <button
           className="control-btn control-btn--priority-low"
           onClick={handleShuffle}
-          title={dict.controls.shuffle}
           aria-label={dict.controls.shuffle}
         >
           <ShuffleMorphIcon triggerKey={shuffleTrigger} size={18} />
@@ -1028,7 +1027,7 @@ export function PlayerControls({
         id="btn-playback-speed"
         onClick={handleSpeedButtonClick}
         onContextMenu={handleSpeedButtonContextMenu}
-        title={dict.controls.speedHint || "Скорость: ЛКМ — переключить, ПКМ — меню выбора"}
+        data-tip={dict.controls.speedHint || "Скорость: ЛКМ — переключить, ПКМ — меню выбора"}
         aria-label={`${dict.controls.speed || "Скорость"}: ${formatted}`}
       >
         <SpeedIcon size={16} />
@@ -1055,7 +1054,6 @@ export function PlayerControls({
       id="btn-controls-more"
       className={`control-btn controls-overflow-trigger ${activePopover === "more" ? "control-btn--active" : ""}`}
       aria-label={dict.controls.more}
-      title={dict.controls.more}
       aria-haspopup="dialog"
       aria-expanded={activePopover === "more"}
       aria-controls={displayedPopover === "more" ? "player-controls-overflow" : undefined}
@@ -1084,7 +1082,6 @@ export function PlayerControls({
             className="control-btn control-btn--with-label control-btn--priority-low"
             onClick={() => handleSeek(skipOpeningSeconds)}
             id="btn-skip-opening"
-            title={dict.controls.skipOpening(skipOpeningSeconds)}
             aria-label={dict.controls.skipOpening(skipOpeningSeconds)}
           >
             <FastForward size={16} />
@@ -1099,7 +1096,6 @@ export function PlayerControls({
             key="alwaysOnTop"
             className={`control-btn control-btn--priority-medium ${isAlwaysOnTop ? "control-btn--active" : ""}`}
             id="btn-always-on-top"
-            title={dict.controls.alwaysOnTop}
             aria-label={dict.controls.alwaysOnTop}
             onClick={handleToggleAlwaysOnTop}
           >
@@ -1112,7 +1108,6 @@ export function PlayerControls({
             key="info"
             className={`control-btn control-btn--priority-low ${showMediaInfo ? "control-btn--active" : ""}`}
             id="btn-file-info"
-            title={dict.controls.mediaInfo}
             aria-label={dict.controls.mediaInfo}
             onClick={handleShowFileInfo}
           >
@@ -1125,7 +1120,6 @@ export function PlayerControls({
             key="mediaInfo"
             className={`control-btn control-btn--priority-low ${showDetailedMediaInfo ? "control-btn--active" : ""}`}
             id="btn-mediainfo"
-            title={dict.controls.detailedMediaInfo}
             aria-label={dict.controls.detailedMediaInfo}
             onClick={handleShowDetailedInfo}
           >
@@ -1140,7 +1134,6 @@ export function PlayerControls({
               visualizerConfig.enabled ? "control-btn--active" : ""
             }`}
             id="btn-visualizer"
-            title={dict.controls.visualizer}
             aria-label={dict.controls.visualizer}
             onClick={handleToggleVisualizer}
             onContextMenu={(e) => {
@@ -1175,7 +1168,6 @@ export function PlayerControls({
               setIsPlaylistOpen(!isPlaylistOpen);
             }}
             id="btn-playlist-drawer"
-            title={dict.controls.playlist}
             aria-label={dict.controls.playlist}
           >
             <ListVideo size={18} />
@@ -1188,7 +1180,6 @@ export function PlayerControls({
             className="control-btn control-btn--priority-low"
             onClick={handleTakeScreenshot}
             id="btn-screenshot"
-            title={dict.controls.screenshot}
             aria-label={dict.controls.screenshot}
           >
             <Camera size={18} />
@@ -1395,6 +1386,7 @@ export function PlayerControls({
   return (
     <ControlsVisibilityContext value={controlsVisible}>
     {controlBarStyle === "cinema" && <CinemaCentreControls />}
+    <MorphTooltip rootRef={controlsPillRef} enabled={controlsVisible} />
     <div
       className={`player-controls-wrapper ${
         isFullscreen ? "player-controls-wrapper--fullscreen" : ""
