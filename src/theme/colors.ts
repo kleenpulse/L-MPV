@@ -11,7 +11,7 @@ export { PLAYER_THEMES, PASTEL_PRESETS, STANDARD_PRESETS } from "./palettes";
 export type { PlayerThemeId, PlayerThemeConfig, PlayerThemeTokens } from "./palettes";
 
 export const PLAYER_THEME_STORAGE_KEY = "l-mpv-player-theme";
-export const DEFAULT_PLAYER_THEME: PlayerThemeId = "nebula";
+export const DEFAULT_PLAYER_THEME: PlayerThemeId = "oled";
 
 /**
  * Получить сохраненную тему оформления плеера.

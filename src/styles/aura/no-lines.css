@@ -1,0 +1,235 @@
+/* Aura: no lines, shades instead.
+
+   Surfaces are told apart by fill, space and radius, never by a line:
+   no borders, dividers, rules or rings, and no shadows inside a surface.
+   Only what floats (menus, popovers, tooltips, toasts, the confirm dialog,
+   on-screen readouts) keeps a soft shadow. The keyboard focus ring is the
+   one outline.
+
+   Everything sits in one cascade layer, imported last from src/index.css.
+   An !important declaration inside a layer beats every unlayered !important
+   whatever its specificity, so upstream's own rules (and inline styles) stay
+   untouched and upstream merges stay clean. Border widths are kept, so a
+   rule that was a line becomes space and nothing moves.
+
+   Exceptions are glyphs: places where the border is the shape itself.
+   scripts/no-lines.test.ts holds the list of line forms this file answers. */
+
+@layer aura-no-lines {
+  :root {
+    /* Shades that read on any depth, glass included: a step of the text colour. */
+    --aura-shade-1: color-mix(in srgb, var(--text-primary) 6%, transparent);
+    --aura-shade-2: color-mix(in srgb, var(--text-primary) 10%, transparent);
+  }
+
+  /* OLED's ladder was built for a world where lines did the separating: its
+     steps were about 5/255 apart. Without lines each step must read on its
+     own, so it climbs in neutral greys like Ink's dark mirror (card #141414,
+     nested #1f1f1f on pure black). Set on <html> inline by applyAccentColor;
+     a layered !important wins over that. */
+  html[data-player-theme="oled"] {
+    --surface-tone-0: #0e0e0f !important;
+    --surface-tone-1: #161617 !important;
+    --surface-tone-2: #1f1f21 !important;
+    --surface-tone-3: #29292b !important;
+    --surface-tone-4: #333335 !important;
+    --surface-hover-0: #131314 !important;
+    --surface-hover-1: #1b1b1d !important;
+    --surface-hover-2: #252527 !important;
+    --surface-hover-3: #2e2e31 !important;
+    --surface-hover-4: #38383b !important;
+  }
+
+  /* Liquid glass: nested panels were the same dark tint as the glass around
+     them, told apart by a rim. Over dark video a darker step can't be seen,
+     so each step lifts a little toward white and keeps the tint for text
+     contrast over bright video. */
+  html[data-interface-theme="glass"] :is(.modal--settings, .settings-side-panel, .color-picker-modal, .confirm-dialog) {
+    --surface-fill-0: color-mix(in srgb, rgba(var(--glass-tint-rgb, 20, 22, 28), 0.18) 74%, rgba(255, 255, 255, 0.18)) !important;
+    --surface-fill-1: color-mix(in srgb, rgba(var(--glass-tint-rgb, 20, 22, 28), 0.26) 62%, rgba(255, 255, 255, 0.26)) !important;
+    --surface-fill-2: color-mix(in srgb, rgba(var(--glass-tint-rgb, 20, 22, 28), 0.32) 54%, rgba(255, 255, 255, 0.32)) !important;
+    --surface-fill-3: color-mix(in srgb, rgba(var(--glass-tint-rgb, 20, 22, 28), 0.36) 55%, rgba(255, 255, 255, 0.36)) !important;
+    --surface-fill-4: color-mix(in srgb, rgba(var(--glass-tint-rgb, 20, 22, 28), 0.42) 50%, rgba(255, 255, 255, 0.42)) !important;
+    --surface-fill-hover-0: color-mix(in srgb, rgba(var(--glass-tint-rgb, 20, 22, 28), 0.22) 74%, rgba(255, 255, 255, 0.22)) !important;
+    --surface-fill-hover-1: color-mix(in srgb, rgba(var(--glass-tint-rgb, 20, 22, 28), 0.32) 56%, rgba(255, 255, 255, 0.32)) !important;
+    --surface-fill-hover-2: color-mix(in srgb, rgba(var(--glass-tint-rgb, 20, 22, 28), 0.38) 48%, rgba(255, 255, 255, 0.38)) !important;
+    --surface-fill-hover-3: color-mix(in srgb, rgba(var(--glass-tint-rgb, 20, 22, 28), 0.42) 50%, rgba(255, 255, 255, 0.42)) !important;
+    --surface-fill-hover-4: color-mix(in srgb, rgba(var(--glass-tint-rgb, 20, 22, 28), 0.48) 46%, rgba(255, 255, 255, 0.48)) !important;
+  }
+  /* The glass theme paints its cards and tiles with literal tints (tiles even
+     lighter than the cards they sit in), so they take the ladder here. */
+  html[data-interface-theme="glass"] :is(.modal--settings, .settings-side-panel) :is(
+    .glass-section, .option-card, .theme-card, .color-column-card, .settings-preview-card,
+    .preset-card, .player-appearance, .player-appearance-window, .control-buttons-preview,
+    .system-diagnostics__card, .cmenu-editor__header, .cmenu-editor__current, .cmenu-editor__available
+  ) {
+    background: var(--surface-fill-1) !important;
+  }
+  html[data-interface-theme="glass"] :is(.modal--settings, .settings-side-panel) :is(
+    .glass-tile,
+    .cmenu-entry:not(.cmenu-entry--overlay):not(.cmenu-entry--divider),
+    .compact-segment-btn:not(.compact-segment-btn--active):not([aria-pressed="true"]):not([aria-selected="true"]),
+    .ui-font-choice:not(.ui-font-choice--active),
+    .ui-option-btn:not(.ui-option-btn--selected),
+    .visual-bar-card:not(.visual-bar-card--active),
+    .ambient-choice:not(.ambient-choice--active):not([aria-pressed="true"]),
+    .player-appearance__style:not([aria-pressed="true"])
+  ) {
+    background: var(--surface-fill-2) !important;
+  }
+  html[data-interface-theme="glass"] :is(.modal--settings, .settings-side-panel) :is(
+    .glass-tile--clickable, .cmenu-entry, .compact-segment-btn, .ui-font-choice,
+    .ui-option-btn, .visual-bar-card, .ambient-choice, .player-appearance__style
+  ):not(.compact-segment-btn--active, .ui-font-choice--active, .ui-option-btn--selected, .visual-bar-card--active, .ambient-choice--active, [aria-pressed="true"], [aria-selected="true"], .cmenu-entry--overlay, .cmenu-entry--divider):hover {
+    background: var(--surface-fill-hover-2) !important;
+  }
+
+  /* 1. The rule. 2. Glyphs, whose border is the shape, are left out of it.
+     (A :not() list rather than revert-layer: WebView2 does not reliably roll
+     an !important layer back to unlayered values.) */
+  *:not(
+    .waveform-activity-strip__spinner,         /* the spinner ring */
+    .visual-bar-preview__btn-play,             /* the preview's play triangle */
+    .timeline__thumb,                          /* a knob over unknown video needs its own edge */
+    .timeline__pulse,                          /* the click ripple */
+    .color-picker-wheel-thumb                  /* the marker over any colour */
+  ),
+  *::before,
+  *:not(.ui-checkbox:checked)::after {         /* the tick */
+    border-color: transparent !important;
+  }
+
+  /* 3a. Divider elements: the gap stays, the line goes. */
+  .context-menu__divider,
+  .settings-footer__divider,
+  .settings-side-panel__nav-sep,
+  .mediainfo-actions-divider,
+  .mediainfo-tabs-divider,
+  .track-popover__divider,
+  /* Appearance > fonts: the rules either side of the "custom fonts" label (inline, no class). */
+  .modal div[style*="height: 1px"][style*="flex: 1"] {
+    background: transparent !important;
+  }
+
+  /* 3b. No shadows inside a surface. Only what floats over the page or the
+     video keeps one: menus, popovers, tooltips, toasts, the confirm dialog and
+     the on-screen readouts. Glyphs keep theirs (the timeline knob and its
+     neon glow, the colour wheel marker). */
+  *:not(
+    .context-menu,
+    .context-menu__submenu,
+    .context-menu__group,
+    .track-popover,
+    .track-popover__heading,
+    .track-popover__list-surface,
+    .controls-overflow,
+    .navigation-popover,
+    .version-picker-popover,
+    .subtitles-search-card__track-picker-menu,
+    .confirm-dialog,
+    .morph-tip,
+    .update-toast,
+    .preset-toast,
+    .frame-osd,
+    .volume-feedback-osd,
+    .glass-hud-pill,
+    .timeline-preview-card,
+    .waveform-activity-strip__badge,
+    .timeline__thumb,
+    .timeline__pulse,
+    .timeline__segment-progress,
+    .timeline-preview-card__loading,
+    .color-picker-wheel-thumb
+  ),
+  *:not(.timeline__thumb)::before,
+  *::after {
+    box-shadow: none !important;
+  }
+  /* Floats whose own shadow carried a hairline: the drop shadow alone. */
+  html:not([data-interface-theme="glass"]) .update-toast.update-toast--modern {
+    box-shadow: var(--shadow-pill) !important;
+  }
+  html:not([data-interface-theme="glass"]) .update-toast.update-toast--docked {
+    box-shadow: var(--shadow-elevated) !important;
+  }
+  html:not([data-interface-theme="glass"]) .frame-osd,
+  html:not([data-interface-theme="glass"]) .volume-feedback-osd {
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 24px var(--accent-alpha) !important;
+  }
+  html:not([data-interface-theme="glass"]) .frame-osd--multiline {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7), 0 0 16px var(--accent-glass) !important;
+  }
+  html:not([data-interface-theme="glass"]) .timeline-preview-card,
+  html:not([data-interface-theme="glass"]) .waveform-activity-strip__badge {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65), 0 1px 3px rgba(0, 0, 0, 0.45) !important;
+  }
+  html:not([data-interface-theme="glass"]) .glass-hud-pill {
+    box-shadow: var(--shadow-pill, 0 10px 28px rgba(0, 0, 0, 0.45)) !important;
+  }
+  html:not([data-interface-theme="glass"]) .glass-hud-pill--docked {
+    box-shadow: var(--shadow-elevated, 0 8px 24px rgba(0, 0, 0, 0.42)) !important;
+  }
+  html[data-interface-theme="glass"][data-liquid-glass-active="true"] .app-container [data-lg-bar="full"]:not([data-lg-off]):not([hidden]) {
+    box-shadow: none !important;
+  }
+  /* The row that matches the playing file: a fill, not a left bar. */
+  .mediainfo-row--match-current {
+    background: var(--surface-accent-subtle) !important;
+  }
+
+  /* 4. Shades where a line was the only shape. A lift laid over whatever fill
+     the control already has, so it reads one step up on any depth and theme.
+     Selected controls keep their accent veil untouched. */
+  :is(
+    .cmenu-editor__add-divider-btn,
+    .cmenu-editor__header .btn,
+    .cmenu-entry:not(.cmenu-entry--overlay, .cmenu-entry--divider),
+    .glow-choice,
+    .compact-segment-btn,
+    .ui-font-choice,
+    .ambient-choice,
+    .presets-btn-text,
+    .preset-tag,
+    .system-settings__badge,
+    .color-circle--add,
+    .color-circle--empty,
+    .ui-checkbox:not(:checked)
+  ):not(
+    [aria-pressed="true"], [aria-checked="true"], [aria-selected="true"],
+    .compact-segment-btn--active, .ui-font-choice--active, .ambient-choice--active
+  ) {
+    background-image: linear-gradient(var(--aura-shade-1), var(--aura-shade-1)) !important;
+  }
+  .ui-checkbox:not(:checked) {
+    background-image: linear-gradient(var(--aura-shade-2), var(--aura-shade-2)) !important;
+  }
+  /* The drop zone: the accent veil instead of a dashed outline. */
+  .drop-overlay__content {
+    background: var(--surface-accent-subtle) !important;
+  }
+  /* A selected swatch: a dot inside instead of a ring around. */
+  .color-circle--active::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.6) !important;
+    pointer-events: none;
+  }
+
+  /* 5. Focus. The keyboard ring is the one line, and these capsule search
+     fields had none: the input drops its own outline and the wrapper's cue
+     was the (transparent) selection frame. */
+  :is(
+    .subtitles-search-card--capsule .subtitles-search-card__bar,
+    .playlist-drawer--capsule .playlist-drawer__search,
+    .mediainfo-standalone--capsule .mediainfo-standalone__search-wrapper
+  ):has(input:focus-visible) {
+    outline: 2px solid var(--focus-ring, var(--accent)) !important;
+    outline-offset: 2px !important;
+  }
+}

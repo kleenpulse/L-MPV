@@ -91,9 +91,9 @@ function defineTheme(d: ThemeDefinition): PlayerThemeConfig {
 }
 
 export const PLAYER_THEMES: Record<PlayerThemeId, PlayerThemeConfig> = {
-  nebula: defineTheme({id:"nebula",name:"Небула",desc:"Глубокий бирюзово-чёрный фон под золотой акцент",base:"#050a0b",surface:"#0d1d1e",glass:"#0d1e1f",dot:"#1f4a4b",badge:"Aura"}),
+  oled: defineTheme({id:"oled",name:"Глубокий OLED",desc:"Настоящий чёрный и отдельные тёмные островки интерфейса",base:"#000000",surface:"#09090b",dot:"#08080a",badge:"Aura"}),
+  nebula: defineTheme({id:"nebula",name:"Небула",desc:"Глубокий бирюзово-чёрный фон под золотой акцент",base:"#050a0b",surface:"#0d1d1e",glass:"#0d1e1f",dot:"#1f4a4b"}),
   graphite: defineTheme({id:"graphite",name:"Тёмный графит",desc:"Нейтральный фирменный графит",base:"#0b0d12",surface:"#13161d",dot:"#383f4c",}),
-  oled: defineTheme({id:"oled",name:"Глубокий OLED",desc:"Настоящий чёрный и отдельные тёмные островки интерфейса",base:"#000000",surface:"#09090b",dot:"#08080a"}),
   sapphire: defineTheme({id:"sapphire",name:"Ночной кобальт",desc:"Чернильная глубина с чистым синим подтоном",base:"#060d1d",surface:"#101e38"}),
   emerald: defineTheme({id:"emerald",name:"Тёмный изумруд",desc:"Глубокий хвойно-нефритовый фон",base:"#06130e",surface:"#0a1d15",glass:"#0b1f17",dot:"#1b5844"}),
   amethyst: defineTheme({id:"amethyst",name:"Чёрная орхидея",desc:"Приглушённый баклажановый фон для розовых и фиолетовых акцентов",base:"#160e1b",surface:"#281b30"}),
