@@ -41,6 +41,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { BackendSelector } from "../../upscale/BackendSelector";
+import { describeDownloadStage } from "../../upscale/downloadStage";
 import { ModelListItem } from "../../upscale/ModelListItem";
 import { EyeMorphIcon } from "../../common/EyeMorphIcon";
 import {
@@ -248,8 +249,9 @@ export const UpscalingSettingsSection: React.FC<UpscalingSettingsSectionProps> =
       if (!isMountedRef.current) return;
       const payload = event.payload;
       setDownloadProgress(payload);
-      if (payload.stage) {
-        setDownloadProgressText(payload.stage);
+      const stageText = describeDownloadStage(payload, dict.settings.upscaling.downloadStage);
+      if (stageText) {
+        setDownloadProgressText(stageText);
       }
       if (payload.is_finished) {
         if (payload.error) {
@@ -263,7 +265,7 @@ export const UpscalingSettingsSection: React.FC<UpscalingSettingsSectionProps> =
             }
           }, 4000);
         } else {
-          setEngineSuccessMessage(dict.settings.upscaling.successEngine(payload.stage));
+          setEngineSuccessMessage(dict.settings.upscaling.successEngine(stageText ?? ""));
           setErrorMessage(null);
           refreshStatus();
           if (downloadTimerRef.current) clearTimeout(downloadTimerRef.current);
@@ -429,8 +431,10 @@ export const UpscalingSettingsSection: React.FC<UpscalingSettingsSectionProps> =
         : dict.settings.upscaling.prepDirectMl
     );
     try {
-      const res = await invoke<string>("download_inference_engine", { engine: engineName });
-      setEngineSuccessMessage(dict.settings.upscaling.successInstallLibs(res));
+      await invoke<string>("download_inference_engine", { engine: engineName });
+      // The finished progress event carries the translated message; the command's
+      // own return value is backend log text, so it only fills in if that event is late.
+      setEngineSuccessMessage((current) => current ?? dict.settings.upscaling.successInstallLibs(""));
       setErrorMessage(null);
       await refreshStatus();
     } catch (err) {

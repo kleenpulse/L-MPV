@@ -49,6 +49,19 @@ export interface DownloadProgressPayload {
   total_bytes: number;
   is_finished: boolean;
   error?: string | null;
+  /** The stage in a form the interface translates; `stage` is the backend's log text. */
+  step?: DownloadStep | null;
+}
+
+export interface DownloadStep {
+  action: "download" | "extract" | "reuse" | "done" | "failed";
+  /** A download component, or the engine for `done` / `failed`. */
+  component: string;
+  /** Position among the engine's downloads (1-based); 0 when not counted. */
+  index: number;
+  count: number;
+  arch?: string | null;
+  gpu?: string | null;
 }
 
 export interface UpscaleCompileProgress {

@@ -108,6 +108,49 @@ pub struct UpscaleDownloadProgress {
     pub is_finished: bool,
     /// Описание возникшей ошибки (если есть)
     pub error: Option<String>,
+    /// The stage in a form the interface can translate; `stage` is the log text.
+    #[serde(default)]
+    pub step: Option<DownloadStep>,
+}
+
+/// One stage of an engine download, worded by the interface in its own language.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DownloadStep {
+    /// `download`, `extract`, `reuse`, `done` or `failed`.
+    pub action: String,
+    /// `aji`, `onnxruntime`, `directml`, `trtRuntime`, `converter`, `trtBuilder`,
+    /// or for `done` / `failed` the engine: `DirectML`, `TensorRT`.
+    pub component: String,
+    /// Position among the engine's downloads (1-based); 0 when not counted.
+    pub index: u8,
+    pub count: u8,
+    /// GPU architecture of a TensorRT builder (`sm75`, `ptx`).
+    pub arch: Option<String>,
+    /// Graphics card name, on a finished TensorRT install.
+    pub gpu: Option<String>,
+}
+
+impl DownloadStep {
+    pub fn new(action: &str, component: &str, index: u8, count: u8) -> Self {
+        Self {
+            action: action.into(),
+            component: component.into(),
+            index,
+            count,
+            arch: None,
+            gpu: None,
+        }
+    }
+
+    pub fn arch(mut self, arch: &str) -> Self {
+        self.arch = Some(arch.into());
+        self
+    }
+
+    pub fn gpu(mut self, gpu: &str) -> Self {
+        self.gpu = Some(gpu.into());
+        self
+    }
 }
 
 /// Информация о прогрессе предварительной компиляции TensorRT .engine под 1080p
@@ -127,3 +170,42 @@ pub struct UpscaleCompileProgress {
     pub error: Option<String>,
 }
 
+
+#[cfg(test)]
+mod download_step_tests {
+    use super::*;
+
+    // The interface reads these field names (src/components/upscale/types.ts).
+    #[test]
+    fn step_serialises_in_the_shape_the_interface_reads() {
+        let progress = UpscaleDownloadProgress {
+            engine: "TensorRT".into(),
+            stage: "log".into(),
+            percent: 52.0,
+            downloaded_bytes: 1,
+            total_bytes: 2,
+            is_finished: false,
+            error: None,
+            step: Some(DownloadStep::new("download", "trtBuilder", 4, 4).arch("sm75")),
+        };
+        let json = serde_json::to_value(&progress).unwrap();
+        assert_eq!(
+            json["step"],
+            serde_json::json!({
+                "action": "download",
+                "component": "trtBuilder",
+                "index": 4,
+                "count": 4,
+                "arch": "sm75",
+                "gpu": null,
+            })
+        );
+    }
+
+    #[test]
+    fn events_without_a_step_still_parse() {
+        let old = r#"{"engine":"DirectML","stage":"x","percent":0,"downloaded_bytes":0,"total_bytes":0,"is_finished":false,"error":null}"#;
+        let parsed: UpscaleDownloadProgress = serde_json::from_str(old).unwrap();
+        assert!(parsed.step.is_none());
+    }
+}

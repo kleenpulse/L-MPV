@@ -913,6 +913,23 @@ export const en: TranslationDict = {
       downloadingProgress: (pct) => `Downloading ${pct}%`,
       btnDownloadEngine: "Download engine",
       downloadingLibs: "Downloading inference libraries…",
+      downloadStage: {
+        component: {
+          aji: "the aji bridge libraries",
+          onnxruntime: "ONNX Runtime for DirectML",
+          directml: "Microsoft DirectML",
+          trtRuntime: "the NVIDIA TensorRT 11 runtime",
+          converter: "the FP16 converter",
+          trtBuilder: (arch) =>
+            arch === "ptx" ? "the universal TensorRT builder (ptx)" : `the TensorRT builder (${arch})`,
+        },
+        download: (component, index, count) => `Downloading ${component} (${index}/${count})…`,
+        extract: (component) => `Unpacking ${component}…`,
+        reuse: "Checking the installed TensorRT 11 runtime…",
+        doneDirectMl: "DirectML engine installed",
+        doneTensorRt: (gpu, arch) => `TensorRT engine installed for ${gpu} (${arch})`,
+        failed: "Engine download failed",
+      },
       extractingArchive: "Extracting archive…",
       errorLabel: "Error",
       recommended: "Recommended",
