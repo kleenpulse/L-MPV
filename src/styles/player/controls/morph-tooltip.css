@@ -1,0 +1,186 @@
+/* Morphing tooltip for the control bar (MorphTooltip.tsx).
+ * States: [data-starting] for the first frame of an open, [data-ending] while
+ * it shrinks away, [data-glide] while it slides between neighbouring buttons,
+ * [data-instant] when animations are off. */
+
+.morph-tip,
+.morph-tip__measure {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+}
+
+.morph-tip {
+  --tip-bg: var(--text-primary, #e8ebf0);
+  --tip-fg: #0b1214;
+  --tip-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: fixed;
+  z-index: 10050;
+  isolation: isolate;
+  display: flex;
+  max-width: 320px;
+  color: var(--tip-fg);
+  pointer-events: none;
+  transform-origin: var(--transform-origin);
+  transition-property: width, height, opacity, scale;
+  transition-duration: 250ms;
+  transition-timing-function: var(--tip-ease);
+}
+
+.morph-tip[data-glide] {
+  transition-property: left, top, width, height, opacity, scale;
+}
+
+/* Travel back and shrink in one motion, fading only over the last stretch. */
+.morph-tip[data-ending] {
+  scale: 0;
+  opacity: 0;
+  transition-property: width, height, opacity, scale;
+  transition-duration: 250ms, 250ms, 140ms, 220ms;
+  transition-delay: 0ms, 0ms, 80ms, 0ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.morph-tip__defs {
+  position: absolute;
+}
+
+.morph-tip__goo {
+  position: absolute;
+  inset: -24px;
+  pointer-events: none;
+}
+
+.morph-tip__body {
+  position: absolute;
+  inset: 24px;
+  border-radius: 6px;
+  background: var(--tip-bg);
+  transition-property: translate, scale;
+  transition-duration: 300ms;
+  transition-timing-function: var(--tip-ease);
+}
+
+/* Starts shrunk against the button and travels up into place. */
+.morph-tip[data-starting] .morph-tip__body {
+  scale: 0.5;
+  translate: 0 calc(40% + var(--gap));
+}
+
+/* Same box as the pill, so the arrow's coordinates line up. */
+.morph-tip__frame {
+  position: absolute;
+  inset: 24px;
+}
+
+/* Stays where it points at the button; the pill moves, the drip doesn't. */
+.morph-tip__arrow {
+  position: absolute;
+  bottom: -6px;
+  left: calc(var(--arrow-x) - 6px);
+  width: 12px;
+  height: 12px;
+  transition: left 250ms var(--tip-ease);
+}
+
+.morph-tip__arrow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  rotate: 45deg;
+  border-radius: 2px;
+  background: var(--tip-bg);
+}
+
+/* Reaches from the arrow across the gap, stopping 3px short of the button,
+ * then shrinks away so the neck snaps. */
+.morph-tip__stem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--tip-bg);
+  translate: -50% calc(-50% + var(--gap) - 3px);
+  scale: 0;
+  transition: scale 160ms cubic-bezier(0.4, 0, 0.2, 1) 110ms;
+}
+
+.morph-tip[data-starting] .morph-tip__stem {
+  scale: 1;
+  transition-delay: 0ms;
+}
+
+.morph-tip__viewport {
+  position: relative;
+}
+
+.morph-tip__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  white-space: nowrap;
+  transition-property: opacity, filter;
+  transition-duration: 160ms;
+  transition-delay: 60ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.morph-tip[data-starting] .morph-tip__label {
+  opacity: 0;
+  filter: blur(3px);
+}
+
+.morph-tip[data-ending] .morph-tip__label {
+  opacity: 0;
+  filter: blur(3px);
+  transition-duration: 80ms;
+  transition-delay: 0ms;
+}
+
+/* Swapping labels mid-glide: the old one blurs away as the new one blurs in. */
+.morph-tip[data-glide] .morph-tip__label[data-current] {
+  transition-duration: 200ms;
+  transition-delay: 0ms;
+}
+
+.morph-tip[data-glide] .morph-tip__label[data-current][data-starting] {
+  opacity: 0;
+  filter: blur(3px);
+}
+
+.morph-tip__label[data-previous] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition-duration: 150ms;
+  transition-delay: 0ms;
+}
+
+.morph-tip__label[data-previous][data-ending] {
+  opacity: 0;
+  filter: blur(3px);
+}
+
+/* Off-screen copy used to measure a label before the pill is sized. */
+.morph-tip__measure {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.morph-tip[data-instant],
+.morph-tip[data-instant] * {
+  transition: none !important;
+}
+
+.morph-tip[data-instant] .morph-tip__stem {
+  display: none;
+}
