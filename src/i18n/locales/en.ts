@@ -999,6 +999,7 @@ export const en: TranslationDict = {
         speedDown: "Slow down",
         speedReset: "Reset speed (1.0x)",
         toggleElasticTime: "Elastic time (off / on)",
+        toggleGhosts: "Ghosts (off / on)",
         fullscreen: "Fullscreen",
         alwaysOnTop: "Always on top",
         openContextMenu: "Open context menu",

@@ -11,6 +11,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { showOsd } from "../hooks/useOsd";
 import { buildFastness, factorAt, isMarkedSpeed, markSpeed, savedSeconds } from "./elasticCurve";
+import { requestElasticEnvelope } from "./elasticEnvelope";
 import { elasticText, formatElasticFactor, formatSavedTime } from "./elasticTimeText";
 
 const STORAGE_KEY = "l-mpv-elastic-time";
@@ -47,13 +48,6 @@ export interface ElasticPollState {
   paused: boolean;
   speed: number;
   current_aid: string;
-}
-
-interface Envelope {
-  source_path: string;
-  stream: number;
-  window_sec: number;
-  levels: number[];
 }
 
 interface StoredConfig {
@@ -158,7 +152,7 @@ function loadCurve(key: string, path: string, aid: string): void {
   const slow = window.setTimeout(() => {
     if (ticket === request && announce) showOsd(elasticText().reading, { icon: "speed", durationMs: 2200 });
   }, 600);
-  invoke<Envelope>("get_elastic_envelope", { path, aid: track })
+  requestElasticEnvelope(path, track)
     .then((envelope) => {
       if (ticket !== request) return;
       fastness = buildFastness(envelope.levels);

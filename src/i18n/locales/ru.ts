@@ -1003,6 +1003,7 @@ export const ru: TranslationDict = {
         speedDown: "Уменьшить скорость",
         speedReset: "Сбросить скорость (1.0x)",
         toggleElasticTime: "Эластичное время (выкл / вкл)",
+        toggleGhosts: "Призраки (выкл / вкл)",
         fullscreen: "Полноэкранный режим",
         alwaysOnTop: "Поверх всех окон",
         openContextMenu: "Открыть контекстное меню",

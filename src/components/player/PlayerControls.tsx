@@ -6,6 +6,7 @@ import { useControlPopover } from "./controls/useControlPopover";
 import { ControlsVisibilityContext } from "./controls/ControlsVisibilityContext";
 import { MorphTooltip } from "./controls/MorphTooltip";
 import { ElasticTimeButton } from "./controls/ElasticTimeButton";
+import { GhostsButton } from "./controls/GhostsButton";
 import { useTranslation } from "../../i18n/LanguageContext";
 import { showOsd } from "../../hooks/useOsd";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -1050,6 +1051,7 @@ export function PlayerControls({
   const renderMoreButton = () => (
     <>
     <ElasticTimeButton />
+    <GhostsButton />
     <button
       key="more"
       ref={moreButtonRef}
