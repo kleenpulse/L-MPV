@@ -66,7 +66,7 @@
 }
 
 .ui-select__content[data-state="open"] {
-  animation: ui-select-in 140ms var(--ease-out);
+  animation: ui-select-in var(--spring-pop-time) var(--spring-pop);
 }
 
 .ui-select__content[data-state="closed"] {

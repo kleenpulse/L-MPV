@@ -328,8 +328,10 @@
   color: rgb(var(--cinema-ink));
 }
 
-.player-controls--cinema .control-btn:active,
-.player-controls--cinema .control-btn--play:active {
+/* Press physics (pressPhysics.ts) squishes these on a spring; this is the
+   plain press for when motion is off. */
+html:not([data-press-physics]) .player-controls--cinema .control-btn:active,
+html:not([data-press-physics]) .player-controls--cinema .control-btn--play:active {
   transform: scale(0.9);
 }
 
@@ -513,6 +515,11 @@
   to { opacity: 1; }
 }
 
+/* The buttons themselves land on a spring as the centre fades in. */
+@keyframes cinema-centre-btn-in {
+  from { scale: 0.86; }
+}
+
 .cinema-centre__btn {
   position: relative;
   display: grid;
@@ -526,6 +533,7 @@
   cursor: pointer;
   pointer-events: auto;
   transition: filter 150ms var(--ease-smooth), transform 150ms var(--ease-smooth);
+  animation: cinema-centre-btn-in var(--spring-pop-time) var(--spring-pop);
 }
 
 .cinema-centre__btn:hover {
@@ -542,7 +550,7 @@
   height: 56px;
 }
 
-.cinema-centre__btn--skip:active {
+html:not([data-press-physics]) .cinema-centre__btn--skip:active {
   transform: scale(0.9);
 }
 
@@ -564,7 +572,7 @@
   height: clamp(56px, 11vw, 88px);
 }
 
-.cinema-centre__btn--play:active {
+html:not([data-press-physics]) .cinema-centre__btn--play:active {
   transform: scale(0.95);
 }
 
@@ -620,7 +628,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .player-controls-wrapper.player-controls-wrapper--cinema,
-  .cinema-centre {
+  .cinema-centre,
+  .cinema-centre__btn {
     transition: none;
     animation: none;
   }

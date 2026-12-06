@@ -71,6 +71,7 @@
 @import "./styles/primitives/close-actions.css";
 @import "./styles/player/glass-hud.css";
 @import "./styles/base/motion.css";
+@import "./styles/aura/springs.css";
 
 /* 8. Темы оформления — ПОСЛЕДНИМ слоем */
 @import "./styles/themes/liquid-glass/index.css";
