@@ -1,0 +1,140 @@
+/* Float mode (components/player/float/FloatControls.tsx).
+
+   The window itself is the floating thing, so nothing in it casts a shadow.
+   The controls sit on soft dark gradients over the film and show only while
+   the pointer is over the window, or while paused. */
+
+html[data-float] .titlebar {
+  display: none;
+}
+
+.float-controls {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-controls);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: #fff;
+  font-family: var(--font-family);
+  user-select: none;
+  touch-action: none;
+  cursor: default;
+}
+
+.float-controls__top,
+.float-controls__bottom {
+  opacity: 0;
+  transition: opacity 160ms var(--ease-smooth);
+}
+
+.float-controls:hover .float-controls__top,
+.float-controls:hover .float-controls__bottom,
+.float-controls[data-paused] .float-controls__top,
+.float-controls[data-paused] .float-controls__bottom {
+  opacity: 1;
+}
+
+/* A still pointer over a playing film: the controls and cursor step aside. */
+.app-container--idle .float-controls:not([data-paused]) {
+  cursor: none;
+}
+
+.app-container--idle .float-controls:not([data-paused]) .float-controls__top,
+.app-container--idle .float-controls:not([data-paused]) .float-controls__bottom {
+  opacity: 0;
+}
+
+.float-controls__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 6px 18px 12px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0));
+}
+
+.float-controls__title {
+  flex: 1;
+  min-width: 0;
+  /* Inner room for the first glyph, pulled back out to keep the edge. */
+  margin-inline: -2px;
+  padding-inline: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.float-controls__state {
+  display: grid;
+  place-self: center;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 140ms var(--ease-smooth), transform 140ms var(--ease-smooth);
+  pointer-events: none;
+}
+
+.float-controls[data-paused] .float-controls__state {
+  opacity: 1;
+  transform: none;
+}
+
+.float-controls__bottom {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 4px 4px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+}
+
+.float-controls .mini-card__scrub::before {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.float-controls__row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px;
+}
+
+.float-controls__btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  cursor: pointer;
+}
+
+.float-controls__btn:hover,
+.float-controls__btn:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  outline: none;
+}
+
+.float-controls__time {
+  margin-left: auto;
+  padding-right: 8px;
+  font-size: var(--fs-2xs, 11px);
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-controls__top,
+  .float-controls__bottom,
+  .float-controls__state {
+    transition: none;
+  }
+}

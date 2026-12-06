@@ -346,6 +346,8 @@ pub fn run() {
             commands::play_next,
             commands::set_mini_player,
             commands::stop_playback,
+            commands::set_float_mode,
+            commands::refit_float,
             // Пресеты настроек
             commands::get_settings_presets,
             commands::save_settings_presets,
