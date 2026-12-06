@@ -20,6 +20,7 @@
 @import "./styles/player/controls/controls-docked.css";
 @import "./styles/player/controls/controls-capsule.css";
 @import "./styles/player/controls/controls-cinema.css";
+@import "./styles/player/controls/scrub-lens.css";
 @import "./styles/player/controls/speed-control.css";
 @import "./styles/player/controls/controls-overflow.css";
 @import "./styles/player/controls/morph-tooltip.css";

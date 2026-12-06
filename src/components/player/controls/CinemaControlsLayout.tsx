@@ -4,6 +4,7 @@ import type { ControlsLayoutProps } from "./types";
 import { ControlsVisibilityContext } from "./ControlsVisibilityContext";
 import { TimeDisplay } from "../TimeDisplay";
 import { AudioVisualizer } from "../AudioVisualizer";
+import { ScrubLens } from "../lens/ScrubLens";
 import { usePlayerState } from "../../../contexts/PlayerStateContext";
 import { useTranslation } from "../../../i18n/LanguageContext";
 import { getSavedSeekStepSeconds, triggerSeekIndicator } from "../../../utils/seekUtils";
@@ -73,6 +74,8 @@ export const CinemaControlsLayout: React.FC<ControlsLayoutProps> = ({
           {renderUtilityButtons()}
         </div>
       </div>
+      {/* Last, so it paints over the line it bends. */}
+      <ScrubLens rootRef={controlsPillRef} />
     </div>
   );
 };
