@@ -22,7 +22,7 @@ import { toggleGhosts } from "./utils/ghosts";
 import { cutMark } from "./utils/cuts";
 import { getCurrentWindow, PhysicalSize } from "@tauri-apps/api/window";
 import { open } from "@tauri-apps/plugin-dialog";
-import { AuraEmptyScreen as EmptyScreen } from "./components/player/AuraEmptyScreen";
+import { ExplorerHome } from "./components/explorer/ExplorerHome";
 import "./index.css";
 import { Titlebar } from "./components/player/Titlebar";
 import { FileDragPreview } from "./components/player/FileDragPreview";
@@ -1429,8 +1429,10 @@ function App() {
           videoReady={Boolean(mediaInfo?.video_ready)}
         />
 
-        {!hasMedia && <EmptyScreen />}
       </div>
+      {!hasMedia && (
+        <ExplorerHome active hasMedia={false} mediaPath="" isPlaying={false} onOpenFile={() => void handleOpenFile()} onOpenSettings={openSettings} />
+      )}
 
       <LiquidGlassSync
         enabled={hasMedia && playerTheme === "glass"}
