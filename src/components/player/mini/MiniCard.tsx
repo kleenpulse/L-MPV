@@ -45,7 +45,7 @@ function readViewport(): Viewport {
 
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 
-function Scrub({ position, duration, label }: { position: number; duration: number; label: string }) {
+export function Scrub({ position, duration, label }: { position: number; duration: number; label: string }) {
   const { seekTo } = usePlayerState();
   const [held, setHeld] = useState<number | null>(null);
   const shown = held ?? (duration > 0 ? Math.min(1, position / duration) : 0);
