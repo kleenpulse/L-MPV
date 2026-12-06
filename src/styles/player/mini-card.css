@@ -196,10 +196,12 @@
   position: absolute;
   top: 50%;
   left: 0;
-  height: 3px;
-  border-radius: 2px;
-  transform: translateY(-50%);
-  transition: height 120ms var(--ease-smooth);
+  /* Drawn at full thickness and scaled down at rest, so growing it moves no layout. */
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 3px;
+  transform: scaleY(0.6);
+  transition: transform 120ms var(--ease-smooth);
 }
 
 .mini-card__scrub::before {
@@ -216,7 +218,7 @@
 .mini-card__scrub:hover .mini-card__scrub-fill,
 .mini-card__scrub[data-held]::before,
 .mini-card__scrub[data-held] .mini-card__scrub-fill {
-  height: 5px;
+  transform: none;
 }
 
 @keyframes mini-card-in {
