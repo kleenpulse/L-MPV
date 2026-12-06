@@ -24,7 +24,9 @@
 @import "./styles/player/controls/controls-overflow.css";
 @import "./styles/player/controls/morph-tooltip.css";
 @import "./styles/player/controls/elastic-time.css";
+@import "./styles/player/controls/bar-panel.css";
 @import "./styles/player/controls/ghosts.css";
+@import "./styles/player/controls/cuts.css";
 @import "./styles/player/controls/seek-indicator.css";
 @import "./styles/player/controls/volume-indicator.css";
 @import "./styles/player/controls/center-time.css";
