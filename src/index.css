@@ -76,4 +76,5 @@
 @import "./styles/themes/liquid-glass/index.css";
 
 /* 9. Aura: no lines, shades instead. Last, so its layer answers every line above. */
+@import "./styles/aura/quiet-scrollbars.css";
 @import "./styles/aura/no-lines.css";

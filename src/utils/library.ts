@@ -149,6 +149,34 @@ export function rootOf(folders: readonly LibraryFolder[], path: string): Library
   return best;
 }
 
+/**
+ * What to call each library folder. A name used once is just the name; two
+ * folders both called "Videos" get their drive, "Videos (C:)" and
+ * "Videos (D:)", or their parent folder when they share a drive.
+ */
+export function folderLabels(folders: readonly LibraryFolder[]): Map<string, string> {
+  const counts = new Map<string, number>();
+  for (const folder of folders) counts.set(folder.name.toLowerCase(), (counts.get(folder.name.toLowerCase()) ?? 0) + 1);
+  const drives = new Map<string, Set<string>>();
+  const driveOf = (path: string) => /^([a-z]:)/i.exec(path)?.[1].toUpperCase() ?? "";
+  for (const folder of folders) {
+    const key = folder.name.toLowerCase();
+    drives.set(key, (drives.get(key) ?? new Set()).add(driveOf(folder.path)));
+  }
+  const labels = new Map<string, string>();
+  for (const folder of folders) {
+    const key = folder.name.toLowerCase();
+    if ((counts.get(key) ?? 0) < 2) {
+      labels.set(folder.path, folder.name);
+      continue;
+    }
+    const drive = driveOf(folder.path);
+    const apart = drive && (drives.get(key)?.size ?? 0) === (counts.get(key) ?? 0) ? drive : baseName(parentOf(folder.path));
+    labels.set(folder.path, apart ? `${folder.name} (${apart})` : folder.name);
+  }
+  return labels;
+}
+
 const byName = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 
 /**

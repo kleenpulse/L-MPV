@@ -5,7 +5,7 @@ import { describe, expect, mock, test } from "bun:test";
 mock.module("@tauri-apps/api/core", () => ({ invoke: async () => ({}) }));
 mock.module("../src/i18n", () => ({ getEffectiveLocale: () => "en" }));
 
-const { baseName, bytes, clock, createBatcher, isAudioPath, isResumable, mergeEntries, parentOf, pathKey, rootOf, stem, stepsBelow, tileKey } = await import(
+const { baseName, bytes, folderLabels, clock, createBatcher, isAudioPath, isResumable, mergeEntries, parentOf, pathKey, rootOf, stem, stepsBelow, tileKey } = await import(
   "../src/utils/library"
 );
 const { LIBRARY_TEXT } = await import("../src/utils/libraryText");
@@ -43,6 +43,13 @@ describe("library folders", () => {
       [entry("ep 2.mkv"), entry("EP 10.MKV")],
     ]);
     expect(merged.map((item) => item.name)).toEqual(["Show", "ep 2.mkv", "ep 10.mkv"]);
+  });
+
+  test("two folders with one name are told apart by drive, then by parent", () => {
+    const labels = folderLabels([folder("C:\\Users\\me\\Videos"), folder("D:\\Users\\me\\Videos"), folder("D:\\Music")]);
+    expect([...labels.values()]).toEqual(["Videos (C:)", "Videos (D:)", "Music"]);
+    const same = folderLabels([folder("D:\\Films\\Anime"), folder("D:\\Shows\\Anime")]);
+    expect([...same.values()]).toEqual(["Anime (Films)", "Anime (Shows)"]);
   });
 
   test("routes survive the trip through the history as text", () => {

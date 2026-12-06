@@ -170,7 +170,8 @@ unsafe extern "system" fn aspect_ratio_subclass_proc(
     _refdata: usize,
 ) -> LRESULT {
     match msg {
-        WM_SIZING => {
+        // While the mini player is up the window shows the library, so any shape goes.
+        WM_SIZING if !crate::commands::is_mini_player() => {
             let rect_ptr = lparam.0 as *mut RECT;
             if !rect_ptr.is_null() {
                 let rect = &mut *rect_ptr;
