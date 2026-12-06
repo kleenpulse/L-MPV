@@ -21,9 +21,9 @@ use windows::Win32::System::Com::{
 };
 
 /// Размер блока FFT (1024 отсчёта = ~46.8 Гц разрешение на бин при 48 кГц).
-const FFT_SIZE: usize = 1024;
+pub(crate) const FFT_SIZE: usize = 1024;
 /// Количество логарифмических полос спектра (третьоктавный студийный эквалайзер).
-const BANDS_COUNT: usize = 32;
+pub(crate) const BANDS_COUNT: usize = 32;
 /// Максимальный поддерживаемый шаг задержки в потоке сна (80 мс).
 const IDLE_SLEEP_DURATION: Duration = Duration::from_millis(80);
 
@@ -97,7 +97,7 @@ fn detect_sample_format(
 }
 
 /// Построение логарифмических границ частотных полос (25 Гц..19 кГц) по частоте дискретизации.
-fn build_band_indices(sample_rate: u32) -> [usize; BANDS_COUNT + 1] {
+pub(crate) fn build_band_indices(sample_rate: u32) -> [usize; BANDS_COUNT + 1] {
     let effective_rate = sample_rate.max(8_000) as f32;
     let nyquist = (effective_rate * 0.5 - 100.0).max(1_000.0);
     let min_freq = 25.0f32;

@@ -538,7 +538,7 @@ fn parse_meta(text: &str) -> MediaMeta {
 }
 
 /// Names a file by where it is, its size and when it changed.
-fn identity(path: &Path, metadata: &fs::Metadata) -> String {
+pub(super) fn identity(path: &Path, metadata: &fs::Metadata) -> String {
     let mut hash = blake3::Hasher::new();
     hash.update(seen_key(&path.to_string_lossy()).as_bytes());
     hash.update(&metadata.len().to_le_bytes());
@@ -555,7 +555,7 @@ struct MetaCache {
 static META_CACHE: LazyLock<Mutex<MetaCache>> =
     LazyLock::new(|| Mutex::new(MetaCache { loaded: false, dirty: false, items: HashMap::new() }));
 
-fn library_cache_dir() -> Result<PathBuf, String> {
+pub(super) fn library_cache_dir() -> Result<PathBuf, String> {
     Ok(get_data_dir()?.join("cache").join("library"))
 }
 

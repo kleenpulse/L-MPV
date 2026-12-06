@@ -11,6 +11,7 @@ import { AccordionSection } from "../components/AccordionSection";
 import { ColorSchemeSection } from "../components/ColorSchemeSection";
 import { AmbientSettingsSection } from "../sections/AmbientSettingsSection";
 import { VisualizerSettingsSection } from "../sections/VisualizerSettingsSection";
+import { NowPlayingVisualSection } from "../sections/NowPlayingVisualSection";
 import { HeatmapSettingsSection } from "../sections/HeatmapSettingsSection";
 import { ControlButtonsSettings } from "../components/ControlButtonsSettings";
 import { optionCardStyle, optionResetBtnStyle, optionBtnStyle, optionBtnClassName } from "../components/optionCardStyles";
@@ -567,6 +568,7 @@ export function AppearanceSettingsTab(props: AppearanceSettingsTabProps) {
                 isOpen={!!openSections["app_visualizer"]}
                 onToggle={() => toggleSection("app_visualizer")}
               />
+              <NowPlayingVisualSection isOpen={!!openSections["app_now_playing_visual"]} onToggle={() => toggleSection("app_now_playing_visual")} />
 
               {/* 6. Видимость кнопок панели управления */}
               <AccordionSection

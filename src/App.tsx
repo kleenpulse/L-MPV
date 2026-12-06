@@ -29,6 +29,7 @@ import { isMiniPlayer, setMiniPlayer, toggleMiniPlayer, useMiniPlayer } from "./
 import { FloatControls, FloatToggle } from "./components/player/float/FloatControls";
 import { exitFloat, floatAspect, isFloatMode, refitFloat, toggleFloat, useFloatMode } from "./utils/floatMode";
 import { isAudioPath } from "./utils/library";
+import { NowPlaying } from "./components/player/nowplaying/NowPlaying";
 import "./index.css";
 import { Titlebar } from "./components/player/Titlebar";
 import { FileDragPreview } from "./components/player/FileDragPreview";
@@ -1470,7 +1471,9 @@ function App() {
           mediaPath={mediaInfo?.path}
           videoReady={Boolean(mediaInfo?.video_ready)}
         />
-
+        {hasMedia && !mini && mediaInfo && (mediaInfo.video_track === false || isAudioPath(mediaInfo.path)) && (
+          <NowPlaying path={mediaInfo.path} paused={mediaInfo.paused} speed={mediaInfo.speed} />
+        )}
       </div>
       {(!hasMedia || mini) && (
         <ExplorerHome active hasMedia={hasMedia} mediaPath={mediaInfo?.path ?? ""} isPlaying={Boolean(mediaInfo && !mediaInfo.paused)} onOpenFile={() => void handleOpenFile()} onOpenSettings={openSettings} />

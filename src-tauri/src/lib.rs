@@ -348,6 +348,7 @@ pub fn run() {
             commands::stop_playback,
             commands::set_float_mode,
             commands::refit_float,
+            commands::song_analysis,
             // Пресеты настроек
             commands::get_settings_presets,
             commands::save_settings_presets,
