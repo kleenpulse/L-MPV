@@ -2,7 +2,7 @@
   "name": "aura",
   "private": true,
   "version": "2.8.1",
-  "description": "Aura — a portable media player for Windows",
+  "description": "Aura play — a portable media player for Windows",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {

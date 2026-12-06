@@ -138,7 +138,7 @@ pub fn register_file_associations(locale: Option<String>) -> Result<Vec<String>,
         // 1. Создаем ProgID для видео
         match classes.create_subkey(video_prog_id) {
             Ok((prog_key, _)) => {
-                let video_desc = if is_ru { "Видеофайл Aura" } else { "Aura Video File" };
+                let video_desc = if is_ru { "Видеофайл Aura play" } else { "Aura play Video File" };
                 let _ = prog_key.set_value("", &video_desc);
                 if let Ok((icon_key, _)) = prog_key.create_subkey("DefaultIcon") {
                     let _ = icon_key.set_value("", &format!("{},0", exe_path_str));
@@ -165,7 +165,7 @@ pub fn register_file_associations(locale: Option<String>) -> Result<Vec<String>,
         // 2. Создаем ProgID для аудио
         match classes.create_subkey(audio_prog_id) {
             Ok((prog_key, _)) => {
-                let audio_desc = if is_ru { "Аудиофайл Aura" } else { "Aura Audio File" };
+                let audio_desc = if is_ru { "Аудиофайл Aura play" } else { "Aura play Audio File" };
                 let _ = prog_key.set_value("", &audio_desc);
                 if let Ok((icon_key, _)) = prog_key.create_subkey("DefaultIcon") {
                     let _ = icon_key.set_value("", &format!("{},0", exe_path_str));
@@ -192,11 +192,11 @@ pub fn register_file_associations(locale: Option<String>) -> Result<Vec<String>,
         if let Ok((software, _)) = hkcu.create_subkey("Software") {
             if let Ok((lmpv_key, _)) = software.create_subkey("AuraPlayer") {
                 if let Ok((cap_key, _)) = lmpv_key.create_subkey("Capabilities") {
-                    let _ = cap_key.set_value("ApplicationName", &"Aura");
+                    let _ = cap_key.set_value("ApplicationName", &"Aura play");
                     let app_desc = if is_ru {
-                        "Современный медиаплеер Aura"
+                        "Современный медиаплеер Aura play"
                     } else {
-                        "Aura Modern Media Player"
+                        "Aura play Modern Media Player"
                     };
                     let _ = cap_key.set_value("ApplicationDescription", &app_desc);
                     if let Ok((assoc_key, _)) = cap_key.create_subkey("FileAssociations") {
@@ -241,15 +241,15 @@ pub fn register_file_associations(locale: Option<String>) -> Result<Vec<String>,
 
         // 6. Регистрация пункта в контекстном меню Windows Explorer
         if let Ok((shell_key, _)) = classes.create_subkey("*\\shell\\AuraPlayer.MediaInfo") {
-            let _ = shell_key.set_value("", &"Aura MediaInfo");
+            let _ = shell_key.set_value("", &"Aura play MediaInfo");
             let _ = shell_key.set_value("Icon", &format!("\"{}\",0", exe_path_str));
             if let Ok((cmd_key, _)) = shell_key.create_subkey("command") {
                 let _ = cmd_key.set_value("", &format!("\"{}\" --mediainfo \"%1\"", exe_path_str));
             }
             logs.push(if is_ru {
-                "[OK] Зарегистрирован пункт контекстного меню Explorer: 'Aura MediaInfo'".to_string()
+                "[OK] Зарегистрирован пункт контекстного меню Explorer: 'Aura play MediaInfo'".to_string()
             } else {
-                "[OK] Registered Explorer context menu item: 'Aura MediaInfo'".to_string()
+                "[OK] Registered Explorer context menu item: 'Aura play MediaInfo'".to_string()
             });
         }
 
@@ -413,7 +413,7 @@ pub fn register_explorer_context_menu(locale: Option<String>) -> Result<Vec<Stri
             })?;
 
         shell_key
-            .set_value("", &"Aura MediaInfo")
+            .set_value("", &"Aura play MediaInfo")
             .map_err(|e| {
                 if is_ru {
                     format!("Ошибка установки названия пункта: {e}")
@@ -445,9 +445,9 @@ pub fn register_explorer_context_menu(locale: Option<String>) -> Result<Vec<Stri
             })?;
 
         logs.push(if is_ru {
-            "[OK] Пункт 'Aura MediaInfo' успешно зарегистрирован в контекстном меню Windows!".to_string()
+            "[OK] Пункт 'Aura play MediaInfo' успешно зарегистрирован в контекстном меню Windows!".to_string()
         } else {
-            "[OK] 'Aura MediaInfo' item registered in Windows context menu!".to_string()
+            "[OK] 'Aura play MediaInfo' item registered in Windows context menu!".to_string()
         });
 
         notify_shell_associations_changed();
@@ -484,9 +484,9 @@ pub fn unregister_explorer_context_menu(locale: Option<String>) -> Result<Vec<St
         if let Ok(classes) = hkcu.open_subkey_with_flags("Software\\Classes", KEY_ALL_ACCESS) {
             let _ = classes.delete_subkey_all("*\\shell\\AuraPlayer.MediaInfo");
             logs.push(if is_ru {
-                "[OK] Пункт 'Aura MediaInfo' удален из реестра Windows.".to_string()
+                "[OK] Пункт 'Aura play MediaInfo' удален из реестра Windows.".to_string()
             } else {
-                "[OK] 'Aura MediaInfo' item removed from Windows registry.".to_string()
+                "[OK] 'Aura play MediaInfo' item removed from Windows registry.".to_string()
             });
         }
 
