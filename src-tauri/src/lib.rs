@@ -324,6 +324,12 @@ pub fn run() {
             commands::ghost_remove,
             commands::ghost_read_file,
             commands::ghost_write_file,
+            commands::cut_open,
+            commands::cut_save,
+            commands::cut_remove,
+            commands::cut_set_active,
+            commands::cut_read_file,
+            commands::cut_write_file,
             // Пресеты настроек
             commands::get_settings_presets,
             commands::save_settings_presets,

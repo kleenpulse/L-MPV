@@ -19,6 +19,7 @@ import { useOsd, showOsd } from "./hooks/useOsd";
 import { useAutoUpscale } from "./hooks/useAutoUpscale";
 import { toggleElasticTime } from "./utils/elasticTime";
 import { toggleGhosts } from "./utils/ghosts";
+import { cutMark } from "./utils/cuts";
 import { getCurrentWindow, PhysicalSize } from "@tauri-apps/api/window";
 import { open } from "@tauri-apps/plugin-dialog";
 import { AuraEmptyScreen as EmptyScreen } from "./components/player/AuraEmptyScreen";
@@ -959,6 +960,9 @@ function App() {
         break;
       case "toggleGhosts":
         toggleGhosts();
+        break;
+      case "cutMark":
+        void cutMark();
         break;
       case "toggleShuffle":
         invoke("toggle_shuffle").catch(console.error);
