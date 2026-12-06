@@ -1,6 +1,6 @@
-# Aura
+# Aura Play
 
-> **Aura is a fork of [L-MPV](https://github.com/Menely/L-MPV)** by Menely, under the same GPL-3.0 licence.
+> **Aura Play is a fork of [L-MPV](https://github.com/Menely/L-MPV)** by Menely, under the same GPL-3.0 licence.
 >
 > What this fork changes: its own name, a "Cinema" control style that draws the controls straight on the picture, and the Nebula palette with a gold accent as the default look. The updater and AI upscaling are switched off here, and the native libraries are fetched from their publishers and checked against pinned hashes (see [Native libraries](#2-native-libraries) below).
 >
@@ -276,7 +276,7 @@ The creation and ongoing evolution of **L-MPV** have been made possible thanks t
   - Luminous active stream dots replace heavy checkmarks;
   - 1-click track export directly inside the menu;
   - Opening animations adapted to the selected interface style.
-- **Loading External Audio Tracks & Subtitles from File:** Available via the Right-Click context menu (*Audio Track → Load audio track…* and *Subtitles → Load subtitles…*), opening a native file dialog regardless of the Drag & Drop hotload toggle.
+- **Loading External Audio Tracks & Subtitles from File:** Available via the Right-Click context menu (_Audio Track → Load audio track…_ and _Subtitles → Load subtitles…_), opening a native file dialog regardless of the Drag & Drop hotload toggle.
 - **Subtitle & Audio Disabling (Mpv Property Alignment):** selecting "Disable Subtitles" reliably dispatches native mpv `sid: "no"` (`aid: "no"` for audio), optimistically clearing active UI tracks and displaying an informative OSD confirmation.
 - **Track Titles (MP4 / MOV ↔ MKV):** Cascade metadata lookup (`title` → QuickTime/MP4 `metadata/name` from `udta/name` atom → `metadata/title` → `metadata/handler_name`). Track titles (e.g., "Dubbing", "Original Atmos") display consistently and accurately in MP4 and MOV files just like in MKV.
 - **Closing track menus:** Click the video to close an open audio or subtitle list without pausing or resuming playback. The next video click works normally.
@@ -308,8 +308,8 @@ The creation and ongoing evolution of **L-MPV** have been made possible thanks t
 - **"Follow Playback" Mode:** Highlights the current dialogue and follows playback and seeks. Manual scrolling pauses following until you enable it again. Searching temporarily pauses following; clearing the query resumes it if the mode remains enabled.
 - **Virtualized dialogue list:** Long tracks render a moving window of rows while search covers the entire track. Highlighting and auto-scrolling remain synchronized as that window changes.
 - **Dual Inspection Modes:**
-  - *Standard (Text)*: Clean, formatted dialogue text free of formatting tags, showing start timestamp, duration, and character/actor name.
-  - *Technical (ASS Inspector)*: In-depth parsing of Advanced SubStation Alpha tags (`[Ht]` HTML preview, `[Ae]` Raw ASS), complete style badges (style name, actor, font family, font size, HEX/BGR color, MarginV/Layer, coordinates, and override tags).
+  - _Standard (Text)_: Clean, formatted dialogue text free of formatting tags, showing start timestamp, duration, and character/actor name.
+  - _Technical (ASS Inspector)_: In-depth parsing of Advanced SubStation Alpha tags (`[Ht]` HTML preview, `[Ae]` Raw ASS), complete style badges (style name, actor, font family, font size, HEX/BGR color, MarginV/Layer, coordinates, and override tags).
 - **Fine Subtitle Delay Tuning:** Adjust subtitle timing by 100 ms from the search bar, or 500 ms while holding Shift.
 - **Quick Track Picker:** Switch between embedded and external tracks, load new `.srt`/`.ass` files, or disable subtitles in a single click.
 - **Window geometry:** Resize the subtitle panel width, move it horizontally by its header and save the layout. Width also adapts to the inspection mode.
@@ -321,11 +321,11 @@ The creation and ongoing evolution of **L-MPV** have been made possible thanks t
 - **Subtitle Virtualization:** Renders a window of visible lines (activated when a track exceeds 50 dialogue lines), reducing the number of simultaneously mounted DOM elements for long tracks.
 - **Speech Tokenizer & Tempo Metrics (Intl.Segmenter):** Text segmentation with native support for spaceless CJK languages (Japanese, Chinese), automated ISO 639 to BCP-47 locale normalization, real-time speech rate analysis (WPM — words per minute, CPS — characters per second), and color-coded speech tempo badges in the ASS inspector (relaxed, brisk, rapid).
 - **Subtitle and Sign Rendering:** Rendering of stylized ASS/SSA subtitles, karaoke animations, and on-screen signs:
-  - *Video-frame placement*: Subtitle margin settings keep rendering aligned with the video frame.
-  - *Author styling*: `sub-ass-override=no` is the default; UI avoidance temporarily enables positioning without forcing replacement fonts or colors. Explicit ASS coordinates (`\pos`/`\move`) are preserved and may overlap the controls;
-  - *UI avoidance*: ordinary text subtitles move above the visible controls using the selected style (Modern, Classic, Capsule), UI scale and window size; the previous position is restored when controls hide;
-  - *Subpixel Precision & Typography (`sub-ass-hinting=none`, `sub-ass-shaper=harfbuzz`, `embeddedfonts=yes`)*: Unlocks HarfBuzz OpenType shaping, loads embedded MKV fonts, and disables FreeType hinting for subtitle rendering;
-  - *Aspect Protection (`stretch-image-subs-to-screen=no`)*: Prevents PGS and VobSub bitmap subtitles from stretching during aspect ratio adjustments.
+  - _Video-frame placement_: Subtitle margin settings keep rendering aligned with the video frame.
+  - _Author styling_: `sub-ass-override=no` is the default; UI avoidance temporarily enables positioning without forcing replacement fonts or colors. Explicit ASS coordinates (`\pos`/`\move`) are preserved and may overlap the controls;
+  - _UI avoidance_: ordinary text subtitles move above the visible controls using the selected style (Modern, Classic, Capsule), UI scale and window size; the previous position is restored when controls hide;
+  - _Subpixel Precision & Typography (`sub-ass-hinting=none`, `sub-ass-shaper=harfbuzz`, `embeddedfonts=yes`)_: Unlocks HarfBuzz OpenType shaping, loads embedded MKV fonts, and disables FreeType hinting for subtitle rendering;
+  - _Aspect Protection (`stretch-image-subs-to-screen=no`)_: Prevents PGS and VobSub bitmap subtitles from stretching during aspect ratio adjustments.
 
 </details>
 
@@ -342,22 +342,22 @@ The creation and ongoing evolution of **L-MPV** have been made possible thanks t
   - **Interface Opacity (10..100%):** Precise opacity control for control bars, dialogs, and popovers while preserving text contrast and legibility.
   - **Borders and shadows:** Panel borders and shadows distinguish interface surfaces.
   - **Transparent panels:** The interface overlays native mpv output. CSS backdrop blur does not provide video-aware blur of that separate native layer.
-- **15 UI Themes:** *Dark Graphite*, *Deep OLED*, *Night Cobalt*, *Dark Emerald*, *Black Orchid*, *Northern Mist*, *Discord Gray*, *Forest Sage*, *Mint Jade*, *Terracotta*, *Twilight Iris*, *Plum Velvet*, *Dark Bronze*, *Ink Ocean*, *Warm Titanium* with matching surface and text colors and customizable accents.
+- **15 UI Themes:** _Dark Graphite_, _Deep OLED_, _Night Cobalt_, _Dark Emerald_, _Black Orchid_, _Northern Mist_, _Discord Gray_, _Forest Sage_, _Mint Jade_, _Terracotta_, _Twilight Iris_, _Plum Velvet_, _Dark Bronze_, _Ink Ocean_, _Warm Titanium_ with matching surface and text colors and customizable accents.
 - **Settings controls:** Options share theme-aware highlights and corner styles. Selected options use an accent tint; hovering adds feedback without changing their size.
 - **Unified Elevation Surfaces System:**
-  - *Level 1 (`.glass-panel`)*: Main floating bars, dropdown menus, and modal dialogs.
-  - *Level 2 (`.glass-section`)*: Grouping sections and functional settings containers.
-  - *Level 3 (`.glass-tile`)*: Interactive option cards and model tiles with accent selection and hover feedback.
+  - _Level 1 (`.glass-panel`)_: Main floating bars, dropdown menus, and modal dialogs.
+  - _Level 2 (`.glass-section`)_: Grouping sections and functional settings containers.
+  - _Level 3 (`.glass-tile`)_: Interactive option cards and model tiles with accent selection and hover feedback.
 - **Self-Contained Font Ecosystem & Custom Fonts (UI Font):**
   - **Local fonts:** Bundled fonts load without requests to Google Fonts.
-  - **5 Built-in Font Families:** *Inter*, *Outfit*, *Plus Jakarta Sans*, *Manrope*, *JetBrains Mono*, plus the Windows *System Default* font.
+  - **5 Built-in Font Families:** _Inter_, _Outfit_, _Plus Jakarta Sans_, _Manrope_, _JetBrains Mono_, plus the Windows _System Default_ font.
   - **Custom fonts:** Add `.ttf`, `.otf`, `.woff` or `.woff2` files to the `fonts/` folder next to `l-mpv.exe`.
   - **"Open Fonts Folder" Shortcut:** The folder icon button in the Fonts header opens the directory in Windows Explorer, and the available font list refreshes automatically upon regaining window focus.
   - Switch fonts under “Appearance”; the choice is saved and synchronized between windows.
 - **Interactive Color Scheme Section:** Live authentic preview simulating player palette combinations, text contrast, and luminous element highlights.
-- **Adaptive Neon Glow (Glow Intensity):** 4 illumination intensity tiers (*Off*, *Soft*, *Medium*, *Cyber Intense*) with vector `drop-shadow` diffusion and timeline backlighting.
+- **Adaptive Neon Glow (Glow Intensity):** 4 illumination intensity tiers (_Off_, _Soft_, _Medium_, _Cyber Intense_) with vector `drop-shadow` diffusion and timeline backlighting.
 - **Modular Color Picker Redesign & Precision Controls:**
-  - Modular implementation across all 3 interface styles (*Modern*, *Classic*, and floating island *Capsule*);
+  - Modular implementation across all 3 interface styles (_Modern_, _Classic_, and floating island _Capsule_);
   - Canvas spectral wheel with antialiasing and interactive hue ring accent;
   - Linear lightness gradient slider with exact percentage readout;
   - Quick-pick preset strip (10 curated shades) and dual comparison swatch (Current vs Original with 1-click revert);
@@ -372,35 +372,35 @@ The creation and ongoing evolution of **L-MPV** have been made possible thanks t
   - First-line alignment for settings checkboxes and options with unified `SettingsIcon` slots.
 - **Multi-Position Time Display (6 Layout Options):**
   - Choose your ideal timestamp layout in Settings (`F2`) or the Right-Click menu:
-    - *Left of Timeline* — Classic position before the seek bar.
-    - *Right of Timeline* — Standard placement after the seek bar.
-    - *Right of Volume Slider* — Grouped in the left toolbar next to the audio visualizer.
-    - *Right Toolbar Cluster* — Placed in the right button group before utility icons (expands timeline to full width).
-    - *Centered Over Timeline* — A separate time badge above the seek bar, styled for Modern, Classic or Capsule.
-    - *Window Titlebar* — Interactive time badge inside the top window header to the left of window controls; leaves the bottom control bar uncluttered.
+    - _Left of Timeline_ — Classic position before the seek bar.
+    - _Right of Timeline_ — Standard placement after the seek bar.
+    - _Right of Volume Slider_ — Grouped in the left toolbar next to the audio visualizer.
+    - _Right Toolbar Cluster_ — Placed in the right button group before utility icons (expands timeline to full width).
+    - _Centered Over Timeline_ — A separate time badge above the seek bar, styled for Modern, Classic or Capsule.
+    - _Window Titlebar_ — Interactive time badge inside the top window header to the left of window controls; leaves the bottom control bar uncluttered.
   - Selecting any off-timeline position automatically expands the seek bar to span the full bar width (`.timeline-row--full`).
 - **Playback Speed Control & Popover (v2.7.0):**
-  - *Context-Aware Visibility*: The speed button dynamically surfaces in the right control group whenever playback speed differs from 1.0x (or can be permanently pinned via Settings).
-  - *1-Click Interaction*:
+  - _Context-Aware Visibility_: The speed button dynamically surfaces in the right control group whenever playback speed differs from 1.0x (or can be permanently pinned via Settings).
+  - _1-Click Interaction_:
     - **Left Click**: Rapidly cycles playback speeds (0.25x -> 0.5x -> 0.75x -> 1.0x -> 1.25x -> 1.5x -> 1.75x -> 2.0x);
     - **Right Click**: Opens the compact speed selection popover menu.
-  - *Adaptive Style-Matching Architecture*:
+  - _Adaptive Style-Matching Architecture_:
     - In **"Capsule"** style: Displays as a standalone floating island card, with floating header islands and monolithic list card;
     - In **"Modern"** & **"Classic"** styles: Unified monolithic button and seamless frosted glass menu window.
-  - *Luminous Radio-Dots*: Selected speed is indicated by an elegant neon dot matching the audio and subtitle track popover design language.
-  - *Positioning & HiDPI Scaling*: Popover floats precisely centered above the speed button with mathematical zoom scaling normalization on 2K/4K and Fullscreen displays.
+  - _Luminous Radio-Dots_: Selected speed is indicated by an elegant neon dot matching the audio and subtitle track popover design language.
+  - _Positioning & HiDPI Scaling_: Popover floats precisely centered above the speed button with mathematical zoom scaling normalization on 2K/4K and Fullscreen displays.
 - **4 Interactive Time Formats with 1-Click Toggle:**
-  - Supports: *Elapsed / Total*, *Elapsed / Remaining*, *Remaining Only*, and *Estimated End Time* (adjusted for playback speed).
+  - Supports: _Elapsed / Total_, _Elapsed / Remaining_, _Remaining Only_, and _Estimated End Time_ (adjusted for playback speed).
   - Click directly on the timestamp anywhere in the UI to cycle through formats with an OSD confirmation.
 - **Three Distinct Player Styles:**
   - **Capsule**: Modular interface built from independent floating cards:
-    - *Independent Functional Islands*: Dedicated cards for streams (audio + subtitles), volume slider, playback controls, utilities, and fullscreen toggle;
-    - *Volume Island Alignment*: Strictly centered volume speaker icon and percentage readout with compact padding, preventing offset on 3-digit volume levels (up to 150%);
-    - *Standalone Speed Pop-up Island*: When the speed button is hidden in settings, changing speed surfaces an independent floating card next to volume with a speedometer icon and multiplier badge;
-    - *Speed HUD OSD*: Top-left HUD overlay with a vector speedometer icon and multiplier badge upon any speed change across all themes and styles;
-    - *Floating Timeline & Time Card*: Seekbar and time badge float independently with soft backlighting; clicking the time card cycles time formats;
-    - *Centered Playback Controls*: Play/pause and seek buttons stay strictly locked to the center of the window regardless of track label lengths;
-    - *Multi-Tier Adaptive Layout*: Flexible island stations with overflow guards (`min-width: 0`), volume slider sizing (`flex-shrink: 0`), automatic switching of track buttons to clean 32×32 px icon-only mode when scaling down (`≤ 1080px`), and compact scaling of the toolbar audio visualizer, to fit controls into narrower windows.
+    - _Independent Functional Islands_: Dedicated cards for streams (audio + subtitles), volume slider, playback controls, utilities, and fullscreen toggle;
+    - _Volume Island Alignment_: Strictly centered volume speaker icon and percentage readout with compact padding, preventing offset on 3-digit volume levels (up to 150%);
+    - _Standalone Speed Pop-up Island_: When the speed button is hidden in settings, changing speed surfaces an independent floating card next to volume with a speedometer icon and multiplier badge;
+    - _Speed HUD OSD_: Top-left HUD overlay with a vector speedometer icon and multiplier badge upon any speed change across all themes and styles;
+    - _Floating Timeline & Time Card_: Seekbar and time badge float independently with soft backlighting; clicking the time card cycles time formats;
+    - _Centered Playback Controls_: Play/pause and seek buttons stay strictly locked to the center of the window regardless of track label lengths;
+    - _Multi-Tier Adaptive Layout_: Flexible island stations with overflow guards (`min-width: 0`), volume slider sizing (`flex-shrink: 0`), automatic switching of track buttons to clean 32×32 px icon-only mode when scaling down (`≤ 1080px`), and compact scaling of the toolbar audio visualizer, to fit controls into narrower windows.
   - **Modern**: Elegant floating unified pill with integrated seekbar and comfortable window margins.
   - **Classic**: Familiar full-width edge-docked control panel pinned to the bottom edge.
   - Interactive mini-previews under Settings (`F2` → "Appearance") for 1-click visual switching.
@@ -431,7 +431,7 @@ The creation and ongoing evolution of **L-MPV** have been made possible thanks t
 - **Exclusive Single-Accordion Mode:** Expanding any settings category automatically and smoothly collapses sibling categories, maintaining a clean and focused workspace in both Sidebar and Modal layouts.
 - **Adaptive Settings Grids & Clean Visuals:** Blocks dynamically collapse from three columns to single-column layouts on compact windows without label truncation. Accordion headers are free of distracting technical badges, and inner preview cards and color pickers adhere to concentric border radius geometry.
 - **Reliable Vertical Scrolling:** Seamless, uninterrupted mousewheel and trackpad scrolling across all player styles (Capsule, Modern, Classic).
-- **Video & Audio Settings Section:** Dedicated accordion in the General tab, laid out as four compact tiles in a two-column grid. *Frame Processing* (deinterlacing `no`/`auto`/`yadif`/`yadif2x`, hardware decoding `auto-safe`/`auto-copy`/`no`), *Audio Path* (peak limiter, volume normalization `dynaudnorm`/`loudnorm`, device latency fix), *Artifact Reduction* (debanding with strength presets: Light, Balanced, Strong), and *Data Buffer* (50–1024 MB). The icon lives on the tile only, and every segment block has a reset-to-default button plus a hover tooltip.
+- **Video & Audio Settings Section:** Dedicated accordion in the General tab, laid out as four compact tiles in a two-column grid. _Frame Processing_ (deinterlacing `no`/`auto`/`yadif`/`yadif2x`, hardware decoding `auto-safe`/`auto-copy`/`no`), _Audio Path_ (peak limiter, volume normalization `dynaudnorm`/`loudnorm`, device latency fix), _Artifact Reduction_ (debanding with strength presets: Light, Balanced, Strong), and _Data Buffer_ (50–1024 MB). The icon lives on the tile only, and every segment block has a reset-to-default button plus a hover tooltip.
 
 </details>
 
@@ -484,7 +484,7 @@ The creation and ongoing evolution of **L-MPV** have been made possible thanks t
 - **Dynamic Z-Order Management (`handle_window_focus`):** When switching tasks (`Alt+Tab`), the player releases Topmost status so other applications open smoothly over it, and restores it immediately upon regaining focus.
 - **Always on Top:** Keep the player window over other apps with hotkey `T` or the titlebar pin icon.
 - **Application exit:** Closing the main player window saves playback history and exits the application.
-- **Video Frame Scaling & Rotation:** Scale the frame in the window three ways — *Stretch to window size* (fills the window ignoring proportions), *Fit inside window* (whole frame visible, letterbox/pillarbox bars), *Fill screen and crop frame* (fills the window, edges cropped) — plus rotation by 0°, 90°, 180°, or 270°. The active mode is read back from mpv and marked in the context menu.
+- **Video Frame Scaling & Rotation:** Scale the frame in the window three ways — _Stretch to window size_ (fills the window ignoring proportions), _Fit inside window_ (whole frame visible, letterbox/pillarbox bars), _Fill screen and crop frame_ (fills the window, edges cropped) — plus rotation by 0°, 90°, 180°, or 270°. The active mode is read back from mpv and marked in the context menu.
 - **Aspect ratio lock:** Native Windows resizing keeps the selected aspect ratio when dragging window edges and corners. The ratio follows the video and defaults to 16:9 when idle.
 
 </details>
@@ -514,7 +514,7 @@ The creation and ongoing evolution of **L-MPV** have been made possible thanks t
 - **Playlist scrolling:** Search and playback indicators are displayed within a scrollable file list.
 - **Elegant Active Media Marker:** A circular accent badge with subtle neon backlighting marks the currently playing file instead of heavy bounding boxes, ensuring text readability.
 - **Drag & Drop:** While dragging video, audio or subtitle files over the player, a label beside the pointer shows the first file's name and an icon for its type; videos use the L-MPV icon. Long names retain their extension, and multiple files show an additional-file count. Releasing opens or attaches the first file according to the current hotload setting (external audio tracks and subtitles can also be loaded manually via the Right-Click menu).
-- **Loop Modes & Shuffle:** Loop current file, loop entire playlist, or play in random order. The toolbar button and the *Repeat Mode* submenu share a single `set_repeat_mode` command that always sets both loop properties together; the submenu marks the active mode immediately and confirms the change with an OSD toast.
+- **Loop Modes & Shuffle:** Loop current file, loop entire playlist, or play in random order. The toolbar button and the _Repeat Mode_ submenu share a single `set_repeat_mode` command that always sets both loop properties together; the submenu marks the active mode immediately and confirms the change with an OSD toast.
 - **Watch Progress Bar (Netflix / YouTube Style):** Elegant bottom accent line under every playlist card reflecting saved playback progress (`get_watch_history_batch`). Fully watched episodes (ending reached) are marked with a dedicated `completed` flag, displaying a crisp green `CheckCircle2` badge and a completed progress line, with live progress tracking of the actively playing media.
 - **Resilient Compact Geometry & Non-Compressing Items:** Playlist items strictly preserve vertical layout (`flex-shrink: 0; min-height: 38px`), providing smooth native vertical scrolling without vertical crushing or element collisions even in compact player windows.
 - **Chapter Navigation (`C`):** Interactive chapters overlay with timestamps, active chapter highlighting and jump-to-chapter shortcuts; adapts to Capsule (fit-content header island with `current / total` badge, close island and chapter list card), Modern and Classic styles.
@@ -555,7 +555,7 @@ The creation and ongoing evolution of **L-MPV** have been made possible thanks t
 - **Recent report cache:** reopening the same unchanged file keeps its completed report on screen. Analysis runs again if the file changes or its report is no longer in the current process cache.
 - **Standalone inspection ("Open with L-MPV MediaInfo"):** View file metadata from the Windows Explorer context menu without showing the main window or starting playback.
 - **Style & Color Theme Harmonization:** MediaInfo fully adapts to the selected player style (Capsule, Modern, Classic) and automatically inherits the active color theme, even when opened directly from Windows Explorer. In Capsule mode, elements are organized into floating cards with balanced symmetry.
-- **Interactive Stream Filter Tabs (Quick Filter):** Filter tracks (*"All"*, *"General"*, *"Video"*, *"Audio"*, *"Subtitles"*, *"Chapters"*) with informative stream count badges and 6px rounded pills matching the design system.
+- **Interactive Stream Filter Tabs (Quick Filter):** Filter tracks (_"All"_, _"General"_, _"Video"_, _"Audio"_, _"Subtitles"_, _"Chapters"_) with informative stream count badges and 6px rounded pills matching the design system.
 - **Collapsible Stream Accordions:** Collapse or expand individual streams or all at once ("Expand/Collapse All"), with auto-expansion during `Ctrl+F` search.
 - **Native Drag-and-Drop:** Drop any media file straight into the open MediaInfo window with a translucent overlay (`FileUp`) for analysis.
 - **Compact overlay (`I`):** Three tabs — Summary, Rendering and Tracks — selected by clicking or pressing `1` / `2` / `3`. Rendering shows process/system CPU and RAM, high-precision GPU and VRAM metrics (dynamic DXGI polling identifying the active L-MPV rendering adapter, supporting discrete dGPUs and integrated iGPUs/APUs by aggregating local and shared non-local memory), decoder, color, display refresh rate and A/V sync. Metric availability depends on the system and file; GPU utilization is not measured. Tracks lets you select audio and subtitles, disable the active track by clicking it again, and jump to chapters. The Summary video bitrate graph is smoothed, may fall back to metadata; it is not a raw packet measurement.
@@ -587,9 +587,9 @@ The creation and ongoing evolution of **L-MPV** have been made possible thanks t
 - **Interactive Drag-and-Drop Editor:** Visual layout customizer under Settings (`F2` -> "General" -> "Context Menu") powered by `@dnd-kit`, supporting dragging via grab handles or the entire card.
 - **Context menu actions:** Audio and subtitle tracks, chapters, playback speed, frame fitting, rotation, letterbox blur, MediaInfo and appearance presets.
 - **Dynamic Submenus:**
-  - *"Style Presets"*: Browse user presets and pre-packaged styles with active indicators.
-  - *"AI Upscaling"*: Quick toggle and model selector scanning `models/onnx/`.
-  - *"Control Bar Buttons"*: Individual visibility controls for toolbar buttons, including seeking, playback speed and opening skip.
+  - _"Style Presets"_: Browse user presets and pre-packaged styles with active indicators.
+  - _"AI Upscaling"_: Quick toggle and model selector scanning `models/onnx/`.
+  - _"Control Bar Buttons"_: Individual visibility controls for toolbar buttons, including seeking, playback speed and opening skip.
 - **Reactive UI Opacity:** The context menu and submenus strictly inherit the global `--bg-glass` token and `--ui-opacity` setting, smoothly adapting their translucency to match the player's interface opacity slider.
 - **Right-Click Toggle:** Right-clicking while the context menu is open cleanly closes it without awkward reposition flashes or redundant reopening.
 - **Menu Dividers (`divider`):** Insert clean separator lines anywhere to organize your menu items.
@@ -670,46 +670,46 @@ Detailed architecture and file descriptions: [Project knowledge](PROJECT_KNOWLED
 <details>
 <summary><b>⌨️ Default Hotkeys</b></summary>
 
-Every keyboard shortcut and mouse button action can be customized to your preference in **Settings** (*Hotkeys*).
+Every keyboard shortcut and mouse button action can be customized to your preference in **Settings** (_Hotkeys_).
 
-| Category | Action | Default Hotkey |
-| :--- | :--- | :--- |
-| **4K AI Upscaling** | Disable Upscaling | `Shift + Backquote` (key below Esc) |
-| | Toggle the favorite model | `U` |
-| | Enable Neural Model #1 .. #9 | `Shift + 1` .. `Shift + 9` (up to 9 models) |
-| **Playback** | Play / Pause | `Space` or Left Click on video |
-| | Repeat Mode (Loop) | `R` |
-| | Shuffle Mode | Bottom bar shuffle button |
-| **Seeking** | Seek backward / forward (10 sec, customizable) | `←` / `→` |
-| | Seek buttons backward / forward (customizable) | `-10` / `+10` buttons on bottom bar |
-| | Frame step backward / forward | `,` / `.` |
-| **Audio** | Volume ±5% | `↑` / `↓` or Mouse Wheel over video |
-| | Mute / Unmute | `M` |
-| | Cycle Audio Track | `A` or left-click the audio button |
-| | Audio Track Popover & Export | Right-click the audio button |
-| **Subtitles** | Cycle Subtitle Track | `V` or left-click the subtitles button |
-| | Subtitle Track Popover & Export | Right-click the subtitles button |
-| | Interactive Subtitle Browser & Search | `Ctrl + F` |
-| **Playback Speed** | Decrease / Increase Speed (±0.25x) | `[` / `]` |
-| | Reset Speed to Normal (1.0x) | `Backspace` |
-| **Interface & Window** | Toggle Fullscreen | `F`, `F11` or Double Left Click |
-| | Always on Top | `T` |
-| | Open Settings | `F2` |
-| | Chapters Navigation | `C` |
-| | Toggle Audio Visualizer | `W` |
-| | Cycle Visualizer Style | `Shift + W` (9 styles) |
-| | Rotate Video 90° | `Alt + R` |
-| | Zoom & Pan Video | `Ctrl` + Mouse Wheel |
-| | Reset Zoom to 100% | `0` |
-| | Toggle Blur | `B` (cycles: Off → Blur → Off) |
-| | Copy Current Frame to Clipboard | `Ctrl + C` |
-| | Save Lossless Screenshot (PNG) | `S` |
-| | Show Compact Video Info | `I` (bitrate with live Sparkline graph, color space, true source bit depth) — closes only via `X`, `Escape` or `I` |
-| | Inspect MediaInfo Properties | `Shift + F10` |
-| | Open Context Menu | Right Click on video |
-| **Playlist & Files** | Toggle Playlist Drawer | `L` / `P` |
-| | Previous / Next File | `PageUp` / `PageDown` |
-| | Open File Dialog | `Ctrl + O` or `O` |
+| Category               | Action                                         | Default Hotkey                                                                                                     |
+| :--------------------- | :--------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
+| **4K AI Upscaling**    | Disable Upscaling                              | `Shift + Backquote` (key below Esc)                                                                                |
+|                        | Toggle the favorite model                      | `U`                                                                                                                |
+|                        | Enable Neural Model #1 .. #9                   | `Shift + 1` .. `Shift + 9` (up to 9 models)                                                                        |
+| **Playback**           | Play / Pause                                   | `Space` or Left Click on video                                                                                     |
+|                        | Repeat Mode (Loop)                             | `R`                                                                                                                |
+|                        | Shuffle Mode                                   | Bottom bar shuffle button                                                                                          |
+| **Seeking**            | Seek backward / forward (10 sec, customizable) | `←` / `→`                                                                                                          |
+|                        | Seek buttons backward / forward (customizable) | `-10` / `+10` buttons on bottom bar                                                                                |
+|                        | Frame step backward / forward                  | `,` / `.`                                                                                                          |
+| **Audio**              | Volume ±5%                                     | `↑` / `↓` or Mouse Wheel over video                                                                                |
+|                        | Mute / Unmute                                  | `M`                                                                                                                |
+|                        | Cycle Audio Track                              | `A` or left-click the audio button                                                                                 |
+|                        | Audio Track Popover & Export                   | Right-click the audio button                                                                                       |
+| **Subtitles**          | Cycle Subtitle Track                           | `V` or left-click the subtitles button                                                                             |
+|                        | Subtitle Track Popover & Export                | Right-click the subtitles button                                                                                   |
+|                        | Interactive Subtitle Browser & Search          | `Ctrl + F`                                                                                                         |
+| **Playback Speed**     | Decrease / Increase Speed (±0.25x)             | `[` / `]`                                                                                                          |
+|                        | Reset Speed to Normal (1.0x)                   | `Backspace`                                                                                                        |
+| **Interface & Window** | Toggle Fullscreen                              | `F`, `F11` or Double Left Click                                                                                    |
+|                        | Always on Top                                  | `T`                                                                                                                |
+|                        | Open Settings                                  | `F2`                                                                                                               |
+|                        | Chapters Navigation                            | `C`                                                                                                                |
+|                        | Toggle Audio Visualizer                        | `W`                                                                                                                |
+|                        | Cycle Visualizer Style                         | `Shift + W` (9 styles)                                                                                             |
+|                        | Rotate Video 90°                               | `Alt + R`                                                                                                          |
+|                        | Zoom & Pan Video                               | `Ctrl` + Mouse Wheel                                                                                               |
+|                        | Reset Zoom to 100%                             | `0`                                                                                                                |
+|                        | Toggle Blur                                    | `B` (cycles: Off → Blur → Off)                                                                                     |
+|                        | Copy Current Frame to Clipboard                | `Ctrl + C`                                                                                                         |
+|                        | Save Lossless Screenshot (PNG)                 | `S`                                                                                                                |
+|                        | Show Compact Video Info                        | `I` (bitrate with live Sparkline graph, color space, true source bit depth) — closes only via `X`, `Escape` or `I` |
+|                        | Inspect MediaInfo Properties                   | `Shift + F10`                                                                                                      |
+|                        | Open Context Menu                              | Right Click on video                                                                                               |
+| **Playlist & Files**   | Toggle Playlist Drawer                         | `L` / `P`                                                                                                          |
+|                        | Previous / Next File                           | `PageUp` / `PageDown`                                                                                              |
+|                        | Open File Dialog                               | `Ctrl + O` or `O`                                                                                                  |
 
 </details>
 
@@ -800,18 +800,19 @@ Vite may warn that the main JavaScript file exceeds 500 kB. This warning alone d
 
 If you enjoy using **L-MPV** and would like to support ongoing development and feature expansion:
 
-| Currency / Network | Wallet Address |
-| :--- | :--- |
-| 💵 **USDT (TRC-20)** | `TBXxG4qgXWfTHFAeHy2WkrPE4K82DsGn9d` |
-| 🔷 **USDT (ERC-20)** | `0x14c3eac6b0629a7437e50dc5831b53c0d752b85c` |
-| ⚡ **Bitcoin (BTC)** | `bc1qvy9wue3g5fnz02m4w33spj2njkq9lgahdnpxmc` |
-| 💎 **Gram / TON** | `UQBwphj9gyFSAQ2mGx00Re6bTOSEuXOCj5Nb-g1egGz4_xVf` |
+| Currency / Network   | Wallet Address                                     |
+| :------------------- | :------------------------------------------------- |
+| 💵 **USDT (TRC-20)** | `TBXxG4qgXWfTHFAeHy2WkrPE4K82DsGn9d`               |
+| 🔷 **USDT (ERC-20)** | `0x14c3eac6b0629a7437e50dc5831b53c0d752b85c`       |
+| ⚡ **Bitcoin (BTC)** | `bc1qvy9wue3g5fnz02m4w33spj2njkq9lgahdnpxmc`       |
+| 💎 **Gram / TON**    | `UQBwphj9gyFSAQ2mGx00Re6bTOSEuXOCj5Nb-g1egGz4_xVf` |
 
 ---
 
 ## 💬 Community & Support
 
 Join our Telegram channels and community groups: <br>
+
 <table>
   <thead>
     <tr>
