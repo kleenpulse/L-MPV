@@ -1,0 +1,20 @@
+/*
+ * Aura's springs as CSS easings, for what CSS animates by itself. Each one is
+ * the spring of the same name in src/components/motion/springs.ts, sampled by
+ * springEasing(); scripts/springs.test.ts fails if they drift apart.
+ * Use the matching time with the easing: the curve is drawn over that time.
+ */
+:root {
+  /* SPRINGS.pop: a small surface popping in, one clear overshoot. */
+  --spring-pop: linear(0, 0.073, 0.241, 0.443, 0.638, 0.803, 0.927, 1.011, 1.06, 1.081, 1.082, 1.072, 1.057, 1.04, 1.024, 1.012, 1.003, 0.997, 0.994, 0.993, 0.993, 0.994, 0.996, 0.997, 1);
+  --spring-pop-time: 0.418s;
+  /* SPRINGS.open: a larger surface landing, a softer overshoot. */
+  --spring-open: linear(0, 0.054, 0.181, 0.338, 0.498, 0.644, 0.766, 0.862, 0.933, 0.982, 1.013, 1.03, 1.037, 1.038, 1.035, 1.029, 1.023, 1.017, 1.012, 1.007, 1.004, 1.002, 1, 0.999, 1);
+  --spring-open-time: 0.392s;
+}
+
+/* Surfaces that Motion opens on a spring (auraSurfaceMotion.ts) grow through
+   CSS's own `scale`, so their anchoring transform is left alone. */
+.motion-surface:is([data-motion-surface="popover"], [data-motion-surface="panel"], [data-motion-surface="settingsDialog"]) {
+  scale: var(--surface-scale, 1);
+}

@@ -19,7 +19,7 @@
   touch-action: none;
   user-select: none;
   will-change: transform;
-  animation: mini-card-in 200ms var(--ease-out);
+  animation: mini-card-in var(--spring-pop-time) var(--spring-pop);
 }
 
 .mini-card[data-moving] {
@@ -224,6 +224,7 @@
 @keyframes mini-card-in {
   from {
     opacity: 0;
+    scale: 0.9;
   }
 }
 
