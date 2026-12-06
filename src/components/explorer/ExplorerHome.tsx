@@ -20,6 +20,7 @@ import {
   baseName,
   libraryApi,
   mergeEntries,
+  isAudioPath,
   pathKey,
   rootOf,
   stem,
@@ -32,6 +33,7 @@ import {
   type Section,
 } from "../../utils/library";
 import { libraryText } from "../../utils/libraryText";
+import { expandMiniPlayer, isMiniPlayer, isMiniPlayerKey, registerLibrary, setMiniPlayer } from "../../utils/miniPlayer";
 import { savedPlaylistStore, type SavedPlaylist } from "../../utils/savedPlaylists";
 import { CrumbBar, type ExplorerLayout, type ExplorerSort, type TrailStep } from "./CrumbBar";
 import { HomeView } from "./HomeView";
@@ -232,8 +234,16 @@ export function ExplorerHome({
   const openFolder = useCallback((path: string) => void nav.go({ kind: "folder", section: sectionFor(path), path }), [nav, sectionFor]);
   const goSection = useCallback((to: Section) => void nav.go({ kind: "section", section: to }), [nav]);
 
-  const play = useCallback((path: string) => {
-    libraryApi.open(path).catch((error) => showOsd(String(error), { isError: true }));
+  /** Songs keep you in the library with the mini card; a film opens the full player. */
+  const play = useCallback(async (path: string) => {
+    const song = isAudioPath(path);
+    if (song) setMiniPlayer(true);
+    try {
+      await libraryApi.open(path);
+      if (!song && isMiniPlayer()) await expandMiniPlayer();
+    } catch (error) {
+      showOsd(String(error), { isError: true });
+    }
   }, []);
 
   const handlers: TileHandlers = useMemo(
@@ -359,6 +369,8 @@ export function ExplorerHome({
     if (!active) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || search !== null) return;
+      // The mini player's own key goes to the player, not to search.
+      if (hasMedia && isMiniPlayerKey(event)) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
       const editing =
         target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement || target?.isContentEditable;
@@ -403,7 +415,7 @@ export function ExplorerHome({
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [active, menu, nav, search, selection.length, up]);
+  }, [active, hasMedia, menu, nav, search, selection.length, up]);
 
   useEffect(() => {
     if (!menu) return;
@@ -430,7 +442,7 @@ export function ExplorerHome({
   const showAsk = route.kind === "section" && folders !== null && sectionFolders.length === 0;
 
   return (
-    <div className="explorer" data-rail={collapsed ? "narrow" : "wide"} aria-hidden={!active || undefined}>
+    <div className="explorer" ref={registerLibrary} data-rail={collapsed ? "narrow" : "wide"} aria-hidden={!active || undefined}>
       <LibraryRail
         current={section}
         playlists={playlists}
