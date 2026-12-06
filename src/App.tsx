@@ -26,6 +26,8 @@ import { ExplorerHome } from "./components/explorer/ExplorerHome";
 import { MiniCard } from "./components/player/mini/MiniCard";
 import { MiniToggle } from "./components/player/mini/MiniToggle";
 import { isMiniPlayer, setMiniPlayer, toggleMiniPlayer, useMiniPlayer } from "./utils/miniPlayer";
+import { FloatControls, FloatToggle } from "./components/player/float/FloatControls";
+import { exitFloat, floatAspect, isFloatMode, refitFloat, toggleFloat, useFloatMode } from "./utils/floatMode";
 import { isAudioPath } from "./utils/library";
 import "./index.css";
 import { Titlebar } from "./components/player/Titlebar";
@@ -115,6 +117,14 @@ function App() {
   const mini = useMiniPlayer() && hasMedia;
   useEffect(() => {
     if (!hasMedia) setMiniPlayer(false);
+  }, [hasMedia]);
+  // Float: the whole window is a small player on top of everything.
+  const floating = useFloatMode() && hasMedia;
+  useEffect(() => {
+    if (hasMedia) return;
+    // One file replacing another leaves a moment with no media; only a real stop ends Float.
+    const timer = window.setTimeout(() => void exitFloat(), 1500);
+    return () => window.clearTimeout(timer);
   }, [hasMedia]);
   
   const [contextMenu, setContextMenu] = useState<{
@@ -565,6 +575,11 @@ function App() {
       const isAspectChanged = Math.abs(prevAspect - curAspect)> 0.01;
 
       if (isNewFile || isAspectChanged) {
+        // Floating: take the film's shape now, size the window for it once Float ends.
+        if (isFloatMode()) {
+          refitFloat(curAspect);
+          return;
+        }
         lastSizedVideoRef.current = {
           path: mediaInfo.path,
           width: mediaInfo.width,
@@ -585,6 +600,7 @@ function App() {
     mediaInfo?.height,
     mediaInfo?.video_track,
     mediaInfo?.video_ready,
+    floating,
     resizeWindowForVideo,
     revealWindow,
   ]);
@@ -798,6 +814,7 @@ function App() {
         }
         break;
       case "fullscreen":
+        if (isFloatMode()) await exitFloat();
         curToggleFullscreen();
         break;
       case "frameBack":
@@ -977,7 +994,12 @@ function App() {
         void cutMark();
         break;
       case "miniPlayer":
-        if (latestRef.current.hasMedia) toggleMiniPlayer();
+        if (latestRef.current.hasMedia && !isFloatMode()) toggleMiniPlayer();
+        break;
+      case "floatMode":
+        if (!latestRef.current.hasMedia) break;
+        if (latestRef.current.isFullscreen) await latestRef.current.toggleFullscreen();
+        toggleFloat(floatAspect(latestRef.current.mediaInfo?.width, latestRef.current.mediaInfo?.height));
         break;
       case "toggleShuffle":
         invoke("toggle_shuffle").catch(console.error);
@@ -1322,6 +1344,12 @@ function App() {
         return;
       }
 
+      if (e.code === "Escape" && isFloatMode()) {
+        e.preventDefault();
+        void exitFloat();
+        return;
+      }
+
       if (e.code === "Escape" && latestRef.current.isFullscreen) {
         e.preventDefault();
         latestRef.current.toggleFullscreen();
@@ -1401,7 +1429,7 @@ function App() {
       onDragOver={handleDragOver}
       >
       <FileDragPreview onFileDrop={handleDroppedFile} />
-      <Titlebar title={APP_NAME} mediaTitle={mediaTitle} leading={hasMedia && !mini && !isFullscreen ? <MiniToggle /> : undefined} />
+      <Titlebar title={APP_NAME} mediaTitle={mediaTitle} leading={hasMedia && !mini && !isFullscreen ? (<><MiniToggle /><FloatToggle aspect={floatAspect(mediaInfo?.width, mediaInfo?.height)} /></>) : undefined} />
 
       {/* Футуристичный стеклянный Glass HUD: парящие уведомления и центральный Flash-глиф Play/Pause */}
       <GlassHud
@@ -1457,12 +1485,13 @@ function App() {
       )}
 
       <LiquidGlassSync
-        enabled={hasMedia && !mini && playerTheme === "glass"}
+        enabled={hasMedia && !mini && !floating && playerTheme === "glass"}
         visible={isControlsVisible || showMediaInfo}
         videoReady={Boolean(mediaInfo?.video_ready)}
         mediaPath={mediaInfo?.path ?? ""}
       />
-      {hasMedia && !mini && (
+      {floating && mediaInfo && <FloatControls path={mediaInfo.path} paused={mediaInfo.paused} />}
+      {hasMedia && !mini && !floating && (
         <PlayerControls
           controlsVisible={isControlsVisible}
           onOpenSettings={openSettings}
