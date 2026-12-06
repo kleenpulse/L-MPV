@@ -1,756 +1,159 @@
-# Aura play
-
-> **Aura play is a fork of [L-MPV](https://github.com/Menely/L-MPV)** by Menely, under the same GPL-3.0 licence.
->
-> What this fork changes: its own name, a "Cinema" control style that draws the controls straight on the picture, and the Nebula palette with a gold accent as the default look. The updater and AI upscaling are switched off here, and the native libraries are fetched from their publishers and checked against pinned hashes (see [Native libraries](#2-native-libraries) below).
->
-> Everything below this note is upstream's documentation for L-MPV. Its screenshots show upstream's look, and its download, release and Telegram links belong to upstream, not to this fork.
-
----
-
 <p align="center">
-  <img src="./assets/banner.png" alt="L-MPV Banner" width="100%" style="border-radius: 12px;">
+  <img src="./brand/aura-mark.svg" alt="Aura play" width="96" height="96">
 </p>
 
-<h1 align="center"> <img src="https://github.com/Menely/L-MPV/blob/main/src-tauri/icons/icon.png" width="50" height="50" align="absmiddle"> L-MPV — Modern & Portable Media Player</h1>
+<h1 align="center">Aura play</h1>
 
 <p align="center">
-  <b>A customizable media player for Windows.</b><br>
-  Built on <b>Tauri v2</b>, <b>React 19</b>, <b>Direct3D 11</b>, and the native <b>libmpv</b> engine (C-FFI) with <b>Real-Time 4K AI Upscaling</b> support.
+  A media player for Windows that keeps the controls on the picture and out of its way.<br>
+  Built on <b>libmpv</b>, <b>Tauri 2</b>, <b>React 19</b> and <b>Rust</b>.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.8.1-blueviolet?style=for-the-badge" alt="Version 2.8.1">
-  <a href="https://github.com/Menely/L-MPV/releases"><img src="https://img.shields.io/github/downloads/Menely/L-MPV/total?style=for-the-badge&logo=github&logoColor=white&label=Downloads" alt="Downloads"></a>
-  <a href="https://t.me/+_ngzHkrUNZs5YzQ6"><img src="https://img.shields.io/badge/Telegram-Channel-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Channel"></a>
-  <img src="https://img.shields.io/badge/Platform-Windows%20x64-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
-  <img src="https://img.shields.io/badge/Tauri-v2-blue?style=for-the-badge&logo=tauri&logoColor=white" alt="Tauri v2">
-  <img src="https://img.shields.io/badge/React-19.3-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19">
-  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Rust-2021-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
-  <img src="https://img.shields.io/badge/MPV-libmpv--2-red?style=for-the-badge&logo=mpv&logoColor=white" alt="libmpv">
-  <img src="https://img.shields.io/badge/AI%20Upscale-4K%20DirectML%20%7C%20TensorRT-success?style=for-the-badge" alt="AI Upscale">
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge" alt="GPLv3 License"></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11 x64">
+  <img src="https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white" alt="Tauri 2">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19">
+  <img src="https://img.shields.io/badge/Bun-1.4%2B-000000?style=flat-square&logo=bun&logoColor=white" alt="Bun">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="GPL-3.0"></a>
 </p>
 
 ---
 
-## 🌟 About the Project
+Aura play is a fork of **[L-MPV](https://github.com/Menely/L-MPV)** by Menely, released under the same GPL-3.0 licence. L-MPV supplies the engine: mpv playback, the settings system, subtitles, MediaInfo, the playlist, the hotkey editor and much more. Aura play changes how the player looks and adds features that L-MPV does not have.
+
+Most of the code is still upstream's. Aura play's own features live in new files and connect to upstream files through one-line hooks, so new L-MPV releases can still be merged.
+
+## Contents
+
+- [What Aura play adds](#what-aura-play-adds)
+- [What comes from L-MPV](#what-comes-from-l-mpv)
+- [Keyboard shortcuts](#keyboard-shortcuts)
+- [How this fork differs from upstream](#how-this-fork-differs-from-upstream)
+- [Building from source](#building-from-source)
+- [Working on the code](#working-on-the-code)
+- [Credits](#credits)
+- [Licence](#licence)
+
+## What Aura play adds
+
+### The look
+
+- **Cinema controls.** This is the default control style. It has no panel: a soft scrim at the bottom of the frame, a thin scrub line, a row of round buttons and a large play button in the centre. While the film is paused, the controls stay on screen.
+- **Scrub lens.** When you hold the knob on the cinema scrub line, it opens into a glass lens.
+- **OLED black by default.** The default theme is true black, and an accent colour picks out the active controls. All of L-MPV's other themes are still in Settings.
+- **No lines.** Surfaces are told apart by shade, space and corner radius, not by borders.
+- **Motion.** Panels open on springs, the round buttons react when you press them, and the control bar tooltips change shape as they move from one button to the next.
+- **Window size.** The window stays at the size and position you choose. A file with a different shape gets black bars (or the blurred Ambient fill, if it is on), and the window comes back in the same place after a restart. To size the window to each video the way upstream does, choose **Settings → General → Window → Fit each video**.
+
+### The library
+
+When nothing is playing, Aura play opens on a library instead of an empty screen.
+
+- **Home** shows a *Continue* row, where each card shows the frame you stopped at and how much is left. It also shows your library folders. On the first run, the app asks where your videos and music are.
+- **Videos** (Folders or All videos) and **Music** (Songs or Folders). Each section has its own **Add folder** button. The path bar starts at the section name and never shows a drive or a full path.
+- **Tiles** show a frame from each film, the cover of each song, and a 2×2 preview for folders. They also mark durations, watch progress, finished files, the file that is playing now, and files added since your last visit.
+- **Keyboard first.** Start typing anywhere to search. Arrows, Enter and Backspace move around the library, and Alt+←/→ or mouse buttons 4/5 go back and forward.
+- **Several files at once.** Ctrl- or Shift-click files to play them as a queue or save them as a playlist.
+
+### Keep watching while you do something else
+
+- **Mini player** (`H`). The film keeps playing in a small card while the library fills the window. mpv draws the real video inside the card; nothing is copied or re-encoded. You can drag the card anywhere, and it snaps to the nearest corner.
+- **Float** (`J`). The whole window turns into a small always-on-top player in the corner of your screen, in the same shape as the film. `J`, `Esc` or a double-click puts the window back exactly where it was.
+- **Now Playing.** A song opens in a full view with its cover art, a clean title, the shape of the song as the position line, and the next three songs in the queue. The visualizers read the song file itself, not the speakers, so they hit on the beat at any volume, even when muted. Choose them in **Settings → Appearance → Now Playing visualizers**.
+
+### Ways to watch
+
+- **Elastic time** (`E`). Plays quiet stretches faster and drops back to your own speed just before sound returns. Right-click the button to set the top speed (1.5×, 2×, 2.5× or 3×). The tooltip shows how much time this saves on the current file.
+- **Ghosts** (`G`). Remembers where a film was paused, rewound or skipped, and shows those moments as marks above the timeline the next time you watch it. You can save a viewing as a small file and send it to someone else, and it will line up with their copy of the film. Ghosts is off until you switch it on (right-click the button), and nothing leaves your computer unless you save a file.
+- **Cut files.** A cut is a short list of instructions for one film: which parts to skip, what order to play them in, and notes that appear at set moments. It contains none of the film itself, so you can share it safely and others can play it on their own copy. Press `X` to mark the start and then the end of a skip.
+
+Elastic time, Ghosts and Cut files all work offline. Ghosts and Cut files recognise a film by its content, not its file name. When a shared file is opened on a different copy of the film, it is lined up by comparing the audio of the two copies. If the copies don't match, the file is refused.
+
+## What comes from L-MPV
+
+Upstream has a long, detailed feature list in the [L-MPV README](https://github.com/Menely/L-MPV#readme). In short:
+
+- **Playback:** mpv with `vo=gpu-next` on Direct3D 11, hardware decoding, HDR tone mapping, debanding, and WASAPI audio with volume up to 150% and an optional limiter.
+- **Subtitles:** a searchable subtitle browser with follow-playback mode, an ASS inspector, fine delay tuning, and correct rendering of styled ASS, karaoke and signs.
+- **Tracks:** audio and subtitle menus, one-click export of a track without re-encoding, and loading external tracks.
+- **Timeline:** frame previews on hover, chapter segments, and an optional loudness or bitrate heatmap.
+- **Tools:** MediaInfo in its own window and in the Explorer right-click menu, a compact stats overlay, PNG screenshots, frame to clipboard, zoom and pan.
+- **Customisation:** themes, accent colours, fonts (including your own), three more control styles (Capsule, Modern and Classic), presets saved as JSON files, a context menu editor, and rebindable keys and mouse buttons.
+- **Portable:** settings, history, caches and screenshots are kept next to the executable.
+- **Languages:** English and Russian.
+
+## Keyboard shortcuts
+
+You can change every shortcut in **Settings → Hotkeys**.
+
+| Action | Key |
+| :-- | :-- |
+| Play / pause | `Space` or click the video |
+| Seek back / forward | `←` / `→` |
+| Volume | `↑` / `↓` or mouse wheel |
+| Mute | `M` |
+| Fullscreen | `F`, `F11` or double-click |
+| Open a file | `Ctrl+O` |
+| Playlist and Explorer panel | `L` / `P` |
+| Chapters | `C` |
+| Subtitle browser | `Ctrl+F` |
+| Cycle audio / subtitle track | `A` / `V` |
+| Speed down / up / reset | `[` / `]` / `Backspace` |
+| Ambient blur in the black bars | `B` |
+| Screenshot | `S` |
+| Stats overlay / MediaInfo | `I` / `Shift+F10` |
+| Settings | `F2` |
+| **Elastic time** | `E` |
+| **Ghosts panel** | `G` |
+| **Mark a skip (Cut files)** | `X` |
+| **Mini player** | `H` |
+| **Float** | `J` |
+
+## How this fork differs from upstream
+
+- **Name and identity.** The app is called Aura play, its executable is `Aura.exe`, and it uses its own icon and identifier (`io.github.kleenpulse.aura`). Internal names such as storage keys, event names and the Rust crate name are still upstream's, so upstream changes merge cleanly.
+- **Pinned native libraries.** `libmpv-2.dll`, `ffmpeg.exe` and `mediainfo.dll` are downloaded from their original publishers and checked against a size and SHA-256 hash fixed in [`scripts/binary-pins.ts`](scripts/binary-pins.ts). Upstream's repackaged dependency bundle is not used. All three are LGPL builds.
+- **No self-updater.** The built-in updater is switched off in [`src-tauri/src/fork_policy.rs`](src-tauri/src/fork_policy.rs). To update, build a new version or install a newer release.
+- **AI upscaling is not available in a standard build.** The upscale runtime downloader works and fetches files only from this fork's [`inference-v1`](https://github.com/kleenpulse/L-MPV/releases/tag/inference-v1) release. Each archive is checked against hashes compiled into the executable. However, the pinned libmpv does not include the `vf_animejanai` filter, so upscaling cannot run with it.
+- **Content Security Policy.** `tauri.conf.json` sets a strict Content Security Policy for the interface.
+- **File associations that respect other apps.** Registering file types adds Aura play to the *Open with* list. It never overwrites another program's default.
+- **Bun only.** Packages, scripts and tests run on Bun. There is no `package-lock.json`.
+
+## Building from source
 
-<img src="https://github.com/Menely/L-MPV/blob/main/assets/L-MPV_icon_watercolor.png" width="30" height="30" align="absmiddle"> **[L-MPV](https://t.me/+_ngzHkrUNZs5YzQ6)** is a modern desktop media player for Windows that brings together the playback capabilities of the native **MPV** video engine (`vo=gpu-next`, Direct3D 11, HDR tone-mapping, WASAPI, sinc resampling) and hardware-accelerated **Real-Time 4K AI Upscaling** (ONNX inference via DirectML and TensorRT) with a customizable interface supporting **Glassmorphism** and **Liquid Glass** styles, crafted in **React 19** and **TypeScript**.
+There is no packaged release of Aura play yet, so you need to build it yourself. These steps are for Windows 10/11 x64 in PowerShell.
 
-L-MPV keeps its settings, cache, screenshots, ONNX models and native libraries in the application folder. WebView2 Runtime is required; AI components are downloaded separately. File associations and Explorer integration are optional.
+### Requirements
 
-<p align="center">
-  <img src="./assets/interface-player.png?v=2" alt="L-MPV Player Interface" width="100%" style="border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.5);">
-</p>
+- **Git**
+- **Bun 1.4 or newer**
+- **Node.js 22.12 or newer.** Vite and `tsc` run on it; npm is not used.
+- **Rust** via [rustup](https://rustup.rs/), with the `stable-x86_64-pc-windows-msvc` toolchain
+- **Microsoft C++ Build Tools** with the "Desktop development with C++" workload and a Windows SDK
+- **Microsoft Edge WebView2 Runtime**
 
----
+The [Tauri Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows) page links to all of these.
 
-## 💖 Acknowledgements
-
-The creation and ongoing evolution of **L-MPV** have been made possible thanks to open-source projects and their contributors:
-
-- **[LANKETT](https://github.com/LANKETT)** — Thank you to the designer for creating the signature app icon and visual brand identity!
-  - GitHub: **[@LANKETT](https://github.com/LANKETT)**
-  - Telegram Channel: **[LANKETT WORK](https://t.me/lankett_work)**
-- **[mpv](https://mpv.io/)** ([GitHub](https://github.com/mpv-player/mpv)) — For the flexible and high-performance native media engine.
-- **[mpv-AnimeJaNai](https://github.com/the-database/mpv-AnimeJaNai)** & **[the-database](https://github.com/the-database)** — For the `vf_animejanai` video filter and real-time neural 4K upscaling implementation.
-- **[Tauri](https://tauri.app/)** ([GitHub](https://github.com/tauri-apps/tauri)) — For the lightweight and performant framework powered by Rust and modern web technologies.
-- **[dnd-kit](https://dndkit.com/)** ([GitHub](https://github.com/clauderic/dnd-kit)) — For the flexible and reliable Drag & Drop toolkit for React.
-
----
-
-## 📸 Interface Screenshots
-
-### 🎭 Visual Themes Showcase
-
-<table width="100%">
-  <tr>
-    <th width="50%" align="center">
-      <h3>🌑 Signature "L-MPV" Theme</h3>
-      <sub>Deep dark minimalism, sharp geometric forms, and neon accents</sub>
-    </th>
-    <th width="50%" align="center">
-      <h3>💎 "Liquid Glass" Theme</h3>
-      <sub>Aerodynamic glassmorphism, dynamic backdrop blur, and fluid highlights</sub>
-    </th>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <b>Player Interface & MediaInfo Overlay:</b><br><br>
-      <a href="./assets/theme-lmpv-mediainfo.png"><img src="./assets/theme-lmpv-mediainfo.png" alt="L-MPV Theme with MediaInfo" width="100%" style="border-radius: 8px;"></a>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <b>Player Interface & MediaInfo Overlay:</b><br><br>
-      <a href="./assets/theme-liquid-glass-mediainfo.png"><img src="./assets/theme-liquid-glass-mediainfo.png" alt="Liquid Glass Theme with MediaInfo" width="100%" style="border-radius: 8px;"></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <b>Signature Context Menu:</b><br><br>
-      <a href="./assets/theme-lmpv-context.png"><img src="./assets/theme-lmpv-context.png" alt="L-MPV Context Menu" style="border-radius: 8px; max-width: 340px; width: 85%;"></a>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <b>Glass Context Menu:</b><br><br>
-      <a href="./assets/theme-liquid-glass-context.png"><img src="./assets/theme-liquid-glass-context.png" alt="Liquid Glass Context Menu" style="border-radius: 8px; max-width: 340px; width: 85%;"></a>
-    </td>
-  </tr>
-</table>
-
-### 🧩 Core Features & Functional Windows
-
-<table width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <b>🌌 Hardware Letterbox Illumination</b><br>
-      <sub>Shader-based video edge blurring (Blur)</sub><br><br>
-      <a href="./assets/ambient-light-demo.png"><img src="./assets/ambient-light-demo.png" alt="Blur" style="border-radius: 8px;"></a>
-    </td>
-    <td width="50%" align="center">
-      <b>📑 Slide-out Playlist Drawer</b><br>
-      <sub>Automatic directory scanning, filtering, and live search</sub><br><br>
-      <a href="./assets/playlist-drawer.png"><img src="./assets/playlist-drawer.png" alt="Playlist Drawer" style="border-radius: 8px;"></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <b>🎧 Track Management & 1-Click Export</b><br>
-      <sub>Audio/subtitle switching and lossless extraction</sub><br><br>
-      <a href="./assets/audio-window.png"><img src="./assets/audio-window.png" alt="Audio & Subtitles" style="border-radius: 8px;"></a>
-    </td>
-    <td width="50%" align="center">
-      <b>🔖 Interactive Chapter Navigation</b><br>
-      <sub>Chapter list with timestamps and active section highlight</sub><br><br>
-      <a href="./assets/interface-chapter-player.png"><img src="./assets/interface-chapter-player.png" alt="Chapters Modal" style="border-radius: 8px;"></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <b>⚙️ Settings Hub</b><br>
-      <sub>Language selection, hotkeys, audio & subtitle controls, and context menu</sub><br><br>
-      <a href="./assets/settings-general-player.png"><img src="./assets/settings-general-player.png" alt="General Settings" style="border-radius: 8px;"></a>
-    </td>
-    <td width="50%" align="center">
-      <b>🎨 Customization Suite</b><br>
-      <sub>Accent color themes, 14 audio visualizer palettes</sub><br><br>
-      <a href="./assets/settings-customization-player.png"><img src="./assets/settings-customization-player.png" alt="Customization & Hotkeys" style="border-radius: 8px;"></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <b>💬 Interactive Subtitle Browser & Inspector</b><br>
-      <sub>Full-text search, live speech tracking, and ASS inspector</sub><br><br>
-      <a href="./assets/subtitled-window-player.png"><img src="./assets/subtitled-window-player.png" alt="Searchable Subtitles Browser" style="border-radius: 8px;"></a>
-    </td>
-    <td width="50%" align="center">
-      <b>⚡ Real-Time 4K AI Upscaling (Before & After)</b><br>
-      <sub>Hardware-accelerated edge and texture reconstruction in real time</sub><br><br>
-      <a href="./assets/ai-upscale.png"><img src="./assets/ai-upscale.png" alt="AI Upscaling Before and After" style="border-radius: 8px;"></a>
-    </td>
-  </tr>
-</table>
-
----
-
-## ✨ Key Features
-
-<details>
-<summary><b>🚀 Real-Time 4K AI Upscaling (Neural Anime & Video Upscaling)</b></summary>
-
-<p align="center">
-  <img src="./assets/ai-upscale.png" alt="Real-Time 4K AI Upscaling Before / After" width="100%" style="border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.5);">
-</p>
-
-- **Native In-Stream Video Inference:** Deep integration of the `vf_animejanai` filter powered by the updated `mpv-AnimeJaNai 3.10.0` stack (`aji` v0.25.0 bridge, NVIDIA TensorRT 11.4.0.106, and DirectML DirectX 12), outputting real-time hardware-accelerated 4K Ultra HD frames.
-- **Two Operational Modes:** A simple **"Off"** and **"AI Upscaling"** toggle in Settings (`F2`) — you decide when to engage neural enhancement.
-- **Dual Inference Backends:**
-  - **DirectML:** DirectX 12 inference for compatible AMD, Intel and NVIDIA GPUs. Model support and speed depend on the hardware.
-  - **TensorRT:** Inference for supported NVIDIA GPUs, including architectures from `sm75` to Blackwell `sm120`.
-- **Component Downloader ("Download Engine"):**
-  - Identifies the GPU and selects matching libraries when you click Download or Update engine.
-  - Live progress display (percentages, downloaded MBs), clean extraction status, and persistent 100% completion notice for 3 seconds.
-  - Non-blocking background extraction via `spawn_blocking` in the background and no intrusive console popups.
-- **TensorRT 1080p Precompilation (.engine):**
-  - Old or unverified caches are flagged for rebuilding. Verified engines can be retained after a libmpv/aji update when the model, GPU and TensorRT core remain compatible. Valid input profiles for different resolutions can coexist; 1080p readiness is shown separately. Update engine and Rebuild actions require your click, and ONNX models are retained. Loaded DLLs require restarting before replacement.
-  - A failed download or extraction leaves the existing runtime and its verification record intact. The new package is checked before replacing installed components.
-  - Background optimization of ONNX models for 1080p -> 4K upscaling with multi-stage phase tracking (ONNX parsing, CUDA tactics profiling, graph optimization, engine serialization).
-  - Compiled with `trtexec.exe` using a 1080p input profile.
-  - Precompilation can reduce startup delays for the matching model and input profile. Models can be recompiled from settings.
-- **FP16 Conversion and Model Compatibility:**
-  - FP32-to-FP16 conversion before compilation requires the bundled converter or Python with `onnx` and `onnxconverter-common`.
-  - Model compatibility, output quality and performance depend on the model and inference backend.
-- **Universal ONNX Model Library (`models/onnx/`):**
-  - Add compatible AnimeJaNai `.onnx` models; arbitrary ONNX architectures are not supported.
-  - **"Open Models Folder"** button to open the folder in Windows Explorer.
-  - Toggle to hide or reveal model names (privacy dot masking).
-  - Interactive drag-and-drop model reordering (`@dnd-kit/sortable`) via grab handles, automatically persisted in `config/models_order.json`.
-  - Model keyboard and mouse bindings are edited in the Hotkeys tab; model cards do not contain binding controls.
-- **On-the-Fly Neural Network Switching via Hotkeys (up to 9 models):**
-  - `Ctrl+J` — Informative OSD overlay displaying upscale status and statistics (active backend, selected model, slot index, video resolution -> 4K);
-  - **Favorite upscaling model:** Mark one model with a star and toggle it with `U`. The selection is saved with the portable settings and follows the model filename when the list is reordered. If no favorite is selected or its file is missing, the player shows a message.
-  - `Shift+Backquote` — Disable upscaling (the key below Esc, also marked Ё on Russian layouts);
-  - `Shift+1` .. `Shift+9` — Enable Neural Network #1 .. #9 (the first 9 models have hotkey slots);
-  - OSD notification showing the actual name of the activated model;
-  - Forced frame redrawing on pause when switching models.
-  - Updates migrate the previous default shortcuts while preserving custom assignments and disabled actions.
-
-</details>
-
-<details>
-<summary><b>🌍 Multilingual Interface (English / Russian)</b></summary>
-
-- **Dual language support out of the box:** The entire interface is localized in English and Russian.
-- **Live language switching:** Changing the language in settings takes effect immediately without restarting the player.
-- **Automatic language detection:** The player automatically detects and applies your Windows system language on first launch (Russian for Russian-locale systems, English fallback for all others).
-- **Bilingual Windows Installer:** The NSIS setup wizard supports language selection (English / Russian) with automated system locale preselection and fully localized dialogs.
-
-</details>
-
-<details>
-<summary><b>⚡ Video Rendering (<code>vo=gpu-next</code>) & Adaptive Window Geometry</b></summary>
-
-- **High-Quality Pipeline:** Powered by `vo=gpu-next`, native Direct3D 11 (`gpu-api=d3d11`), hardware decoding (`hwdec=auto-safe`), and perceptual gamut mapping (`gamut-mapping-mode=perceptual`).
-- **Image Scaling:** Reference `scale=spline36` and `cscale=spline36` interpolation algorithms delivering image scaling and color interpolation.
-- **HDR and tone mapping:** Automatic tone mapping and display color-space hints, with configurable HDR processing options.
-- **Dithering & Debanding:** Adaptive spatial-temporal blue-noise dithering (`dither-depth=auto`) matched to your monitor bit-depth, and an optional GPU debanding shader (`deband`) with balanced strength presets to reduce visible gradient bands in anime and web rips.
-- **Automatic window sizing:** Adapts window geometry to the video aspect ratio and monitor scaling. Fit mode, fullscreen and size constraints can still leave black bars.
-- **Automatic zoom and pan reset:** Resets video zoom and pan when opening a new media file.
-- **Startup:** When launched with a file, the player prepares it on pause, sizes and shows the window, then starts playback. An explicitly configured pause is preserved. Startup time depends on the file and system.
-- **Native video output:** mpv renders to a Windows HWND beneath the transparent WebView2 interface.
-- **YUV file recognition:** `.yuv` files appear in file selection and folder playlists and can use optional Windows associations. Raw-video parameters are not configured automatically.
-
-</details>
-
-<details>
-<summary><b>🎵 Native Audio Visualizer (WASAPI Loopback Capture / FFT 1024)</b></summary>
-
-- **Spectral Analysis:** Low-overhead system audio capture via Windows WASAPI Loopback Capture in a dedicated background Rust thread, running a 1024-point Cooley-Tukey Radix-2 FFT with a Hann smoothing window.
-- **32 Frequency Bands:** Detailed 46.8 Hz per-bin resolution. Logarithmic band distribution spanning 25 Hz to 19,000 Hz with strictly monotonic grouping (sub-bass, punch, midrange/vocals, presence, brilliant highs).
-- **5.1 / 7.1 surround downmix:** Includes the center and LFE channels when preparing audio for the visualizer.
-- **Logarithmic display scale:** A -46 to 0 dB display range with frequency compensation. Visual gain compensation also depends on player volume.
-- **9 Visualization Styles:** Including `Waveform` (multi-layered waves with dynamic spectral harmonics), `Spectrum` (32-band equalizer), and `Bars` (Apple Music / Spotify style rhythm capsules), among others.
-- **Peak markers:** Peak hold and gradual decay show changes in the signal level.
-- **Reduced background activity:** Audio capture stops while paused or inactive. The capture thread periodically checks whether it should resume.
-
-</details>
-
-<details>
-<summary><b>🌌 Hardware Letterbox Blur (GPU)</b></summary>
-
-- **Letterbox and pillarbox blur:** Fills unused areas around the video with a GPU-blurred background when the video and window aspect ratios differ.
-- **2 Operating Modes:**
-  - `Off` — Classic black letterbox bars;
-  - `Blur` — Real-time hardware shader blur with smooth radius adjustment (5px to 150px);
-- **Live preview:** Changes are previewed immediately; saving settings is debounced by 400 ms. The achieved frame rate depends on the hardware and video.
-- **Quick Access:** Toggle on the fly via hotkey `B` (`Off → Blur → Off`), context menu (Right-Click), or the Settings panel.
-
-</details>
-
-<details>
-<summary><b>🎧 Audio output and volume boost</b></summary>
-
-- Windows WASAPI output with a configured 0.2-second audio buffer.
-- Volume adjustment up to 150% and an optional sample-peak limiter (`alimiter`, `limit=1`). Inter-sample peaks are not measured.
-- Audio device latency options to reduce missing audio at startup on some devices.
-- Sinc resampling (`audio-resample-filter-size=32`, `cutoff=0.97`) with high-pass triangular dithering (`triangular_hp`), gapless audio, normalized multichannel downmixing, and pitch correction when changing playback speed.
-- **Volume indicator:** An optional scale below the screen center or a text OSD in the upper-left corner. Disabled by default; enable it under Video & Audio Settings → Audio Path, then use the OSD checkbox to select its appearance.
-
-</details>
-
-<details>
-<summary><b>🎧 Track Management & 1-Click Export (Track Popover & FFmpeg)</b></summary>
-
-- **Ergonomic Track Popover Menus:** Compact audio and subtitle popover on the bottom control bar; fixed **320px** width prevents layout shifts and size jumps when switching between tracks with short or long titles; displays up to 7 tracks cleanly without scrolling, features smooth vertical scrolling for long lists, and automatically centers on the active stream on open.
-- **Middle Truncation & Compact Indicators:**
-  - `truncateMiddle` algorithm (35-character threshold) gracefully shortens oversized track names in the middle, keeping key beginning and ending identifiers intact (e.g., `Subtitles [Dubbing...FullHD].ass`), preventing CSS ellipsis right-edge clipping while full names remain accessible via hover tooltip;
-  - Sleek vector micro-icon `ExternalLink` with tooltip replaces the bulky `EXT` text badge for loaded external tracks;
-  - Expanded track title width limit up to 260–280px in fullscreen mode to show more of each title.
-- **Adaptive Style-Matching Design:**
-  - In **"Capsule"** style: Popovers feature floating cards: a header card with stream count badge and quick shortcut to Subtitle Search (`Ctrl+F`), a standalone card for quickly disabling subtitles, and a unified track list card;
-  - In **"Modern"** and **"Classic"** styles: Elegant cohesive window with frosted glass backdrop;
-  - Luminous active stream dots replace heavy checkmarks;
-  - 1-click track export directly inside the menu;
-  - Opening animations adapted to the selected interface style.
-- **Loading External Audio Tracks & Subtitles from File:** Available via the Right-Click context menu (_Audio Track → Load audio track…_ and _Subtitles → Load subtitles…_), opening a native file dialog regardless of the Drag & Drop hotload toggle.
-- **Subtitle & Audio Disabling (Mpv Property Alignment):** selecting "Disable Subtitles" reliably dispatches native mpv `sid: "no"` (`aid: "no"` for audio), optimistically clearing active UI tracks and displaying an informative OSD confirmation.
-- **Track Titles (MP4 / MOV ↔ MKV):** Cascade metadata lookup (`title` → QuickTime/MP4 `metadata/name` from `udta/name` atom → `metadata/title` → `metadata/handler_name`). Track titles (e.g., "Dubbing", "Original Atmos") display consistently and accurately in MP4 and MOV files just like in MKV.
-- **Closing track menus:** Click the video to close an open audio or subtitle list without pausing or resuming playback. The next video click works normally.
-- **Track button controls:** By default, left-click cycles the track and right-click opens its selection menu. Keyboard shortcuts `A` and `V` cycle audio and subtitle tracks. Mouse bindings can be changed in settings.
-- **1-Click Audio & Subtitle Export:** Integrated download buttons within the bottom bar popover and context menu (Right-Click).
-- **Stream copy:** Extracts compatible audio and subtitle tracks without re-encoding. The time required depends on the file and storage speed.
-- **Multi-Threaded Fallback (`-threads 0`):** Automatic transcoding for incompatible container formats (e.g., `mov_text` subtitle streams convert into `.srt`).
-- **Direct Copy for External Files:** duplicates loaded external subtitles without invoking FFmpeg (with robust relative path resolution).
-- **Flexible Output Paths:** Save extracted files alongside the video or choose any custom destination via Windows Explorer.
-- **Organic Progress Wave & Cancellation:** Dual-layer fluid meniscus animation, clean percentage tracking, and hover-to-cancel action directly inside the track menu.
-
-</details>
-
-<details>
-<summary><b>💬 Interactive Subtitle Browser & Inspector (Searchable Subtitles Browser)</b></summary>
-
-<p align="center">
-  <img src="./assets/subtitled-window-player.png" alt="Searchable Subtitles Browser Interface" width="100%" style="border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.5);">
-</p>
-
-- **High-Performance Native Rust Matroska (MKV / WebM) Parser:**
-  - Extracts embedded ASS/SSA/SRT subtitle streams in Rust without decoding video frames. Analysis time depends on the file and its index.
-  - Two-tier extraction architecture: ultra-fast index lookup via `Cues` table directly addressing subtitle clusters, and streaming seek-forward fallback over heavy video/audio blocks when `Cues` are absent;
-  - Full `ContentEncodings` compression support: `zlib` stream decompression for styles headers and subtitle frames via `flate2`, and `Header Stripping` prefix reconstruction;
-  - Authentic ASS/SSA document reconstruction preserving styles, coordinates, actors, layers, margins, and override tags, along with standard SRT;
-  - Versioned `l_mpv_sub_v4` disk cache for repeat lookups without re-parsing.
-- **Full-Text Search:** Real-time searching across the entire subtitle track with match highlighting, match counters, and quick navigation via `Up` / `Down` / `Enter`.
-- **Interactive Jump to Timestamp:** Clicking any line immediately seeks playback to the exact dialogue timestamp.
-- **"Follow Playback" Mode:** Highlights the current dialogue and follows playback and seeks. Manual scrolling pauses following until you enable it again. Searching temporarily pauses following; clearing the query resumes it if the mode remains enabled.
-- **Virtualized dialogue list:** Long tracks render a moving window of rows while search covers the entire track. Highlighting and auto-scrolling remain synchronized as that window changes.
-- **Dual Inspection Modes:**
-  - _Standard (Text)_: Clean, formatted dialogue text free of formatting tags, showing start timestamp, duration, and character/actor name.
-  - _Technical (ASS Inspector)_: In-depth parsing of Advanced SubStation Alpha tags (`[Ht]` HTML preview, `[Ae]` Raw ASS), complete style badges (style name, actor, font family, font size, HEX/BGR color, MarginV/Layer, coordinates, and override tags).
-- **Fine Subtitle Delay Tuning:** Adjust subtitle timing by 100 ms from the search bar, or 500 ms while holding Shift.
-- **Quick Track Picker:** Switch between embedded and external tracks, load new `.srt`/`.ass` files, or disable subtitles in a single click.
-- **Window geometry:** Resize the subtitle panel width, move it horizontally by its header and save the layout. Width also adapts to the inspection mode.
-- **Adjustable Opacity (Glass / Solid):** Toggle between a translucent Glassmorphic backdrop and a solid high-contrast dark theme for optimal readability over vibrant scenes.
-- **Modular Island Architecture & Ergonomic Hitboxes:**
-  - Organized into 4 distinct floating surface islands ("Header", "Search & Timing", "Transcript List", "Inspector");
-  - Enlarged click hitboxes (28px minimum) for match navigation arrows (`∧`, `∨`), search reset (`X`), and timing delay adjusters (`−`, `+`);
-  - Harmonized border-radius styling for the "Standard / Inspector" mode switcher.
-- **Subtitle Virtualization:** Renders a window of visible lines (activated when a track exceeds 50 dialogue lines), reducing the number of simultaneously mounted DOM elements for long tracks.
-- **Speech Tokenizer & Tempo Metrics (Intl.Segmenter):** Text segmentation with native support for spaceless CJK languages (Japanese, Chinese), automated ISO 639 to BCP-47 locale normalization, real-time speech rate analysis (WPM — words per minute, CPS — characters per second), and color-coded speech tempo badges in the ASS inspector (relaxed, brisk, rapid).
-- **Subtitle and Sign Rendering:** Rendering of stylized ASS/SSA subtitles, karaoke animations, and on-screen signs:
-  - _Video-frame placement_: Subtitle margin settings keep rendering aligned with the video frame.
-  - _Author styling_: `sub-ass-override=no` is the default; UI avoidance temporarily enables positioning without forcing replacement fonts or colors. Explicit ASS coordinates (`\pos`/`\move`) are preserved and may overlap the controls;
-  - _UI avoidance_: ordinary text subtitles move above the visible controls using the selected style (Modern, Classic, Capsule), UI scale and window size; the previous position is restored when controls hide;
-  - _Subpixel Precision & Typography (`sub-ass-hinting=none`, `sub-ass-shaper=harfbuzz`, `embeddedfonts=yes`)_: Unlocks HarfBuzz OpenType shaping, loads embedded MKV fonts, and disables FreeType hinting for subtitle rendering;
-  - _Aspect Protection (`stretch-image-subs-to-screen=no`)_: Prevents PGS and VobSub bitmap subtitles from stretching during aspect ratio adjustments.
-
-</details>
-
-<details>
-<summary><b>🎨 Interface, themes and custom fonts</b></summary>
-
-- **Innovative "Liquid Glass" Optical Theme:**
-  - **Hardware GPU 3D Refraction (`vo=gpu-next`):** Unique hybrid pipeline refracting and blurring the native video surface beneath WebView2 windows via a custom `//!HOOK OUTPUT` GLSL shader in `libplacebo`.
-  - **Physical Lens Optics & Fine Control:** Snell's law refraction ($IOR = 1.52$), smooth analytical softplus normals, sub-bit dithering (`IGN`), adjustable glass blur (`0–100%`), and refraction level control (`0–10` scale, where `0` disables refraction for flat frosted glass and `5` is the default standard).
-  - **Crystal Pigmentation:** Beer–Lambert law optical absorption tinting the glass body to any of L-MPV's 15 themes with crystal light scattering.
-  - **Full Ecosystem Glass Coverage:** Liquid Glass powers the control bar (all 3 styles), chapter cards, track popovers, context menu, playlist drawer, file explorer, MediaInfo overlay and standalone window, update modal and toast, Settings center, and Color Picker.
-  - **Letterbox & Pillarbox Adaptation:** Automatic video frame bounds detection with smooth hybrid glass underlays, preserving element readability and visual continuity whenever overlays extend beyond the video frame onto black bars.
-- **Translucent Panels:**
-  - **Interface Opacity (10..100%):** Precise opacity control for control bars, dialogs, and popovers while preserving text contrast and legibility.
-  - **Borders and shadows:** Panel borders and shadows distinguish interface surfaces.
-  - **Transparent panels:** The interface overlays native mpv output. CSS backdrop blur does not provide video-aware blur of that separate native layer.
-- **15 UI Themes:** _Dark Graphite_, _Deep OLED_, _Night Cobalt_, _Dark Emerald_, _Black Orchid_, _Northern Mist_, _Discord Gray_, _Forest Sage_, _Mint Jade_, _Terracotta_, _Twilight Iris_, _Plum Velvet_, _Dark Bronze_, _Ink Ocean_, _Warm Titanium_ with matching surface and text colors and customizable accents.
-- **Settings controls:** Options share theme-aware highlights and corner styles. Selected options use an accent tint; hovering adds feedback without changing their size.
-- **Unified Elevation Surfaces System:**
-  - _Level 1 (`.glass-panel`)_: Main floating bars, dropdown menus, and modal dialogs.
-  - _Level 2 (`.glass-section`)_: Grouping sections and functional settings containers.
-  - _Level 3 (`.glass-tile`)_: Interactive option cards and model tiles with accent selection and hover feedback.
-- **Self-Contained Font Ecosystem & Custom Fonts (UI Font):**
-  - **Local fonts:** Bundled fonts load without requests to Google Fonts.
-  - **5 Built-in Font Families:** _Inter_, _Outfit_, _Plus Jakarta Sans_, _Manrope_, _JetBrains Mono_, plus the Windows _System Default_ font.
-  - **Custom fonts:** Add `.ttf`, `.otf`, `.woff` or `.woff2` files to the `fonts/` folder next to `l-mpv.exe`.
-  - **"Open Fonts Folder" Shortcut:** The folder icon button in the Fonts header opens the directory in Windows Explorer, and the available font list refreshes automatically upon regaining window focus.
-  - Switch fonts under “Appearance”; the choice is saved and synchronized between windows.
-- **Interactive Color Scheme Section:** Live authentic preview simulating player palette combinations, text contrast, and luminous element highlights.
-- **Adaptive Neon Glow (Glow Intensity):** 4 illumination intensity tiers (_Off_, _Soft_, _Medium_, _Cyber Intense_) with vector `drop-shadow` diffusion and timeline backlighting.
-- **Modular Color Picker Redesign & Precision Controls:**
-  - Modular implementation across all 3 interface styles (_Modern_, _Classic_, and floating island _Capsule_);
-  - Canvas spectral wheel with antialiasing and interactive hue ring accent;
-  - Linear lightness gradient slider with exact percentage readout;
-  - Quick-pick preset strip (10 curated shades) and dual comparison swatch (Current vs Original with 1-click revert);
-  - Monospace numeric inputs with 1-click clipboard copy for both HEX and RGB values;
-  - Persistent user palette (up to 15 custom colors) with seamless cross-tab synchronization.
-- **Mathematical Control Bar Rhythm & Optical Centering:**
-  - Strict 40px center-to-center grid rhythm and 22px visual gap across audio tracks, subtitles, and volume buttons;
-  - Micro-optical compensation for circular Play/Pause button (`transform: translateX(1px)`) aligning the triangle centroid;
-  - Custom vector **Play** button (`AppPlayIcon`) and empty-state emblem shaped after the L-MPV app icon, automatically tinted to the active theme accent;
-  - Standardized transport button scale (`size=18` for Repeat and Shuffle) and relaxed token spacing (`gap: var(--space-2)`) for Skip Opening;
-  - Enhanced nested card opacity differentiation for Capsule mode (`--capsule-island-fill`);
-  - First-line alignment for settings checkboxes and options with unified `SettingsIcon` slots.
-- **Multi-Position Time Display (6 Layout Options):**
-  - Choose your ideal timestamp layout in Settings (`F2`) or the Right-Click menu:
-    - _Left of Timeline_ — Classic position before the seek bar.
-    - _Right of Timeline_ — Standard placement after the seek bar.
-    - _Right of Volume Slider_ — Grouped in the left toolbar next to the audio visualizer.
-    - _Right Toolbar Cluster_ — Placed in the right button group before utility icons (expands timeline to full width).
-    - _Centered Over Timeline_ — A separate time badge above the seek bar, styled for Modern, Classic or Capsule.
-    - _Window Titlebar_ — Interactive time badge inside the top window header to the left of window controls; leaves the bottom control bar uncluttered.
-  - Selecting any off-timeline position automatically expands the seek bar to span the full bar width (`.timeline-row--full`).
-- **Playback Speed Control & Popover (v2.7.0):**
-  - _Context-Aware Visibility_: The speed button dynamically surfaces in the right control group whenever playback speed differs from 1.0x (or can be permanently pinned via Settings).
-  - _1-Click Interaction_:
-    - **Left Click**: Rapidly cycles playback speeds (0.25x -> 0.5x -> 0.75x -> 1.0x -> 1.25x -> 1.5x -> 1.75x -> 2.0x);
-    - **Right Click**: Opens the compact speed selection popover menu.
-  - _Adaptive Style-Matching Architecture_:
-    - In **"Capsule"** style: Displays as a standalone floating island card, with floating header islands and monolithic list card;
-    - In **"Modern"** & **"Classic"** styles: Unified monolithic button and seamless frosted glass menu window.
-  - _Luminous Radio-Dots_: Selected speed is indicated by an elegant neon dot matching the audio and subtitle track popover design language.
-  - _Positioning & HiDPI Scaling_: Popover floats precisely centered above the speed button with mathematical zoom scaling normalization on 2K/4K and Fullscreen displays.
-- **4 Interactive Time Formats with 1-Click Toggle:**
-  - Supports: _Elapsed / Total_, _Elapsed / Remaining_, _Remaining Only_, and _Estimated End Time_ (adjusted for playback speed).
-  - Click directly on the timestamp anywhere in the UI to cycle through formats with an OSD confirmation.
-- **Three Distinct Player Styles:**
-  - **Capsule**: Modular interface built from independent floating cards:
-    - _Independent Functional Islands_: Dedicated cards for streams (audio + subtitles), volume slider, playback controls, utilities, and fullscreen toggle;
-    - _Volume Island Alignment_: Strictly centered volume speaker icon and percentage readout with compact padding, preventing offset on 3-digit volume levels (up to 150%);
-    - _Standalone Speed Pop-up Island_: When the speed button is hidden in settings, changing speed surfaces an independent floating card next to volume with a speedometer icon and multiplier badge;
-    - _Speed HUD OSD_: Top-left HUD overlay with a vector speedometer icon and multiplier badge upon any speed change across all themes and styles;
-    - _Floating Timeline & Time Card_: Seekbar and time badge float independently with soft backlighting; clicking the time card cycles time formats;
-    - _Centered Playback Controls_: Play/pause and seek buttons stay strictly locked to the center of the window regardless of track label lengths;
-    - _Multi-Tier Adaptive Layout_: Flexible island stations with overflow guards (`min-width: 0`), volume slider sizing (`flex-shrink: 0`), automatic switching of track buttons to clean 32×32 px icon-only mode when scaling down (`≤ 1080px`), and compact scaling of the toolbar audio visualizer, to fit controls into narrower windows.
-  - **Modern**: Elegant floating unified pill with integrated seekbar and comfortable window margins.
-  - **Classic**: Familiar full-width edge-docked control panel pinned to the bottom edge.
-  - Interactive mini-previews under Settings (`F2` → "Appearance") for 1-click visual switching.
-- **Ergonomic "Appearance" Tab Redesign:**
-  - Global UI Opacity slider (10–100%) with seamless real-time reactivity across `--ui-opacity` and `--bg-glass` design tokens.
-  - Responsive 3-column grid (collapses to 1 column on widths ≤ 480px): Corner Radius (2x2 cards + compact slider) | UI Scaling (2x2 cards + slider + "A" auto-scale toggle) | Typography (6 font options + custom user fonts with folder button).
-  - Bottom section: Player Style with visual mini-previews (left) + compact grids for Time Position (3x2) and Time Format (2x2) (right).
-- **Floating Quick-Control Pill & Default Button Suite:** Minimalist bottom toolbar with accent lighting and a configurable button set: audio tracks, subtitles, volume, previous/next file, seek backward/forward, play/pause, anime opening skip, always-on-top, screenshot, playlist drawer, and fullscreen.
-- **Tabular numbers:** Equal-width digits help keep timestamps, bitrate values and counters aligned as values change.
-- **Unified Kinetic Motion Tokens:** Standardized 5-tier duration system (`--t-instant`, `--t-fast`, `--t-base`, `--t-pop`, `--t-drawer`) and 4 curated cubic-bezier curves (`--ease-smooth`, `--ease-decelerate`, `--ease-accelerate`, `--ease-spring-smooth`), shared between CSS and TypeScript runtime.
-- **Informative User-Facing Error OSD:** High-contrast coral-amber error notifications (`.frame-osd--error`) with a dedicated global API `showOsd(message, { isError: true })` for in-player diagnostics.
-- **Subtle Vector Contour Glow (Vector Drop-Shadow):** Precise light diffusion wrapping vector SVG icons with smooth gradient falloff, avoiding muddy circular halos.
-- **Container Query Responsiveness:** Responsive layout rules hiding verbose track labels and scaling down the audio visualizer and secondary controls on narrow windows.
-- **Fullscreen Auto-Hide:** Option to immediately conceal all UI elements when moving the cursor near the top edge of the display.
-- **Chromium & Web Platform Features:**
-  - `scrollbar-gutter: stable` (CSS): Reserves scrollbar space where configured to reduce horizontal layout shifts.
-  - Parent selector `:has()` (Chromium 105+): Dynamic styling of cards, toggles, checkboxes, and search containers responding to descendant states without superfluous React state or re-renders;
-  - Scroll-Driven Animations (`animation-timeline: scroll()`, Chromium 115+): Fluid adaptive header drop-shadows as content scrolls, executed directly on Chromium's GPU compositor without JavaScript scroll event listeners.
-
-</details>
-
-<details>
-<summary><b>⚙️ Settings Interface: Sidebar Panel or Modal Dialog</b></summary>
-
-- **Two Form Factors, One Codebase:** Choose your preferred layout (Sidebar drawer or centered modal dialog) under "Appearance"; your selection is saved and applied immediately without restarting the player.
-- **Context Preservation Across Layouts:** Active category, tab, expanded accordions, scroll position, and draft preset name persist when switching between Sidebar and Modal views.
-- **UI Scaling:** Panel width is computed from actual window dimensions factoring in `UI Scale`, to account for display scaling.
-- **Exclusive Single-Accordion Mode:** Expanding any settings category automatically and smoothly collapses sibling categories, maintaining a clean and focused workspace in both Sidebar and Modal layouts.
-- **Adaptive Settings Grids & Clean Visuals:** Blocks dynamically collapse from three columns to single-column layouts on compact windows without label truncation. Accordion headers are free of distracting technical badges, and inner preview cards and color pickers adhere to concentric border radius geometry.
-- **Reliable Vertical Scrolling:** Seamless, uninterrupted mousewheel and trackpad scrolling across all player styles (Capsule, Modern, Classic).
-- **Video & Audio Settings Section:** Dedicated accordion in the General tab, laid out as four compact tiles in a two-column grid. _Frame Processing_ (deinterlacing `no`/`auto`/`yadif`/`yadif2x`, hardware decoding `auto-safe`/`auto-copy`/`no`), _Audio Path_ (peak limiter, volume normalization `dynaudnorm`/`loudnorm`, device latency fix), _Artifact Reduction_ (debanding with strength presets: Light, Balanced, Strong), and _Data Buffer_ (50–1024 MB). The icon lives on the tile only, and every segment block has a reset-to-default button plus a hover tooltip.
-
-</details>
-
-<details>
-<summary><b>✨ Interactive Timeline: Neon Pulse Wave & Live Scrubbing</b></summary>
-
-- **Segmented Chapter Hover Adaptation:** when hovering over a video with chapters, only the segment of the chapter under the cursor smoothly expands in height (from 5px to 8px) with vertical centering, while neighboring segments maintain their sleek default thickness. For single-chapter or non-chapter videos, the entire timeline expands uniformly as before.
-- **Kinematic Neon Pulse Wave:** Compact glowing neon ring expanding from the click point along the progress track, styled to match the active player accent theme. Automatically suppressed when animations are disabled, so the ring can never linger over the control buttons.
-- **Live scrubbing:** Pointer movement updates the preview position while dragging the timeline.
-- **Frame preview on hover:** Local videos show a thumbnail with the time and chapter. General → Playback provides a persistent preview toggle. For 4K, cached thumbnails and keyframes appear during movement, followed by an exact frame after the pointer rests. Previews use an independent in-process libmpv decoder and bounded memory/disk caches. Time and chapter tooltips remain available when previews are disabled.
-- **Preview and exact seeking:** Dragging uses keyframe preview seeks; releasing the pointer requests an exact seek to the selected position.
-- **Release Position Calculation:** The final seek position is computed from a freshly measured track rectangle (invalidated on window resize), so auto window resizing can no longer misplace the playhead.
-- **No Stray Focus Ring:** Clicking the timeline no longer leaves a green `:focus-visible` outline floating over the video; keyboard focus indication is preserved via the progress track growing from 5px to 8px.
-- **Synchronized & Customizable Seek Step:** Control bar buttons and keyboard arrow keys (`←` / `→`) share a unified seek step (default 10 seconds; customizable between 1–300 seconds in Settings).
-- **Seek overlay:** Shows the direction and configured duration with signed text and a directional ruler. Quick repeats in the same direction add up on screen.
-- **Reliable Navigation Ergonomics:** Clicking the timeline no longer steals spacebar focus (resuming/pausing video works immediately on first press), and seeking via arrow keys avoids unwanted popup of hidden controls.
-- **Centered Floating Time:** The badge matches the selected player style and keeps the full time format without increasing the control bar height.
-
-</details>
-
-<details>
-<summary><b>📊 Timeline activity heatmap</b></summary>
-
-- Audio RMS and peak levels in dBFS, or video bitrate with one-second detail.
-- Audio is decoded with FFmpeg and analyzed in Rust. Video packets are analyzed without decoding frames, using a Rust reader for supported Matroska/WebM files and FFmpeg as a fallback.
-- Six graph styles: bars, spline, blocks, filled relief, stepped contour and dotted relief. Eight palettes: Theme, Thermal, Cyberpunk, Monochrome, Sunset, Aurora, Ocean and Plasma.
-- Adjustable height, opacity and placement above the timeline or control bar. Disabled by default; available in settings.
-- Hover to see RMS/peak levels or average bitrate for the selected interval. Video bitrate uses a balanced scale and adapts the number of visible columns to the window width.
-- Audio and video profiles are cached separately in `data/cache/waveforms/audio/` and `data/cache/waveforms/video_bitrate/`. BLAKE3 keys account for file metadata and track selection. Switching the source cancels outdated analysis.
-- System → Cache shows disk cache sizes and provides cleanup. Legacy cache directories migrate into data/cache; settings, history and models are preserved.
-
-- Settings include a preview and a cache-clearing button.
-
-</details>
-
-<details>
-<summary><b>🔍 Hardware Zoom & Pan & Mouse Wheel Controls</b></summary>
-
-- **Cursor-Centered Zoom:** Cursor-centered zooming via `Ctrl` + Mouse Wheel at up to 60 FPS.
-- **Magnetic Snap:** Automatically snaps to native scale (100%) when approaching zero zoom.
-- **Reset Zoom:** Return to 100% scale and center position with `0`.
-- **Volume wheel control:** The wheel over video without Ctrl adjusts volume in 5% steps, up to 150%, and saves the level. When the indicator is enabled, wheel and keyboard changes display either a scale with 50/100% references or a text OSD.
-
-</details>
-
-<details>
-<summary><b>🖥️ Fullscreen & Window Management</b></summary>
-
-- **Fullscreen mode:** Native Windows window management is used for fullscreen playback.
-- **Dynamic Z-Order Management (`handle_window_focus`):** When switching tasks (`Alt+Tab`), the player releases Topmost status so other applications open smoothly over it, and restores it immediately upon regaining focus.
-- **Always on Top:** Keep the player window over other apps with hotkey `T` or the titlebar pin icon.
-- **Application exit:** Closing the main player window saves playback history and exits the application.
-- **Video Frame Scaling & Rotation:** Scale the frame in the window three ways — _Stretch to window size_ (fills the window ignoring proportions), _Fit inside window_ (whole frame visible, letterbox/pillarbox bars), _Fill screen and crop frame_ (fills the window, edges cropped) — plus rotation by 0°, 90°, 180°, or 270°. The active mode is read back from mpv and marked in the context menu.
-- **Aspect ratio lock:** Native Windows resizing keeps the selected aspect ratio when dragging window edges and corners. The ratio follows the video and defaults to 16:9 when idle.
-
-</details>
-
-<details>
-<summary><b>📋 Clipboard Integration & Clean Screenshots</b></summary>
-
-- **Frame to clipboard (`Ctrl+C`):** Copies the current video frame without the interface or OSD. The current implementation uses an intermediate JPEG file in the local `data/` folder.
-- **PNG screenshots:** Save a video frame with `S` or the camera button. The output depends on the source and mpv screenshot settings.
-- **Custom Directory:** Set a custom screenshots directory in Settings or reset to the local `screenshots/` folder.
-
-</details>
-
-<details>
-<summary><b>📑 Playlist & File Navigation</b></summary>
-
-- **Your own playlists:** Choose the current video's folder or a named collection in the same panel. Create and rename lists, add audio and video from different folders, reorder by dragging or using buttons, and remove entries without deleting files. Edits save automatically; import and export M3U8 to share lists. Selecting a collection only shows its contents; choose a file to play it in that collection's order.
-- **Playlist menus and file drops:** The source selector and actions use popups matching the player's style, with context-specific actions and a dot marking the selected source. Drop multiple video/audio files onto the panel to add them; in folder mode this creates a named collection. Pinning and position survive restarts and WebView cache cleanup; short lists shrink the card while its top stays in place. Explorer's file filter is in its ⋯ menu beside Refresh.
-- **Explorer file filter:** “Playable files only” is enabled by default and shows folders, video, audio and playlists. Turn it off to see images, subtitles and other files too; unsupported files cannot be launched. The preference is stored in portable settings.
-- **Explorer in the side panel:** Playlist and Explorer share the `L` / `P` shortcut and remember the last selected tab. Browse folders and supported media, move to the parent folder, choose a folder and search by name. Browsing leaves playback unchanged; selecting subtitles attaches them to the open media. Mouse Back/Forward buttons navigate folder history while the panel is open. Pin the panel to keep its position and height, then use the header grip to move it vertically. The current media file is marked with a Play icon.
-- **Startup and buffering:** Playback starts without waiting for the entire buffer to fill. Read-ahead helps absorb brief storage slowdowns; if data runs out, the player waits for more and resumes. Background scanning and full heatmap analysis are deferred during file opening and yield to video reads during seeking or low-buffer conditions. Startup speed depends on the file and storage device.
-- **Auto-Playlist with Natural Sort:** Opening a file automatically populates the playlist with all sibling media in the directory, ordered by natural human numerical sorting.
-- **Slide-out Playlist Drawer (`L` / `P`):** Search, file filtering, active track highlighting, and one-click playback switching.
-- **Adaptive Style-Matching Design:**
-  - In **"Capsule"** style: The playlist drawer is separated into floating cards: a header badge with file count, action buttons, a seamless search bar, and an independent track list container;
-  - In **"Modern"** and **"Classic"** styles: Features a cohesive frosted glass panel.
-- **Playlist scrolling:** Search and playback indicators are displayed within a scrollable file list.
-- **Elegant Active Media Marker:** A circular accent badge with subtle neon backlighting marks the currently playing file instead of heavy bounding boxes, ensuring text readability.
-- **Drag & Drop:** While dragging video, audio or subtitle files over the player, a label beside the pointer shows the first file's name and an icon for its type; videos use the L-MPV icon. Long names retain their extension, and multiple files show an additional-file count. Releasing opens or attaches the first file according to the current hotload setting (external audio tracks and subtitles can also be loaded manually via the Right-Click menu).
-- **Loop Modes & Shuffle:** Loop current file, loop entire playlist, or play in random order. The toolbar button and the _Repeat Mode_ submenu share a single `set_repeat_mode` command that always sets both loop properties together; the submenu marks the active mode immediately and confirms the change with an OSD toast.
-- **Watch Progress Bar (Netflix / YouTube Style):** Elegant bottom accent line under every playlist card reflecting saved playback progress (`get_watch_history_batch`). Fully watched episodes (ending reached) are marked with a dedicated `completed` flag, displaying a crisp green `CheckCircle2` badge and a completed progress line, with live progress tracking of the actively playing media.
-- **Resilient Compact Geometry & Non-Compressing Items:** Playlist items strictly preserve vertical layout (`flex-shrink: 0; min-height: 38px`), providing smooth native vertical scrolling without vertical crushing or element collisions even in compact player windows.
-- **Chapter Navigation (`C`):** Interactive chapters overlay with timestamps, active chapter highlighting and jump-to-chapter shortcuts; adapts to Capsule (fit-content header island with `current / total` badge, close island and chapter list card), Modern and Classic styles.
-- **Resume playback:** Saves the last playback position for up to 300 files in `config/history.json` and restores it when a file is reopened.
-- **Windows Taskbar Progress:** Displays playback progress bars directly over the player's icon in the Windows taskbar.
-
-</details>
-
-<details>
-<summary><b>💻 System Components, Diagnostics & Windows Integration</b></summary>
-
-- **System overview:** Player specifications, cache and Windows integrations use a shared accordion. The cache table shows folder paths, sizes and file counts, with cleanup for individual categories or all caches. Click a path to copy it. The chart uses separated rounded segments in the Capsule player style and a continuous ring in the other styles. Diagnostics are preloaded and can be refreshed or copied as a report.
-- **Neural Inference Monitoring (AnimeJaNai / aji):** Accurately surfaces installed runtimes (`TensorRT 11`, `DirectML`, `aji v0.25.0`), along with ONNX model and compiled `.engine` counters, avoiding false "Not installed" noise.
-- **Hardware Acceleration (GPU):** Displays detected graphics hardware, dedicated video memory (VRAM), and compute microarchitecture (`sm120`, `sm89`, `sm86`, etc.).
-- **Windows File Associations:** One-click registration for video and audio formats in the Windows Registry, safe unlinking, and shortcut to Windows Default Apps settings.
-- **Explorer Context Menu:** Integrates “L-MPV MediaInfo” into the Windows Explorer right-click context menu for instant media analysis without launching playback.
-- **Support Report Generation:** “Copy Report” creates a clean, structured diagnostic report including paths, versions, and hardware specs ready for GitHub Issues.
-- **Collapsible Windows integration:** File associations and the Explorer context menu have separate collapsible sections. The menu status refreshes on opening and with Refresh, including changes made outside the player.
-- **Operation log:** Appears when there are results or errors and can be collapsed.
-
-</details>
-
-<details>
-<summary><b>⚙️ Hybrid Input Customization System</b></summary>
-
-- **Full Hotkey Rebinding:** Configure keyboard shortcuts with modifiers (`Ctrl`, `Shift`, `Alt`) and mouse inputs (`MouseLeft`, `MouseRight`, `MouseMiddle`, `MouseLeftDoubleClick`).
-- **Granular Actions:** Separate binds for cycling tracks via click vs. opening their respective selection popovers.
-- **Per-Action Reset & Seek Intervals:** Individual "Reset to Default" button next to every action entry, plus inline seconds fields right next to seek backward/forward (`1–300 s`) and skip opening (`1–600 s`) synchronized with toolbar control settings.
-- **File Associations:** One-click registration in Windows Registry and shortcut to Windows "Default Apps" settings.
-
-</details>
-
-<details>
-<summary><b>📊 Media Container Property Inspector (MediaInfo.dll C-API)</b></summary>
-
-- **Native In-Memory Inspection:** Direct C-FFI binding to `mediainfo.dll` via `libloading` for extraction of video, audio, and subtitle streams without external command-line shells.
-- **Independent Desktop Window (655×685 px):** The MediaInfo window moves freely across monitors beyond the main player; launches over the player (`Shift+F10`) with an Always-on-Top pin button (`alwaysOnTop`).
-- **Recent report cache:** reopening the same unchanged file keeps its completed report on screen. Analysis runs again if the file changes or its report is no longer in the current process cache.
-- **Standalone inspection ("Open with L-MPV MediaInfo"):** View file metadata from the Windows Explorer context menu without showing the main window or starting playback.
-- **Style & Color Theme Harmonization:** MediaInfo fully adapts to the selected player style (Capsule, Modern, Classic) and automatically inherits the active color theme, even when opened directly from Windows Explorer. In Capsule mode, elements are organized into floating cards with balanced symmetry.
-- **Interactive Stream Filter Tabs (Quick Filter):** Filter tracks (_"All"_, _"General"_, _"Video"_, _"Audio"_, _"Subtitles"_, _"Chapters"_) with informative stream count badges and 6px rounded pills matching the design system.
-- **Collapsible Stream Accordions:** Collapse or expand individual streams or all at once ("Expand/Collapse All"), with auto-expansion during `Ctrl+F` search.
-- **Native Drag-and-Drop:** Drop any media file straight into the open MediaInfo window with a translucent overlay (`FileUp`) for analysis.
-- **Compact overlay (`I`):** Three tabs — Summary, Rendering and Tracks — selected by clicking or pressing `1` / `2` / `3`. Rendering shows process/system CPU and RAM, high-precision GPU and VRAM metrics (dynamic DXGI polling identifying the active L-MPV rendering adapter, supporting discrete dGPUs and integrated iGPUs/APUs by aggregating local and shared non-local memory), decoder, color, display refresh rate and A/V sync. Metric availability depends on the system and file; GPU utilization is not measured. Tracks lets you select audio and subtitles, disable the active track by clicking it again, and jump to chapters. The Summary video bitrate graph is smoothed, may fall back to metadata; it is not a raw packet measurement.
-- **Productivity Features:** Property search with highlighting (`Ctrl+F`), export to `.txt`, copy to clipboard, and bilingual interface (EN/RU). Action buttons feature clean minimalist vector icons without redundant borders or text.
-
-</details>
-
-<details>
-<summary><b>📁 Modular Presets System & Configuration Files</b></summary>
-
-- **Ten built-in styles:** Classic L-MPV, Crystal Glass (pure untinted Liquid Glass), Night Cinema (deep OLED), Silent Titanium, Neon Tokyo (Cyberpunk heatmap + live spectrum), Aurora Prism (max-dispersion Liquid Glass), Velvet Amethyst (plasma Blob visualizer), Obsidian Studio (JetBrains Mono, Thermal blocks), Espresso Lounge (deep 130 px Blur), and Solar Horizon. Each sets the theme, accent, toolbar style, font, corner radius, opacity and effects; six of them ship with the timeline heatmap enabled.
-- **Individual Preset Files (`config/presets/<name>.json`):** Every user preset is stored as an independent JSON file in the portable directory, preventing configuration collisions. Easily share, copy, and back up presets via Explorer.
-- **Native Export & Import:** Windows Explorer system dialogs (`save` / `open`) to export presets anywhere on your drive or import shared community styles.
-- **Quick Explorer Access:** The "Open Folder" button opens `config/presets/` in Windows Explorer with one click.
-- **Live Auto-Synchronization:** Preset lists refresh whenever the player regains focus (e.g., after modifying `.json` files manually) or via the refresh button.
-
-</details>
-
-<details>
-<summary><b>🖱️ Customizable Context Menu (Right-Click) & Drag-and-Drop Editor</b></summary>
-
-- **Adaptive Style-Matching Design:**
-  - In **"Capsule"** style: The main context menu forms sleek floating card islands matching the control bar and playlist aesthetic;
-  - In **"Modern"** and **"Classic"** styles: The menu and submenus feature a classic cohesive frosted glass window.
-- **Minimalist Radio-Dot Markers:** Active options and toggles across all menu styles feature clean accent dot indicators instead of cumbersome checkmarks and bulky outlines.
-- **Menu text:** Menu appearance follows the selected font and interface style.
-- **Scrollbar-Free Fluid Scrolling:** Long submenus hide the visible scrollbar while preserving mouse wheel navigation, featuring an ergonomic 10px spacing from the main menu (`SUBMENU_GAP`) and click-outside dismissal that keeps submenus open while toggling settings.
-- **Control labels:** Buttons use accessible labels; some controls also show browser tooltips.
-- **Interactive Drag-and-Drop Editor:** Visual layout customizer under Settings (`F2` -> "General" -> "Context Menu") powered by `@dnd-kit`, supporting dragging via grab handles or the entire card.
-- **Context menu actions:** Audio and subtitle tracks, chapters, playback speed, frame fitting, rotation, letterbox blur, MediaInfo and appearance presets.
-- **Dynamic Submenus:**
-  - _"Style Presets"_: Browse user presets and pre-packaged styles with active indicators.
-  - _"AI Upscaling"_: Quick toggle and model selector scanning `models/onnx/`.
-  - _"Control Bar Buttons"_: Individual visibility controls for toolbar buttons, including seeking, playback speed and opening skip.
-- **Reactive UI Opacity:** The context menu and submenus strictly inherit the global `--bg-glass` token and `--ui-opacity` setting, smoothly adapting their translucency to match the player's interface opacity slider.
-- **Right-Click Toggle:** Right-clicking while the context menu is open cleanly closes it without awkward reposition flashes or redundant reopening.
-- **Menu Dividers (`divider`):** Insert clean separator lines anywhere to organize your menu items.
-- **Portable Storage (`config/context_menu.json`):** Custom menu layouts are stored locally in the player directory. A one-click "Reset" button restores default factory ordering at any time.
-
-</details>
-
-<details>
-<summary><b>🛡️ Configuration storage and background tasks</b></summary>
-
-- Configurable process priority and a Windows multimedia scheduling profile for video rendering. These settings cannot guarantee the absence of dropped frames.
-- Settings, history, presets, context menu layouts and subtitle cache use temporary files and atomic replacement to reduce the risk of incomplete writes.
-- Settings and history use process-owned locks that are released after a crash. History preserves the latest save when completion, backward seeking or replay occur within the same second.
-- Settings and context menu layout writes create rotating backups, keeping up to 10 versions per file. Backups are not enabled for every file type.
-- FFmpeg tasks use process ownership and cancellation. External utilities have time limits: GPU queries (4 seconds), archive extraction (120 seconds) and TensorRT builds (15 minutes).
-- TensorRT compilation is limited to one model at a time.
-
-</details>
-
-<details>
-<summary><b>🔄 Update Integrity Verification & Seamless Rollback (BLAKE3 & Checksums)</b></summary>
-
-- **Cryptographic Integrity Verification (BLAKE3):**
-  - Automatically verifies hashes of downloaded binaries and libraries (`l-mpv.exe`, `libmpv-2.dll`, `mediainfo.dll`) on the fly, rejecting corrupted or partially downloaded assets before installation.
-- **User-Facing `checksums.json` Manifest:**
-  - Validated manifests are copied directly into the user's portable player directory upon update, as well as pre-packaged inside `L-MPV-v*-portable.zip`.
-- **Staged installation and rollback:** Downloads use separate staging directories; applying updates is serialized between player instances. If a replacement fails, the updater attempts to restore old files and remove newly added components, retaining recovery files when needed.
-- **Built-in Legacy Hashes for Rollback (v2.0.0 – v2.5.6):**
-  - BLAKE3 checksums for supported older releases are stored in `updater.rs` and used to verify files during rollback.
-- **Renamed Executable Support:**
-  - If the user renames the player executable (e.g. `L-MPV.exe`), the updater automatically syncs the binary name before replacing it, ensuring smooth in-place upgrades.
-
-</details>
-
-<details>
-<summary><b>🎛️ Audio normalization and night mode</b></summary>
-
-- **Dynamic normalization:** Uses `dynaudnorm` to reduce loudness differences between quiet and loud passages.
-- **Night mode:** Uses an RMS compressor (`acompressor`) to reduce loud peaks. Its effect on dialogue depends on the recording level; speech is not detected separately.
-- Normalization and the peak limiter can be enabled independently.
-- Disabling both clears the player-managed `af` chain. Other audio processing, resampling and device settings may still affect the output.
-
-</details>
-
----
-
-## 📂 Project Structure
-
-```text
-L-MPV/
-├── src/                          # React and TypeScript interface
-│   ├── components/               # Player, settings, subtitles and dialogs
-│   ├── contexts/                 # Shared player state
-│   ├── hooks/                    # UI hooks
-│   ├── i18n/                     # Russian and English translations
-│   ├── styles/                   # CSS styles and themes
-│   └── utils/                    # Settings and utilities
-├── src-tauri/                    # Rust backend and Tauri configuration
-│   ├── src/commands/             # Player commands and media analysis
-│   ├── src/upscale/              # AI upscaling and its components
-│   ├── src/mpv_manager.rs        # libmpv integration
-│   ├── capabilities/             # Application permissions
-│   ├── nsis/                     # Windows installer hooks
-│   ├── Cargo.toml                # Rust dependencies
-│   └── tauri.conf.json           # Windows, resources and build settings
-├── assets/                       # Screenshots and artwork
-├── scripts/                      # Checks and dependency packaging
-├── docs/                         # Project documentation
-├── .github/workflows/            # Build and release workflows
-├── package.json                  # npm dependencies and commands
-└── PROJECT_KNOWLEDGE.md          # Detailed project knowledge base
-```
-
-Detailed architecture and file descriptions: [Project knowledge](PROJECT_KNOWLEDGE.md).
-
----
-
-<details>
-<summary><b>⌨️ Default Hotkeys</b></summary>
-
-Every keyboard shortcut and mouse button action can be customized to your preference in **Settings** (_Hotkeys_).
-
-| Category               | Action                                         | Default Hotkey                                                                                                     |
-| :--------------------- | :--------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- |
-| **4K AI Upscaling**    | Disable Upscaling                              | `Shift + Backquote` (key below Esc)                                                                                |
-|                        | Toggle the favorite model                      | `U`                                                                                                                |
-|                        | Enable Neural Model #1 .. #9                   | `Shift + 1` .. `Shift + 9` (up to 9 models)                                                                        |
-| **Playback**           | Play / Pause                                   | `Space` or Left Click on video                                                                                     |
-|                        | Repeat Mode (Loop)                             | `R`                                                                                                                |
-|                        | Shuffle Mode                                   | Bottom bar shuffle button                                                                                          |
-| **Seeking**            | Seek backward / forward (10 sec, customizable) | `←` / `→`                                                                                                          |
-|                        | Seek buttons backward / forward (customizable) | `-10` / `+10` buttons on bottom bar                                                                                |
-|                        | Frame step backward / forward                  | `,` / `.`                                                                                                          |
-| **Audio**              | Volume ±5%                                     | `↑` / `↓` or Mouse Wheel over video                                                                                |
-|                        | Mute / Unmute                                  | `M`                                                                                                                |
-|                        | Cycle Audio Track                              | `A` or left-click the audio button                                                                                 |
-|                        | Audio Track Popover & Export                   | Right-click the audio button                                                                                       |
-| **Subtitles**          | Cycle Subtitle Track                           | `V` or left-click the subtitles button                                                                             |
-|                        | Subtitle Track Popover & Export                | Right-click the subtitles button                                                                                   |
-|                        | Interactive Subtitle Browser & Search          | `Ctrl + F`                                                                                                         |
-| **Playback Speed**     | Decrease / Increase Speed (±0.25x)             | `[` / `]`                                                                                                          |
-|                        | Reset Speed to Normal (1.0x)                   | `Backspace`                                                                                                        |
-| **Interface & Window** | Toggle Fullscreen                              | `F`, `F11` or Double Left Click                                                                                    |
-|                        | Always on Top                                  | `T`                                                                                                                |
-|                        | Open Settings                                  | `F2`                                                                                                               |
-|                        | Chapters Navigation                            | `C`                                                                                                                |
-|                        | Toggle Audio Visualizer                        | `W`                                                                                                                |
-|                        | Cycle Visualizer Style                         | `Shift + W` (9 styles)                                                                                             |
-|                        | Rotate Video 90°                               | `Alt + R`                                                                                                          |
-|                        | Zoom & Pan Video                               | `Ctrl` + Mouse Wheel                                                                                               |
-|                        | Reset Zoom to 100%                             | `0`                                                                                                                |
-|                        | Toggle Blur                                    | `B` (cycles: Off → Blur → Off)                                                                                     |
-|                        | Copy Current Frame to Clipboard                | `Ctrl + C`                                                                                                         |
-|                        | Save Lossless Screenshot (PNG)                 | `S`                                                                                                                |
-|                        | Show Compact Video Info                        | `I` (bitrate with live Sparkline graph, color space, true source bit depth) — closes only via `X`, `Escape` or `I` |
-|                        | Inspect MediaInfo Properties                   | `Shift + F10`                                                                                                      |
-|                        | Open Context Menu                              | Right Click on video                                                                                               |
-| **Playlist & Files**   | Toggle Playlist Drawer                         | `L` / `P`                                                                                                          |
-|                        | Previous / Next File                           | `PageUp` / `PageDown`                                                                                              |
-|                        | Open File Dialog                               | `Ctrl + O` or `O`                                                                                                  |
-
-</details>
-
----
-
-## 🚀 Building and running
-
-These instructions target **Windows 10/11 x64** and PowerShell. Run all commands after cloning from the repository root. To use the player without building it, download a release from the [releases page](https://github.com/Menely/L-MPV/releases).
-
-### Prerequisites
-
-- **Git** to clone the repository.
-- **Bun 1.4+** to install packages and run the scripts.
-- **Node.js 22.12+**, which Vite and `tsc` run on. Node.js 20 is also supported starting from 20.19. npm is not used.
-- **Rust** installed through [rustup](https://rustup.rs/), using the stable `stable-x86_64-pc-windows-msvc` toolchain.
-- **Microsoft C++ Build Tools** with the “Desktop development with C++” workload, x64 MSVC tools and a Windows SDK.
-- **Microsoft Edge WebView2 Runtime** to display the interface.
-
-Installation links are available in the [Tauri Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows). Reopen PowerShell after installing the tools.
-
-### 1. Clone and install dependencies
+### 1. Clone and install
 
 ```powershell
-git clone https://github.com/Menely/L-MPV.git
-Set-Location L-MPV
-rustup toolchain install stable-x86_64-pc-windows-msvc
+git clone https://github.com/kleenpulse/L-MPV.git aura-play
+Set-Location aura-play
 rustup override set stable-x86_64-pc-windows-msvc
 bun install --ignore-scripts
 ```
 
 ### 2. Native libraries
 
-The files `libmpv-2.dll`, `ffmpeg.exe` and `mediainfo.dll` are not stored in Git. This fork takes them from their publishers and checks each one against the size and SHA-256 pinned in `scripts/binary-pins.ts`:
+The native libraries are not stored in Git. Fetch them and check them against their pins:
 
 ```powershell
 bun scripts/fetch-binaries.ts
 ```
 
-The first run downloads about 200 MB into `.binaries-cache/` and puts the three files in `src-tauri/binaries/`. If you already have a copy of a file, pass its folder with `--from <dir>`; a copy is used only when it matches the pin. `bun scripts/fetch-binaries.ts --check` verifies the files without downloading, and runs before every build.
-
-The pinned libmpv is an LGPL build without the `vf_animejanai` filter, so AI upscaling is not available in this fork.
+The first run downloads about 200 MB into `.binaries-cache/` and places the three files in `src-tauri/binaries/`. If you already have copies, pass their folder with `--from <dir>`; a copy is used only if it matches its pin. `bun scripts/fetch-binaries.ts --check` checks the files without downloading anything, and it also runs before every build.
 
 ### 3. Run in development mode
-
-Place the native libraries next to the debug executable so they can be found regardless of the working directory:
 
 ```powershell
 New-Item -ItemType Directory -Force -Path src-tauri/target/debug | Out-Null
@@ -758,80 +161,51 @@ Copy-Item -Path "src-tauri/binaries/*" -Destination "src-tauri/target/debug/" -F
 bun run tauri dev
 ```
 
-This starts Vite and the native Tauri window. The first run compiles Rust and downloads dependencies, which may take several minutes. Running `bun run dev` alone starts only the web interface; Rust/libmpv playback is unavailable in a regular browser.
+The first run compiles the Rust code and takes several minutes. `bun run dev` on its own starts only the web interface, which cannot play video in a normal browser.
 
-AI components are optional for normal playback. To use upscaling, download an engine in the player settings and add a compatible ONNX model to `models/onnx/` next to the running `l-mpv.exe`. Performance depends on the GPU and model.
-
-### Build and run the release version
+### 4. Build a release
 
 ```powershell
 bun run build:exe
-if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 Copy-Item -Path "src-tauri/binaries/*" -Destination "src-tauri/target/release/" -Force
-& "./src-tauri/target/release/l-mpv.exe"
+& "./src-tauri/target/release/Aura.exe"
 ```
 
-The executable is located at `src-tauri/target/release/l-mpv.exe`. Keep the native libraries next to it; settings and working data are created in the same directory. To move the player, copy the executable and the contents of `src-tauri/binaries/` into a separate writable folder.
+Keep the three native libraries next to `Aura.exe`. Settings and data are created in the same folder, so to install the player, copy the executable and the libraries into a folder you can write to. To build an NSIS installer instead, run `bun run build:bundle`; the installer is written to `src-tauri/target/release/bundle/nsis/`.
 
-To create an NSIS installer:
+## Working on the code
+
+The project layout is upstream's. The interface is in `src/` and the Rust backend is in `src-tauri/`. Upstream's architecture notes are in [PROJECT_KNOWLEDGE.md](PROJECT_KNOWLEDGE.md), and the motion system is described in [docs/motion.md](docs/motion.md).
+
+Some rules keep the fork easy to merge with upstream:
+
+- Put new behaviour in new files, and connect it to upstream files with as few lines as possible.
+- Leave upstream's internal names alone. Only names the user can see are changed to Aura play. The display name comes from [`src/utils/auraName.ts`](src/utils/auraName.ts), and links to the repository come from [`src/utils/auraLinks.ts`](src/utils/auraLinks.ts).
+- Native binaries come only through `scripts/fetch-binaries.ts`. When you merge from upstream, don't bring back the updater, upstream's dependency downloads or links to upstream in the interface.
+- Separate surfaces with fills and shades, not borders.
+
+Run the checks before opening a pull request:
 
 ```powershell
-bun run build:bundle
+bun x tsc --noEmit
+bun test scripts/
+cargo test --manifest-path src-tauri/Cargo.toml --release --locked --lib
 ```
 
-The installer is written to `src-tauri/target/release/bundle/nsis/`. Tauri may download packaging tools during the first build.
+One Rust test, `live_bitrate::tests::real_ffmpeg_long_gop…`, is known to fail: it needs the `libx264` encoder, which the pinned LGPL FFmpeg does not include.
 
-### Pre-release checks
+## Credits
 
-```powershell
-bun run build
-cargo test --manifest-path src-tauri/Cargo.toml --locked
-```
+- **[L-MPV](https://github.com/Menely/L-MPV)** by **[Menely](https://github.com/Menely)**, which this player is built on.
+- **[mpv](https://mpv.io/)**, the playback engine. The libmpv builds come from [zhongfly/mpv-winbuild](https://github.com/zhongfly/mpv-winbuild).
+- **[FFmpeg](https://ffmpeg.org/)**, through the [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds) builds.
+- **[MediaInfo](https://mediaarea.net/en/MediaInfo)** by MediaArea.
+- **[mpv-AnimeJaNai](https://github.com/the-database/mpv-AnimeJaNai)** by the-database, for the upscaling work that L-MPV integrates.
+- **[Tauri](https://tauri.app/)**, **[dnd-kit](https://dndkit.com/)**, **[Motion](https://motion.dev/)**, **[Radix UI](https://www.radix-ui.com/)** and **[Lucide](https://lucide.dev/)**.
+- **[LANKETT](https://github.com/LANKETT)**, who designed L-MPV's original visual identity.
 
-Vite may warn that the main JavaScript file exceeds 500 kB. This warning alone does not indicate a build failure.
+## Licence
 
----
+Aura play is free software under the **GNU General Public License v3.0**, the same licence as L-MPV. See [LICENSE](./LICENSE).
 
-## ☕ Support the Author / Tips
-
-If you enjoy using **L-MPV** and would like to support ongoing development and feature expansion:
-
-| Currency / Network   | Wallet Address                                     |
-| :------------------- | :------------------------------------------------- |
-| 💵 **USDT (TRC-20)** | `TBXxG4qgXWfTHFAeHy2WkrPE4K82DsGn9d`               |
-| 🔷 **USDT (ERC-20)** | `0x14c3eac6b0629a7437e50dc5831b53c0d752b85c`       |
-| ⚡ **Bitcoin (BTC)** | `bc1qvy9wue3g5fnz02m4w33spj2njkq9lgahdnpxmc`       |
-| 💎 **Gram / TON**    | `UQBwphj9gyFSAQ2mGx00Re6bTOSEuXOCj5Nb-g1egGz4_xVf` |
-
----
-
-## 💬 Community & Support
-
-Join our Telegram channels and community groups: <br>
-
-<table>
-  <thead>
-    <tr>
-      <th align="left">Russian</th>
-      <th align="left">English</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>
-        <a href="https://t.me/+45xNDoaEpHBjY2Qy">L-MPV (Russia)</a><br>
-        <a href="https://t.me/+iiwyl0cV6uszYTZi">L-MPV Community (Russia)</a>
-      </td>
-      <td>
-        <a href="https://t.me/+Mss1qF6c28o1MDgy">L-MPV (English)</a><br>
-        <a href="https://t.me/+LAmGOlk5MXw4NDAy">L-MPV Community (English)</a>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
----
-
-## 📄 License
-
-This project is licensed under the **GNU General Public License v3.0 (GPLv3)**. For complete terms and conditions, refer to the [LICENSE](./LICENSE) file.
+The native libraries are released under their own licences: libmpv under LGPL-2.1-or-later, FFmpeg under LGPL-3.0-or-later, and MediaInfo under its BSD-style licence. If you distribute a build, you must include their licence texts and provide the source code under the GPL.
