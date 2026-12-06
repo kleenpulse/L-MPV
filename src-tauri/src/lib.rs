@@ -24,6 +24,7 @@ pub use logging::log_error;
 mod system_integration;
 pub mod updater;
 pub mod window_aspect_ratio;
+mod window_memory;
 
 use commands::PlayerState;
 use tauri::Manager;
@@ -381,6 +382,9 @@ pub fn run() {
             window_aspect_ratio::set_window_aspect_ratio,
             window_aspect_ratio::reset_window_aspect_ratio,
             window_aspect_ratio::get_window_aspect_ratio,
+            window_memory::get_window_memory,
+            window_memory::set_window_size_mode,
+            window_memory::remember_window_rect,
         ])
         .on_window_event(|window, event| match event {
             tauri::WindowEvent::CloseRequested { api, .. } => {
@@ -425,6 +429,7 @@ pub fn run() {
                 width: 1280.0,
                 height: 720.0,
             }));
+            window_memory::restore(&window);
 
             // Явно устанавливаем иконку главного окна до привязки mpv и до показа окна,
             // чтобы Windows Shell гарантированно получил HICON без гонки с D3D11/WebView2.
