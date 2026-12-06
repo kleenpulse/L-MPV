@@ -1,0 +1,237 @@
+/* The mini player card (components/player/mini/MiniCard.tsx).
+
+   The picture window is left fully transparent: mpv draws the film there,
+   seen through a hole cut in the library. Only the control strip has a fill.
+   The card floats, so it is the one thing here that casts a shadow. */
+
+.mini-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  /* Above the library (800), under the side panels (900) and the title bar. */
+  z-index: 850;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+  animation: mini-card-in var(--spring-pop-time) var(--spring-pop);
+}
+
+.mini-card[data-moving] {
+  cursor: grabbing;
+}
+
+/* ─── Film: the picture window and the strip under it ── */
+
+.mini-card__picture {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 16px 16px 0 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mini-card__state {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 140ms var(--ease-smooth), transform 140ms var(--ease-smooth);
+  pointer-events: none;
+}
+
+.mini-card__picture:hover .mini-card__state,
+.mini-card__state[data-paused] {
+  opacity: 1;
+  transform: none;
+}
+
+.mini-card[data-moving] .mini-card__state {
+  opacity: 0;
+}
+
+.mini-card__strip {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  height: 58px;
+  border-radius: 0 0 16px 16px;
+  background: var(--surface-tone-2);
+}
+
+.mini-card__row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 8px;
+}
+
+/* ─── Song: cover, names and controls in one row ───── */
+
+.mini-card__song {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 8px 0 10px;
+  border-radius: 16px;
+  background: var(--surface-tone-2);
+  cursor: grab;
+}
+
+.mini-card__cover {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.mini-card__song .mini-card__scrub {
+  position: absolute;
+  right: 16px;
+  bottom: 5px;
+  left: 16px;
+}
+
+/* ─── Shared parts ─────────────────────────────────── */
+
+.mini-card__names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  cursor: grab;
+}
+
+.mini-card__title,
+.mini-card__sub {
+  /* Inner room for the first glyph, pulled back out to keep the edge. */
+  margin-inline: -2px;
+  padding-inline: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-card__title {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.mini-card__sub {
+  font-size: var(--fs-2xs, 11px);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.mini-card__buttons {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+
+.mini-card__btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.mini-card__btn:hover,
+.mini-card__btn:focus-visible {
+  background: var(--surface-tone-3);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.mini-card__btn--main {
+  width: 34px;
+  height: 34px;
+  background: var(--accent);
+  color: var(--on-accent, #101216);
+}
+
+.mini-card__btn--main:hover,
+.mini-card__btn--main:focus-visible {
+  background: var(--accent-hover, var(--accent));
+  color: var(--on-accent, #101216);
+}
+
+/* The position line: thin at rest, thicker under the pointer. */
+.mini-card__scrub {
+  position: relative;
+  flex: none;
+  height: 12px;
+  margin: 0 12px;
+  cursor: pointer;
+}
+
+.mini-card__scrub::before,
+.mini-card__scrub-fill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  /* Drawn at full thickness and scaled down at rest, so growing it moves no layout. */
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 3px;
+  transform: scaleY(0.6);
+  transition: transform 120ms var(--ease-smooth);
+}
+
+.mini-card__scrub::before {
+  content: "";
+  right: 0;
+  background: var(--surface-tone-4);
+}
+
+.mini-card__scrub-fill {
+  background: var(--accent);
+}
+
+.mini-card__scrub:hover::before,
+.mini-card__scrub:hover .mini-card__scrub-fill,
+.mini-card__scrub[data-held]::before,
+.mini-card__scrub[data-held] .mini-card__scrub-fill {
+  transform: none;
+}
+
+@keyframes mini-card-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-card,
+  .mini-card * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

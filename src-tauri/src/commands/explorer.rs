@@ -5,7 +5,7 @@ use serde::Serialize;
 use std::{fs, path::{Path, PathBuf}};
 use tauri::State;
 
-#[derive(Debug, Serialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum DirectoryEntryKind { Directory, Video, Audio, Subtitle, Image, Playlist, File }
 
@@ -38,7 +38,7 @@ fn default_directory(media: &str) -> Result<PathBuf, String> {
     home_directory()
 }
 
-fn file_kind(extension: &str) -> Option<DirectoryEntryKind> {
+pub(super) fn file_kind(extension: &str) -> Option<DirectoryEntryKind> {
     let extension = extension.to_ascii_lowercase();
     if is_video_extension(&extension) || matches!(extension.as_str(), "m2ts" | "mts" | "mpeg" | "mpg" | "m2v" | "3g2") {
         Some(DirectoryEntryKind::Video)

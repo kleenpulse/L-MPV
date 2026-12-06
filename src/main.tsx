@@ -6,6 +6,7 @@ import "./index.css";
 import "./styles/modals/settings/settings-panel.css";
 import "./styles/base/scroll-edge-fade.css";
 import { initScrollEdgeFade } from "./utils/scrollEdgeFade";
+import { initQuietScrollbars } from "./utils/quietScrollbars";
 import { applyPlayerTheme } from "./theme/colors";
 import { initSurfaceHierarchy } from "./theme/surfaceHierarchy";
 import {
@@ -62,6 +63,7 @@ if (typeof document !== "undefined") {
   const cleanupGlobalErrorHandlers = installGlobalFrontendErrorHandlers();
   const cleanupSurfaceHierarchy = initSurfaceHierarchy();
   const cleanupScrollEdgeFade = initScrollEdgeFade();
+  const cleanupQuietScrollbars = initQuietScrollbars();
   const cleanupMotionDiagnostics = installMotionDiagnostics();
 
   const handleStorage = () => applyAllVisualSettings();
@@ -98,6 +100,7 @@ if (typeof document !== "undefined") {
     cleanupGlobalErrorHandlers();
     cleanupSurfaceHierarchy();
     cleanupScrollEdgeFade();
+    cleanupQuietScrollbars();
     cleanupMotionDiagnostics();
     cleanupUiSync();
     window.removeEventListener("storage", handleStorage);

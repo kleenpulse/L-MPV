@@ -1,14 +1,11 @@
 import { forwardRef, useEffect, useRef, useSyncExternalStore } from "react";
 import { useAnimationControls, usePresence, usePresenceData, type HTMLMotionProps } from "motion/react";
 import * as m from "motion/react-m";
-import { motionPresets, surfacePose, surfaceTransition, type MotionSurfaceKind } from "./motionPresets";
+import { type MotionSurfaceKind } from "./motionPresets";
+import { auraSurfacePose as surfacePose, auraSurfaceSeconds, auraSurfaceTransition } from "./auraSurfaceMotion";
 import { useMotionAllowed } from "./useMotionAllowed";
 import { notifyLiquidGlassAnimation, notifyLiquidGlassSync } from "../../theme/liquidGlass/LiquidGlassSync";
 import { getPlayerTheme, subscribePlayerTheme } from "../../theme/liquidGlass/preferences";
-
-function motionPresetsDuration(kind: MotionSurfaceKind, phase: "enter" | "exit"): number {
-  return motionPresets[kind][phase];
-}
 
 type MotionSurfaceProps = Omit<HTMLMotionProps<"div">, "initial" | "animate" | "exit" | "transition"> & {
   kind: MotionSurfaceKind;
@@ -36,11 +33,11 @@ export const MotionSurface = forwardRef<HTMLDivElement, MotionSurfaceProps>(func
     if (present && !ready) return;
     let cancelled = false;
     const phase = present ? "enter" : "exit";
-    notifyLiquidGlassAnimation(Math.round((motionPresetsDuration(kind, phase) + 0.08) * 1000));
+    notifyLiquidGlassAnimation(Math.round((auraSurfaceSeconds(kind, phase, allowed, isGlassFadeOnly) + 0.08) * 1000));
     // Restart from the current visual value when interrupted, including policy changes.
     const animation = controls.start({
       ...surfacePose(kind, present ? "visible" : "exit", allowed && !immediateExit, isGlassFadeOnly),
-      transition: surfaceTransition(kind, phase, allowed && ready && (present || !immediateExit)),
+      transition: auraSurfaceTransition(kind, phase, allowed && ready && (present || !immediateExit), isGlassFadeOnly),
     });
     void animation.then(() => {
       notifyLiquidGlassAnimation(48);

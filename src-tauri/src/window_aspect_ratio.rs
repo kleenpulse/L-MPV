@@ -71,24 +71,26 @@ pub fn clamp_dimensions_to_ratio(
     ratio: f64,
     prioritize_width: bool,
 ) -> (f64, f64) {
+    // A floating window (Float mode) may be much smaller than the normal one.
+    let (min_width, min_height) = if crate::commands::is_float_mode() { crate::commands::FLOAT_MIN_SIZE } else { (MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT) };
     if prioritize_width {
         h = w / ratio;
-        if h < MIN_WINDOW_HEIGHT {
-            h = MIN_WINDOW_HEIGHT;
+        if h < min_height {
+            h = min_height;
             w = h * ratio;
         }
-        if w < MIN_WINDOW_WIDTH {
-            w = MIN_WINDOW_WIDTH;
+        if w < min_width {
+            w = min_width;
             h = w / ratio;
         }
     } else {
         w = h * ratio;
-        if w < MIN_WINDOW_WIDTH {
-            w = MIN_WINDOW_WIDTH;
+        if w < min_width {
+            w = min_width;
             h = w / ratio;
         }
-        if h < MIN_WINDOW_HEIGHT {
-            h = MIN_WINDOW_HEIGHT;
+        if h < min_height {
+            h = min_height;
             w = h * ratio;
         }
     }
@@ -170,7 +172,9 @@ unsafe extern "system" fn aspect_ratio_subclass_proc(
     _refdata: usize,
 ) -> LRESULT {
     match msg {
-        WM_SIZING => {
+        // While the mini player is up the window shows the library, so any shape goes.
+        // Only when windows follow the video; by default any shape goes (window_memory.rs).
+        WM_SIZING if !crate::commands::is_mini_player() && crate::window_memory::fits_video() => {
             let rect_ptr = lparam.0 as *mut RECT;
             if !rect_ptr.is_null() {
                 let rect = &mut *rect_ptr;

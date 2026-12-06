@@ -1006,6 +1006,8 @@ export const ru: TranslationDict = {
         toggleElasticTime: "Эластичное время (выкл / вкл)",
         toggleGhosts: "Призраки (выкл / вкл)",
         cutMark: "Монтажные файлы: начать пропуск / закончить здесь",
+        miniPlayer: "Мини-плеер и медиатека / полный плеер",
+        floatMode: "Парящее окно поверх всех / обычное окно",
         fullscreen: "Полноэкранный режим",
         alwaysOnTop: "Поверх всех окон",
         openContextMenu: "Открыть контекстное меню",

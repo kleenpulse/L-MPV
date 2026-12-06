@@ -51,6 +51,11 @@ pub async fn export_saved_playlist(id: String, path: String) -> Result<(), Strin
     }).await
 }
 
+/// Plays a list that is not saved anywhere (the Explorer's "Play these").
+pub(super) fn play_queue(app: &tauri::AppHandle, state: &super::types::PlayerState, paths: &[String], index: usize, requested_generation: u64) -> Result<(), String> {
+    playback::play(app, state, paths, index, requested_generation)
+}
+
 #[tauri::command]
 pub async fn play_saved_playlist(app: tauri::AppHandle, id: String, index: usize) -> Result<(), String> {
     // File reads may take time: a later external open must win over this request.

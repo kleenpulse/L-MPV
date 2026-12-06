@@ -1002,6 +1002,8 @@ export const en: TranslationDict = {
         toggleElasticTime: "Elastic time (off / on)",
         toggleGhosts: "Ghosts (off / on)",
         cutMark: "Cut files: start a skip / end it here",
+        miniPlayer: "Mini player and library / full player",
+        floatMode: "Float on top of everything / normal window",
         fullscreen: "Fullscreen",
         alwaysOnTop: "Always on top",
         openContextMenu: "Open context menu",

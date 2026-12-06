@@ -1,0 +1,35 @@
+/*
+ * The cinema bar's glass lens (lens/ScrubLens.tsx). The bend itself is an SVG
+ * filter run by backdrop-filter; here is the glass's own light: a sheen
+ * across its top, a softer glow pooled at its bottom, and the faintest fill.
+ * No rim line: the bend itself draws the edge.
+ */
+.scrub-lens__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scrub-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Above the timeline (20), which it bends. */
+  z-index: 30;
+  display: none;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform-origin: center;
+  will-change: translate, scale, opacity;
+  background:
+    radial-gradient(120% 85% at 50% -12%, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 55%),
+    radial-gradient(90% 70% at 50% 118%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 65%),
+    rgba(255, 255, 255, 0.05);
+}
+
+/* The lens is the knob while it is open. */
+.player-controls--cinema[data-lens="seek"] .timeline__thumb {
+  opacity: 0;
+}

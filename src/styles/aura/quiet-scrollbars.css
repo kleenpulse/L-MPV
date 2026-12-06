@@ -1,0 +1,25 @@
+/* Scrollbars show only while something is being scrolled (utils/quietScrollbars.ts
+   marks the scrolling element). The thumb also shows under the pointer, so it
+   can be found and dragged without scrolling first.
+
+   `!important` answers the dozen components that tint their own thumbs; among
+   these rules, the more specific and later one still wins as usual. */
+
+*::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb {
+  background: transparent !important;
+}
+
+[data-scrolling]::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22) !important;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent) !important;
+}
+
+*::-webkit-scrollbar-thumb:active,
+::-webkit-scrollbar-thumb:active {
+  background: var(--accent-dim, var(--accent)) !important;
+}

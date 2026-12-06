@@ -22,7 +22,14 @@ import { toggleGhosts } from "./utils/ghosts";
 import { cutMark } from "./utils/cuts";
 import { getCurrentWindow, PhysicalSize } from "@tauri-apps/api/window";
 import { open } from "@tauri-apps/plugin-dialog";
-import { AuraEmptyScreen as EmptyScreen } from "./components/player/AuraEmptyScreen";
+import { ExplorerHome } from "./components/explorer/ExplorerHome";
+import { MiniCard } from "./components/player/mini/MiniCard";
+import { MiniToggle } from "./components/player/mini/MiniToggle";
+import { isMiniPlayer, setMiniPlayer, toggleMiniPlayer, useMiniPlayer } from "./utils/miniPlayer";
+import { FloatControls, FloatToggle } from "./components/player/float/FloatControls";
+import { exitFloat, floatAspect, isFloatMode, refitFloat, toggleFloat, useFloatMode } from "./utils/floatMode";
+import { isAudioPath } from "./utils/library";
+import { NowPlaying } from "./components/player/nowplaying/NowPlaying";
 import "./index.css";
 import { Titlebar } from "./components/player/Titlebar";
 import { FileDragPreview } from "./components/player/FileDragPreview";
@@ -70,6 +77,7 @@ import {
 } from "./components/settings/lib/settingsModulePreload";
 import { SettingsPresence } from "./components/settings/SettingsPresence";
 import { APP_NAME } from "./utils/auraName";
+import { useWindowRectMemory, useWindowSizeMode } from "./utils/windowMemory";
 import {
   MediaInfoModalView,
   useMediaInfoModulePreload,
@@ -107,6 +115,22 @@ function App() {
     loadTracks,
     prolongControlsIfActive,
   } = usePlayerState();
+  // The mini card: the film keeps playing small while the library fills the window.
+  const mini = useMiniPlayer() && hasMedia;
+  useEffect(() => {
+    if (!hasMedia) setMiniPlayer(false);
+  }, [hasMedia]);
+  // Float: the whole window is a small player on top of everything.
+  const floating = useFloatMode() && hasMedia;
+  // The window keeps the user's size unless they chose to fit it to each video.
+  const windowFitsVideo = useWindowSizeMode() === "fit";
+  useWindowRectMemory();
+  useEffect(() => {
+    if (hasMedia) return;
+    // One file replacing another leaves a moment with no media; only a real stop ends Float.
+    const timer = window.setTimeout(() => void exitFloat(), 1500);
+    return () => window.clearTimeout(timer);
+  }, [hasMedia]);
   
   const [contextMenu, setContextMenu] = useState<{
     x: number;
@@ -546,6 +570,13 @@ function App() {
   } | null>(null);
 
   useEffect(() => {
+    // Under the mini card the window holds the library; it keeps the size it has.
+    if (isMiniPlayer()) return;
+    // Kept at the user's size: a film that does not match it is letterboxed.
+    if (!windowFitsVideo) {
+      if (mediaInfo?.path) revealWindow();
+      return;
+    }
     if (mediaInfo?.path && mediaInfo.width> 0 && mediaInfo.height> 0) {
       const prev = lastSizedVideoRef.current;
       const isNewFile = !prev || prev.path !== mediaInfo.path;
@@ -554,6 +585,11 @@ function App() {
       const isAspectChanged = Math.abs(prevAspect - curAspect)> 0.01;
 
       if (isNewFile || isAspectChanged) {
+        // Floating: take the film's shape now, size the window for it once Float ends.
+        if (isFloatMode()) {
+          refitFloat(curAspect);
+          return;
+        }
         lastSizedVideoRef.current = {
           path: mediaInfo.path,
           width: mediaInfo.width,
@@ -574,6 +610,8 @@ function App() {
     mediaInfo?.height,
     mediaInfo?.video_track,
     mediaInfo?.video_ready,
+    floating,
+    windowFitsVideo,
     resizeWindowForVideo,
     revealWindow,
   ]);
@@ -787,6 +825,7 @@ function App() {
         }
         break;
       case "fullscreen":
+        if (isFloatMode()) await exitFloat();
         curToggleFullscreen();
         break;
       case "frameBack":
@@ -964,6 +1003,14 @@ function App() {
         break;
       case "cutMark":
         void cutMark();
+        break;
+      case "miniPlayer":
+        if (latestRef.current.hasMedia && !isFloatMode()) toggleMiniPlayer();
+        break;
+      case "floatMode":
+        if (!latestRef.current.hasMedia) break;
+        if (latestRef.current.isFullscreen) await latestRef.current.toggleFullscreen();
+        toggleFloat(floatAspect(latestRef.current.mediaInfo?.width, latestRef.current.mediaInfo?.height));
         break;
       case "toggleShuffle":
         invoke("toggle_shuffle").catch(console.error);
@@ -1308,6 +1355,12 @@ function App() {
         return;
       }
 
+      if (e.code === "Escape" && isFloatMode()) {
+        e.preventDefault();
+        void exitFloat();
+        return;
+      }
+
       if (e.code === "Escape" && latestRef.current.isFullscreen) {
         e.preventDefault();
         latestRef.current.toggleFullscreen();
@@ -1379,7 +1432,7 @@ function App() {
   return (
     <div
       className={`app-container ${
-        isChromeIdle && hasMedia ? "app-container--idle" : ""
+        isChromeIdle && hasMedia && !mini ? "app-container--idle" : ""
       } ${!hasMedia ? "app-container--empty" : ""} ${
         shouldHideControlsInUpperHalf ? "app-container--hide-controls" : ""
       } ${isPlaylistOpen ? "app-container--playlist-open" : ""}`}
@@ -1387,7 +1440,7 @@ function App() {
       onDragOver={handleDragOver}
       >
       <FileDragPreview onFileDrop={handleDroppedFile} />
-      <Titlebar title={APP_NAME} mediaTitle={mediaTitle} />
+      <Titlebar title={APP_NAME} mediaTitle={mediaTitle} leading={hasMedia && !mini && !isFullscreen ? (<><MiniToggle /><FloatToggle aspect={floatAspect(mediaInfo?.width, mediaInfo?.height)} /></>) : undefined} />
 
       {/* Футуристичный стеклянный Glass HUD: парящие уведомления и центральный Flash-глиф Play/Pause */}
       <GlassHud
@@ -1428,17 +1481,30 @@ function App() {
           mediaPath={mediaInfo?.path}
           videoReady={Boolean(mediaInfo?.video_ready)}
         />
-
-        {!hasMedia && <EmptyScreen />}
+        {hasMedia && !mini && mediaInfo && (mediaInfo.video_track === false || isAudioPath(mediaInfo.path)) && (
+          <NowPlaying path={mediaInfo.path} paused={mediaInfo.paused} speed={mediaInfo.speed} />
+        )}
       </div>
+      {(!hasMedia || mini) && (
+        <ExplorerHome active hasMedia={hasMedia} mediaPath={mediaInfo?.path ?? ""} isPlaying={Boolean(mediaInfo && !mediaInfo.paused)} onOpenFile={() => void handleOpenFile()} onOpenSettings={openSettings} />
+      )}
+      {mini && mediaInfo && (
+        <MiniCard
+          path={mediaInfo.path}
+          paused={mediaInfo.paused}
+          aspect={mediaInfo.height > 0 ? mediaInfo.width / mediaInfo.height : 16 / 9}
+          isSong={mediaInfo.video_track === false || isAudioPath(mediaInfo.path)}
+        />
+      )}
 
       <LiquidGlassSync
-        enabled={hasMedia && playerTheme === "glass"}
+        enabled={hasMedia && !mini && !floating && playerTheme === "glass"}
         visible={isControlsVisible || showMediaInfo}
         videoReady={Boolean(mediaInfo?.video_ready)}
         mediaPath={mediaInfo?.path ?? ""}
       />
-      {hasMedia && (
+      {floating && mediaInfo && <FloatControls path={mediaInfo.path} paused={mediaInfo.paused} />}
+      {hasMedia && !mini && !floating && (
         <PlayerControls
           controlsVisible={isControlsVisible}
           onOpenSettings={openSettings}
