@@ -10,17 +10,8 @@
 import { invoke } from "@tauri-apps/api/core";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import { showOsd } from "../hooks/useOsd";
-import { requestElasticEnvelope } from "./elasticEnvelope";
-import {
-  GhostRecorder,
-  alignEnvelopes,
-  markToAnnounce,
-  packEnvelope,
-  sessionMarks,
-  unpackEnvelope,
-  type GhostMark,
-  type GhostSession,
-} from "./ghostTrace";
+import { lineUpFilm, packedFilmEnvelope } from "./filmLineUp";
+import { GhostRecorder, markToAnnounce, sessionMarks, type GhostMark, type GhostSession } from "./ghostTrace";
 import { formatGhostAmount, formatGhostNote, ghostsText } from "./ghostsText";
 
 const STORAGE_KEY = "l-mpv-ghosts";
@@ -94,8 +85,6 @@ interface Film {
   filmId: string;
   own: GhostSession[];
   guests: Guest[];
-  /** This copy's packed loudness envelope, once it has been needed. */
-  envelope?: string;
 }
 
 interface FilmReply {
@@ -276,6 +265,14 @@ function announce(state: GhostsPollState): void {
   showOsd(formatGhostNote(mark, mark.who), { icon: "info", durationMs: NOTE_MS });
 }
 
+/** How long after the player moves playback on its own the jump may still show up in a poll. */
+const OWN_JUMP_MS = 900;
+
+/** Tells Ghosts that the next jump is the player's own (a cut moving on), not the viewer's. */
+export function ghostsExpectJump(): void {
+  recorder?.quietUntil(performance.now() + OWN_JUMP_MS);
+}
+
 /** Called with every polled player state. */
 export function ghostsOnPoll(state: GhostsPollState): void {
   if (!config.enabled) return;
@@ -364,33 +361,16 @@ export function removeGhost(ghost: string): void {
     .catch(() => note(text.failed, true));
 }
 
-const delay = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
-
 /** This copy's loudness envelope, packed. Takes a pass over the audio the first time. */
-async function myEnvelope(current: Film): Promise<string> {
-  if (current.envelope) return current.envelope;
-  const aid = Number(currentAid);
-  if (!Number.isInteger(aid)) throw new Error("GhostNoAudio");
-  // A cached envelope answers at once; only a real pass is worth a message.
-  const slow = window.setTimeout(() => note(ghostsText().readingAudio), 700);
-  try {
-    for (let attempt = 0; ; attempt++) {
-      try {
-        const envelope = await requestElasticEnvelope(current.path, aid);
-        current.envelope = packEnvelope(envelope.levels, envelope.window_sec);
-        return current.envelope;
-      } catch (error) {
-        // Another feature may have stopped the pass; ask again a couple of times.
-        if (attempt >= 2 || film !== current || !String(error).includes("TaskCancelled")) throw error;
-        await delay(600);
-      }
-    }
-  } finally {
-    window.clearTimeout(slow);
-  }
+function myEnvelope(current: Film): Promise<string> {
+  return packedFilmEnvelope(current.path, currentAid, {
+    onSlow: () => note(ghostsText().readingAudio),
+    stillWanted: () => film === current,
+  });
 }
 
-function fileStem(path: string): string {
+/** A file's name without its folder and extension. */
+export function fileStem(path: string): string {
   const name = path.split(/[\\/]/).pop() ?? "";
   const dot = name.lastIndexOf(".");
   return dot > 0 ? name.slice(0, dot) : name;
@@ -448,24 +428,16 @@ export async function importGhostFrom(path: string): Promise<boolean> {
     return false;
   }
 
-  let offset = 0;
-  let exact = false;
-  if (file.film.id !== "" && file.film.id === current.filmId) {
-    exact = true;
-  } else if (file.envelope) {
-    const theirs = unpackEnvelope(file.envelope);
-    const ours = unpackEnvelope(await myEnvelope(current).catch(() => ""));
-    const found = theirs && ours ? alignEnvelopes(ours, theirs) : null;
-    if (!found) {
-      note(text.notThisCopy, true);
-      return false;
-    }
-    offset = found.offset;
-  } else if (!(file.film.duration > 0 && Math.abs(file.film.duration - duration) <= 1)) {
+  const found = await lineUpFilm(
+    { id: file.film.id, duration: file.film.duration, envelope: file.envelope },
+    { filmId: current.filmId, duration, envelope: () => myEnvelope(current) },
+  );
+  if (film !== current) return false;
+  if (!found) {
     note(text.notThisCopy, true);
     return false;
   }
-  if (film !== current) return false;
+  const { offset, exact } = found;
 
   // The same person's file added again replaces their earlier ghost.
   const incoming = new Set(file.sessions.map((session) => session.id));

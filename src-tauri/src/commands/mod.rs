@@ -7,6 +7,7 @@
 //! каждый подмодуль фокусируется на конкретном домене функциональности.
 
 mod config;
+mod cuts;
 pub(crate) mod background_io;
 mod dir_scan;
 pub(crate) mod ebu128;
@@ -38,6 +39,7 @@ pub use types::*;
 
 // ─── Реэкспорт IPC-команд ──────────────────────────────
 pub use config::*;
+pub use cuts::*;
 pub use elastic::*;
 pub use explorer::*;
 pub use ghosts::*;

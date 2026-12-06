@@ -26,7 +26,7 @@ const FILE_VERSION: u32 = 1;
 const FILE_EXTENSION: &str = "aura-ghost";
 const MAX_FILE_BYTES: u64 = 1024 * 1024;
 /// No film is longer than two days.
-const MAX_FILM_SEC: f64 = 172_800.0;
+pub(super) const MAX_FILM_SEC: f64 = 172_800.0;
 const MAX_PAUSE_SEC: f64 = 7.0 * 86_400.0;
 const MAX_EVENTS: usize = 400;
 /// Viewings kept per person and film; the oldest go first.
@@ -120,11 +120,11 @@ pub struct GhostFilm {
     pub guests: Vec<GhostGuest>,
 }
 
-fn finite_in(value: f64, min: f64, max: f64) -> Option<f64> {
+pub(super) fn finite_in(value: f64, min: f64, max: f64) -> Option<f64> {
     (value.is_finite() && value >= min && value <= max).then_some(value)
 }
 
-fn clean_id(id: &str) -> Option<String> {
+pub(super) fn clean_id(id: &str) -> Option<String> {
     let ok = !id.is_empty()
         && id.len() <= MAX_ID_CHARS
         && id
@@ -133,21 +133,26 @@ fn clean_id(id: &str) -> Option<String> {
     ok.then(|| id.to_string())
 }
 
-fn is_film_id(id: &str) -> bool {
+pub(super) fn is_film_id(id: &str) -> bool {
     id.len() == FILM_ID_LEN
         && id
             .bytes()
             .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
 }
 
-fn clean_name(name: &str) -> String {
-    name.chars()
+/// One line of text with no control characters, at most `max` characters long.
+pub(super) fn clean_text(text: &str, max: usize) -> String {
+    text.chars()
         .filter(|ch| !ch.is_control())
         .collect::<String>()
         .trim()
         .chars()
-        .take(MAX_NAME_CHARS)
+        .take(max)
         .collect()
+}
+
+fn clean_name(name: &str) -> String {
+    clean_text(name, MAX_NAME_CHARS)
 }
 
 fn clean_event(event: &GhostEvent) -> Option<GhostEvent> {
@@ -226,7 +231,7 @@ fn clean_guest(guest: &GhostGuest) -> Option<GhostGuest> {
     })
 }
 
-fn clean_envelope(envelope: &Option<String>) -> Option<String> {
+pub(super) fn clean_envelope(envelope: &Option<String>) -> Option<String> {
     let text = envelope.as_ref()?;
     let ok = !text.is_empty()
         && text.len() <= MAX_ENVELOPE_CHARS
@@ -405,7 +410,7 @@ fn ghosts_dir() -> Result<PathBuf, String> {
     Ok(get_data_dir()?.join("ghosts"))
 }
 
-async fn blocking<T: Send + 'static>(
+pub(super) async fn blocking<T: Send + 'static>(
     work: impl FnOnce() -> Result<T, String> + Send + 'static,
 ) -> Result<T, String> {
     tauri::async_runtime::spawn_blocking(work)

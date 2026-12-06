@@ -91,6 +91,16 @@ describe("recording a viewing", () => {
     expect(viewing.events).toEqual([{ k: "r", t: 100, to: 70 }]);
   });
 
+  test("a jump the player made itself is not the viewer's", () => {
+    const viewing = new Viewing().play(100);
+    viewing.recorder.quietUntil(viewing.wall + 700);
+    viewing.seek(160).play(5);
+    expect(viewing.events).toEqual([]);
+    // The viewer's own jump afterwards still counts.
+    viewing.seek(120).play(4);
+    expect(viewing.events).toEqual([{ k: "r", t: 165, to: 120 }]);
+  });
+
   test("several presses of the back key are one rewind", () => {
     const viewing = new Viewing().play(100);
     viewing.seek(95).play(0.5).seek(90.5).play(0.5).seek(86).play(4);

@@ -1,0 +1,92 @@
+/* Cut files: what a cut does to the film, drawn on the timeline, and what the
+   Cut files panel adds to the shared panel styles in bar-panel.css. */
+
+/* ─── On the timeline ───────────────────────────────────────────────────── */
+
+.cut-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* A stretch the cut leaves out: the track there goes dark, as if it were not
+   part of the film. */
+.cut-gap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 2px;
+  border-radius: 2px;
+  background: var(--bg-primary, #0b0d12);
+  opacity: 0.78;
+}
+
+/* A note: a small bar under the track. Ghost marks float above it, so the two
+   never share a row. */
+.cut-note {
+  position: absolute;
+  bottom: -7px;
+  width: 6px;
+  height: 3px;
+  margin-left: -3px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+/* Where a skip was started and is waiting for its end. */
+.cut-start {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: var(--radius-pill);
+  background: var(--danger-text);
+}
+
+/* ─── Panel ─────────────────────────────────────────────────────────────── */
+
+.bar-panel .cuts-popover__title {
+  margin-top: 0;
+}
+
+/* A skip that was started: the button now ends it, and says so by its tint. */
+.cuts-popover .cuts-popover__mark--set,
+.cuts-popover .cuts-popover__mark--set:hover:not(:disabled) {
+  background: var(--danger-glow);
+  color: var(--danger-text);
+}
+
+.cuts-popover .cuts-popover__mark--set svg,
+.cuts-popover .cuts-popover__mark--set .track-popover__item-title {
+  color: var(--danger-text);
+}
+
+/* A skip or a note in a list: its time, then what it is. */
+.cuts-popover .cuts-popover__entry {
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.cuts-popover__time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.cuts-popover__note-text {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.cuts-popover__note-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cuts-popover__note-row .bar-panel__field {
+  flex: 1;
+  margin-top: 0;
+}
