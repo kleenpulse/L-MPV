@@ -168,6 +168,14 @@
   html:not([data-interface-theme="glass"]) .waveform-activity-strip__badge {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65), 0 1px 3px rgba(0, 0, 0, 0.45) !important;
   }
+  /* In cinema the card is only a square, see-through wrapper: its shadow
+     showed as a dark box around the round time pill. The pill casts it. */
+  html:not([data-interface-theme="glass"]) .player-controls--cinema .timeline-preview-card {
+    box-shadow: none !important;
+  }
+  html:not([data-interface-theme="glass"]) .player-controls--cinema .timeline-preview-card__info {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45) !important;
+  }
   html:not([data-interface-theme="glass"]) .glass-hud-pill {
     box-shadow: var(--shadow-pill, 0 10px 28px rgba(0, 0, 0, 0.45)) !important;
   }
