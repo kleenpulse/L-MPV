@@ -6,6 +6,7 @@
  */
 
 import type { TranslationDict } from "../types";
+import { APP_NAME } from "../../utils/auraName";
 
 export const ru: TranslationDict = {
   // ─── Панель управления ─────────────────────────────────────────
@@ -1049,12 +1050,12 @@ export const ru: TranslationDict = {
     },
     integrationFields: {
       fileAssocTitle: "Ассоциации файлов (Windows)",
-      fileAssocSubtitle: "Добавляет Aura в «Открыть с помощью» для видео- и аудиофайлов; сделать её приложением по умолчанию можно в параметрах Windows",
-      fileAssocDesc: "Настройте ассоциации видео- и аудиофайлов с Aura. Это позволит открывать файлы напрямую по двойному клику в Проводнике Windows.",
+      fileAssocSubtitle: `Добавляет ${APP_NAME} в «Открыть с помощью» для видео- и аудиофайлов; выбрать плеер по умолчанию можно в параметрах Windows`,
+      fileAssocDesc: `Настройте ассоциации видео- и аудиофайлов с ${APP_NAME}. Это позволит открывать файлы напрямую по двойному клику в Проводнике Windows.`,
       errReg: (err) => `[ERROR] Не удалось зарегистрировать: ${err}`,
       statusLinking: "Связывание файлов…",
       statusLinkingShort: "Связывание…",
-      btnLink: "Связать медиафайлы с Aura",
+      btnLink: `Связать медиафайлы с ${APP_NAME}`,
       btnLinkFiles: "Связать файлы",
       errOpenSettings: (err) => `[ERROR] Не удалось открыть настройки: ${err}`,
       btnWindowsSettings: "Параметры Windows",
@@ -1065,12 +1066,12 @@ export const ru: TranslationDict = {
       statusUnlinkingShort: "Отвязка…",
       btnUnlink: "Удалить ассоциации",
       btnUnlinkFiles: "Отвязать",
-      btnUnlinkFilesTooltip: "Отвязать медиафайлы от Aura",
+      btnUnlinkFilesTooltip: `Отвязать медиафайлы от ${APP_NAME}`,
       cmenuTitle: "Контекстное меню Проводника",
       cmenuActive: "Активно",
       cmenuInactive: "Не добавлено",
-      cmenuSubtitle: "Пункт «Aura MediaInfo» в меню правой кнопки мыши для быстрого анализа файлов",
-      cmenuDesc: "Добавляет пункт <strong>«Aura MediaInfo»</strong> в контекстное меню правой кнопки мыши Windows. Позволяет мгновенно посмотреть технический отчёт о любом медиафайле.",
+      cmenuSubtitle: `Пункт «${APP_NAME} MediaInfo» в меню правой кнопки мыши для быстрого анализа файлов`,
+      cmenuDesc: `Добавляет пункт <strong>«${APP_NAME} MediaInfo»</strong> в контекстное меню правой кнопки мыши Windows. Позволяет мгновенно посмотреть технический отчёт о любом медиафайле.`,
       errCmenuReg: (err) => `[ERROR] Не удалось зарегистрировать меню: ${err}`,
       statusApplying: "Применение…",
       statusApplyingShort: "Применение…",
@@ -1088,9 +1089,9 @@ export const ru: TranslationDict = {
       btnRefresh: "Обновить",
       btnRefreshTooltip: "Обновить данные компонентов",
       loadingDiagnostics: "Сбор информации о компонентах…",
-      coreTitle: "Ядро Aura",
+      coreTitle: `Ядро ${APP_NAME}`,
       coreDesc: "Портативная сборка медиаплеера",
-      appVersion: "Версия Aura",
+      appVersion: `Версия ${APP_NAME}`,
       appArch: "Архитектура",
       appMode: "Режим",
       modePortable: "Portable",
@@ -1213,7 +1214,7 @@ export const ru: TranslationDict = {
       screenshotDesc: "Сохранить текущий кадр в папку скриншотов (горячая клавиша S)",
       fileInfo: "Информация о файле",
       fileInfoDesc: "Открыть компактное окно с техническими данными медиафайла",
-      mediaInfo: "Aura MediaInfo",
+      mediaInfo: `${APP_NAME} MediaInfo`,
       mediaInfoDesc: "Открыть детальное окно MediaInfo (Shift+F10)",
       presets: "Пресеты",
       presetsDesc: "Выбор пользовательских и встроенных пресетов настроек",
@@ -1228,7 +1229,7 @@ export const ru: TranslationDict = {
       heatmap: "Тепловая карта",
       heatmapDesc: "Включение и настройка тепловой карты таймлайна (звук / битрейт)",
       settings: "Настройки",
-      settingsDesc: "Открыть окно настроек Aura (F2)"
+      settingsDesc: `Открыть окно настроек ${APP_NAME} (F2)`
     },
     cmenuUI: {
       repeat: "Повтор",
@@ -1358,7 +1359,7 @@ export const ru: TranslationDict = {
       portableEdition: "Portable-редакция",
       versionLabel: "Версия",
       pickFolderTitle: "Выберите папку, где расположен mpv.exe",
-      fallbackReleaseNotes: (version: string) => `Вышло обновление Aura v${version}`
+      fallbackReleaseNotes: (version: string) => `Вышло обновление ${APP_NAME} v${version}`
     }
   },
   mediaInfoModal: {
@@ -1542,8 +1543,8 @@ export const ru: TranslationDict = {
   updateModal: {
     titleUpgrade: "Доступно обновление",
     titleDowngrade: "Откат к предыдущей версии",
-    titleInfo: (version: string) => `Текущая версия Aura v${version}`,
-    subtitleUpgrade: (version: string) => `Новая версия медиаплеера Aura v${version}`,
+    titleInfo: (version: string) => `Текущая версия ${APP_NAME} v${version}`,
+    subtitleUpgrade: (version: string) => `Новая версия медиаплеера ${APP_NAME} v${version}`,
     subtitleDowngrade: (curVer: string, targetVer: string) => `Откат с v${curVer} на версию v${targetVer}`,
     ariaRestore: "Восстановить размер",
     ariaMaximize: "Развернуть окно",

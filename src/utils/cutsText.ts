@@ -1,5 +1,6 @@
 /** Wording for Cut files, in both interface languages. */
 import { getEffectiveLocale } from "../i18n";
+import { APP_NAME } from "./auraName";
 
 interface CutsText {
   name: string;
@@ -108,7 +109,7 @@ const TEXT: Record<"en" | "ru", CutsText> = {
     open: "Open a cut file",
     save: "Save this cut to a file",
     yourName: "Your name, for the file",
-    fileKind: "Aura cut",
+    fileKind: `${APP_NAME} cut`,
     readingAudio: "Cut files: reading the audio to line the copies up",
     playing: (title) => `Playing the cut "${title}"`,
     playingWhole: "Playing the whole film",
@@ -167,7 +168,7 @@ const TEXT: Record<"en" | "ru", CutsText> = {
     open: "Открыть файл монтажа",
     save: "Сохранить этот монтаж в файл",
     yourName: "Ваше имя, для файла",
-    fileKind: "Монтаж Aura",
+    fileKind: `Монтаж ${APP_NAME}`,
     readingAudio: "Монтажные файлы: анализ звука, чтобы совместить копии",
     playing: (title) => `Идёт монтаж «${title}»`,
     playingWhole: "Идёт весь фильм",

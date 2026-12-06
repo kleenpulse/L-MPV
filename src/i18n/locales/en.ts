@@ -7,6 +7,7 @@
  */
 
 import type { TranslationDict } from "../types";
+import { APP_NAME } from "../../utils/auraName";
 
 export const en: TranslationDict = {
   // ─── Player Controls ───────────────────────────────────────────
@@ -1045,12 +1046,12 @@ export const en: TranslationDict = {
     },
     integrationFields: {
       fileAssocTitle: "File Associations (Windows)",
-      fileAssocSubtitle: "Add Aura to “Open with” for video and audio files, then choose it as the default in Windows Settings",
-      fileAssocDesc: "Configure video and audio file associations with Aura. This allows opening files directly via double-click in Windows Explorer.",
+      fileAssocSubtitle: `Add ${APP_NAME} to “Open with” for video and audio files, then choose it as the default in Windows Settings`,
+      fileAssocDesc: `Configure video and audio file associations with ${APP_NAME}. This allows opening files directly via double-click in Windows Explorer.`,
       errReg: (err) => `[ERROR] Failed to register: ${err}`,
       statusLinking: "Linking files…",
       statusLinkingShort: "Linking…",
-      btnLink: "Link media files to Aura",
+      btnLink: `Link media files to ${APP_NAME}`,
       btnLinkFiles: "Link Files",
       errOpenSettings: (err) => `[ERROR] Failed to open settings: ${err}`,
       btnWindowsSettings: "Windows Settings",
@@ -1061,12 +1062,12 @@ export const en: TranslationDict = {
       statusUnlinkingShort: "Unlinking…",
       btnUnlink: "Remove associations",
       btnUnlinkFiles: "Unlink",
-      btnUnlinkFilesTooltip: "Unregister media file associations from Aura",
+      btnUnlinkFilesTooltip: `Unregister media file associations from ${APP_NAME}`,
       cmenuTitle: "Explorer Context Menu",
       cmenuActive: "Active",
       cmenuInactive: "Not added",
-      cmenuSubtitle: "“Aura MediaInfo” in right-click context menu for instant media analysis",
-      cmenuDesc: "Adds an <strong>«Aura MediaInfo»</strong> item to the Windows right-click context menu. Instantly view a technical report for any media file.",
+      cmenuSubtitle: `“${APP_NAME} MediaInfo” in right-click context menu for instant media analysis`,
+      cmenuDesc: `Adds an <strong>«${APP_NAME} MediaInfo»</strong> item to the Windows right-click context menu. Instantly view a technical report for any media file.`,
       errCmenuReg: (err) => `[ERROR] Failed to register menu: ${err}`,
       statusApplying: "Applying…",
       statusApplyingShort: "Applying…",
@@ -1084,9 +1085,9 @@ export const en: TranslationDict = {
       btnRefresh: "Refresh",
       btnRefreshTooltip: "Refresh component diagnostics",
       loadingDiagnostics: "Gathering component information…",
-      coreTitle: "Aura Core",
+      coreTitle: `${APP_NAME} Core`,
       coreDesc: "Portable media player build",
-      appVersion: "Aura Version",
+      appVersion: `${APP_NAME} Version`,
       appArch: "Architecture",
       appMode: "Mode",
       modePortable: "Portable",
@@ -1209,7 +1210,7 @@ export const en: TranslationDict = {
       screenshotDesc: "Save current frame to screenshots folder (hotkey S)",
       fileInfo: "File info",
       fileInfoDesc: "Open compact technical data window for the media file",
-      mediaInfo: "Aura MediaInfo",
+      mediaInfo: `${APP_NAME} MediaInfo`,
       mediaInfoDesc: "Open detailed MediaInfo window (Shift+F10)",
       presets: "Presets",
       presetsDesc: "Select custom or built-in settings presets",
@@ -1224,7 +1225,7 @@ export const en: TranslationDict = {
       heatmap: "Activity Heatmap",
       heatmapDesc: "Toggle and configure timeline activity heatmap (audio / video bitrate)",
       settings: "Settings",
-      settingsDesc: "Open Aura settings window (F2)"
+      settingsDesc: `Open ${APP_NAME} settings window (F2)`
     },
     cmenuUI: {
       repeat: "Repeat",
@@ -1354,7 +1355,7 @@ export const en: TranslationDict = {
       portableEdition: "Portable Edition",
       versionLabel: "Version",
       pickFolderTitle: "Select the folder where mpv.exe is located",
-      fallbackReleaseNotes: (version: string) => `Aura update v${version} released`
+      fallbackReleaseNotes: (version: string) => `${APP_NAME} update v${version} released`
     }
   },
   mediaInfoModal: {
@@ -1532,8 +1533,8 @@ export const en: TranslationDict = {
   updateModal: {
     titleUpgrade: "Update Available",
     titleDowngrade: "Rollback to Previous Version",
-    titleInfo: (version: string) => `Current Aura version v${version}`,
-    subtitleUpgrade: (version: string) => `New version of Aura media player v${version}`,
+    titleInfo: (version: string) => `Current ${APP_NAME} version v${version}`,
+    subtitleUpgrade: (version: string) => `New version of ${APP_NAME} media player v${version}`,
     subtitleDowngrade: (curVer: string, targetVer: string) => `Rollback from v${curVer} to version v${targetVer}`,
     ariaRestore: "Restore window",
     ariaMaximize: "Maximize window",

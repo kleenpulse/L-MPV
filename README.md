@@ -1,6 +1,6 @@
-# Aura Play
+# Aura play
 
-> **Aura Play is a fork of [L-MPV](https://github.com/Menely/L-MPV)** by Menely, under the same GPL-3.0 licence.
+> **Aura play is a fork of [L-MPV](https://github.com/Menely/L-MPV)** by Menely, under the same GPL-3.0 licence.
 >
 > What this fork changes: its own name, a "Cinema" control style that draws the controls straight on the picture, and the Nebula palette with a gold accent as the default look. The updater and AI upscaling are switched off here, and the native libraries are fetched from their publishers and checked against pinned hashes (see [Native libraries](#2-native-libraries) below).
 >
@@ -31,10 +31,6 @@
   <img src="https://img.shields.io/badge/MPV-libmpv--2-red?style=for-the-badge&logo=mpv&logoColor=white" alt="libmpv">
   <img src="https://img.shields.io/badge/AI%20Upscale-4K%20DirectML%20%7C%20TensorRT-success?style=for-the-badge" alt="AI Upscale">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge" alt="GPLv3 License"></a>
-</p>
-
-<p align="center">
-  <b>English</b> | <a href="README.ru.md">Русский</a>
 </p>
 
 ---

@@ -7,6 +7,7 @@
  */
 
 import type { TranslationDict } from "../i18n/types";
+import { APP_NAME } from "./auraName";
 
 /** Уникальный идентификатор пункта меню. */
 export type MenuItemId =
@@ -58,14 +59,14 @@ export const MENU_ITEM_REGISTRY: MenuItemDescriptor[] = [
   { id: "always_on_top", label: "Поверх всех окон", iconName: "Pin", hasSubmenu: false, description: "Закрепить окно плеера поверх всех приложений" },
   { id: "screenshot", label: "Сохранить кадр", iconName: "Camera", hasSubmenu: false, description: "Сохранить текущий кадр в папку скриншотов (горячая клавиша S)" },
   { id: "media_info", label: "Информация о файле", iconName: "Info", hasSubmenu: false, description: "Открыть компактное окно с техническими данными медиафайла" },
-  { id: "detailed_media_info", label: "Aura MediaInfo", iconName: "FileText", hasSubmenu: false, description: "Открыть детальное окно MediaInfo (Shift+F10)" },
+  { id: "detailed_media_info", label: `${APP_NAME} MediaInfo`, iconName: "FileText", hasSubmenu: false, description: "Открыть детальное окно MediaInfo (Shift+F10)" },
   { id: "presets", label: "Пресеты", iconName: "SlidersHorizontal", hasSubmenu: true, description: "Выбор пользовательских и встроенных пресетов настроек" },
   { id: "time_position", label: "Расположение времени", iconName: "Clock", hasSubmenu: true, description: "Выбор позиции отображения таймера в интерфейсе" },
   { id: "time_format", label: "Формат времени", iconName: "Timer", hasSubmenu: true, description: "Формат таймера: прошедшее / оставшееся / до конца / …" },
   { id: "control_bar_style", label: "Стиль панели", iconName: "LayoutTemplate", hasSubmenu: true, description: "Стиль нижней панели управления плеером" },
   { id: "control_buttons_visibility", label: "Кнопки панели управления", iconName: "Eye", hasSubmenu: true, description: "Настройка видимости кнопок на нижней панели управления" },
   { id: "heatmap", label: "Тепловая карта", iconName: "Flame", hasSubmenu: true, description: "Включение и настройка тепловой карты таймлайна (звук / битрейт)" },
-  { id: "settings", label: "Настройки", iconName: "Settings", hasSubmenu: false, description: "Открыть окно настроек Aura (F2)" },
+  { id: "settings", label: "Настройки", iconName: "Settings", hasSubmenu: false, description: `Открыть окно настроек ${APP_NAME} (F2)` },
 ];
 
 /** Константная хэш-таблица дескрипторов для мгновенного поиска за O(1). */

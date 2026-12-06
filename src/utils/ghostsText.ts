@@ -1,6 +1,7 @@
 /** Wording for Ghosts, in both interface languages. */
 import { getEffectiveLocale } from "../i18n";
 import type { GhostMark } from "./ghostTrace";
+import { APP_NAME } from "./auraName";
 
 interface GhostsText {
   name: string;
@@ -68,7 +69,7 @@ const TEXT: Record<"en" | "ru", GhostsText> = {
     off: "Ghosts: off",
     switchLabel: "Remember how films are watched",
     about:
-      "Aura keeps where a film was paused, rewound and left, and shows those places the next time. It stays on this computer unless you save a ghost file.",
+      `${APP_NAME} keeps where a film was paused, rewound and left, and shows those places the next time. It stays on this computer unless you save a ghost file.`,
     needsFile: "Ghosts work with files on this computer.",
     inThisFilm: "In this film",
     noneYet: "No ghosts here yet. Yours appears after this viewing.",
@@ -85,7 +86,7 @@ const TEXT: Record<"en" | "ru", GhostsText> = {
     add: "Add a ghost from a file",
     save: "Save mine to a file",
     yourName: "Your name, for the file",
-    fileKind: "Aura ghost",
+    fileKind: `${APP_NAME} ghost`,
     close: "Close",
     working: "Working",
     readingAudio: "Ghosts: reading the audio to line the copies up",
@@ -119,7 +120,7 @@ const TEXT: Record<"en" | "ru", GhostsText> = {
     off: "Призраки: выключены",
     switchLabel: "Запоминать, как смотрят фильмы",
     about:
-      "Aura запоминает, где фильм ставили на паузу, перематывали и где остановились, и показывает эти места в следующий раз. Данные остаются на этом компьютере, пока вы сами не сохраните файл призрака.",
+      `${APP_NAME} запоминает, где фильм ставили на паузу, перематывали и где остановились, и показывает эти места в следующий раз. Данные остаются на этом компьютере, пока вы сами не сохраните файл призрака.`,
     needsFile: "Призраки работают с файлами на этом компьютере.",
     inThisFilm: "В этом фильме",
     noneYet: "Здесь пока нет призраков. Ваш появится после этого просмотра.",
@@ -136,7 +137,7 @@ const TEXT: Record<"en" | "ru", GhostsText> = {
     add: "Добавить призрака из файла",
     save: "Сохранить моего в файл",
     yourName: "Ваше имя, для файла",
-    fileKind: "Призрак Aura",
+    fileKind: `Призрак ${APP_NAME}`,
     close: "Закрыть",
     working: "Выполняется",
     readingAudio: "Призраки: анализ звука, чтобы совместить копии",
