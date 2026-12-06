@@ -69,6 +69,7 @@ import {
   useSettingsModulePreload,
 } from "./components/settings/lib/settingsModulePreload";
 import { SettingsPresence } from "./components/settings/SettingsPresence";
+import { APP_NAME } from "./utils/auraName";
 import {
   MediaInfoModalView,
   useMediaInfoModulePreload,
@@ -1386,7 +1387,7 @@ function App() {
       onDragOver={handleDragOver}
       >
       <FileDragPreview onFileDrop={handleDroppedFile} />
-      <Titlebar title="Aura" mediaTitle={mediaTitle} />
+      <Titlebar title={APP_NAME} mediaTitle={mediaTitle} />
 
       {/* Футуристичный стеклянный Glass HUD: парящие уведомления и центральный Flash-глиф Play/Pause */}
       <GlassHud

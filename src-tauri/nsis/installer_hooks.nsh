@@ -1,5 +1,5 @@
 ; ==============================================================================
-; Aura: NSIS Installer Hooks
+; Aura play: NSIS Installer Hooks
 ; Интерактивная регистрация ассоциаций файлов и интеграция с Windows Default Apps
 ; ==============================================================================
 
@@ -25,13 +25,13 @@
 
   ; Запрос у пользователя подтверждения ассоциаций видеофайлов в зависимости от выбранного языка
   ${If} $LANGUAGE == 1049
-    MessageBox MB_YESNO|MB_ICONQUESTION "Связать видеофайлы (.mp4, .mkv, .avi и др.) с Aura?" IDNO skip_file_associations
-    StrCpy $0 "Видеофайл Aura"
-    StrCpy $1 "Современный легковесный медиаплеер Aura"
+    MessageBox MB_YESNO|MB_ICONQUESTION "Связать видеофайлы (.mp4, .mkv, .avi и др.) с Aura play?" IDNO skip_file_associations
+    StrCpy $0 "Видеофайл Aura play"
+    StrCpy $1 "Современный легковесный медиаплеер Aura play"
   ${Else}
-    MessageBox MB_YESNO|MB_ICONQUESTION "Associate video files (.mp4, .mkv, .avi, etc.) with Aura?" IDNO skip_file_associations
-    StrCpy $0 "Aura Video File"
-    StrCpy $1 "Modern Lightweight Media Player Aura"
+    MessageBox MB_YESNO|MB_ICONQUESTION "Associate video files (.mp4, .mkv, .avi, etc.) with Aura play?" IDNO skip_file_associations
+    StrCpy $0 "Aura play Video File"
+    StrCpy $1 "Modern Lightweight Media Player Aura play"
   ${EndIf}
 
   ; Регистрация ProgID для видеофайлов
@@ -40,7 +40,7 @@
   WriteRegStr SHCTX "Software\Classes\AuraPlayer.Video\shell\open\command" "" "$\"$INSTDIR\${MAINBINARYNAME}.exe$\" $\"%1$\""
 
   ; Регистрация возможностей программы (Capabilities) для страницы "Приложения по умолчанию" Windows 10/11
-  WriteRegStr SHCTX "Software\AuraPlayer\Capabilities" "ApplicationName" "Aura"
+  WriteRegStr SHCTX "Software\AuraPlayer\Capabilities" "ApplicationName" "Aura play"
   WriteRegStr SHCTX "Software\AuraPlayer\Capabilities" "ApplicationDescription" $1
   WriteRegStr SHCTX "Software\RegisteredApplications" "AuraPlayer" "Software\AuraPlayer\Capabilities"
 

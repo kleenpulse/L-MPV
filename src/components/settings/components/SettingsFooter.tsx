@@ -5,6 +5,7 @@ import { useTranslation } from "../../../i18n/LanguageContext";
 import type { UpdateInfo } from "../../modals/UpdateModal";
 import { SettingsUpdateAction } from "./SettingsUpdateAction";
 import { AURA_REPO_URL } from "../../../utils/auraLinks";
+import { APP_NAME } from "../../../utils/auraName";
 
 /**
  * Векторная иконка GitHub для ссылки на репозиторий.
@@ -64,7 +65,7 @@ export function SettingsFooter({
 
   const brandNode = (
     <span className="settings-footer__title">
-      Aura
+      {APP_NAME}
     </span>
   );
 

@@ -1,6 +1,6 @@
-# Aura
+# Aura play
 
-> **Aura is a fork of [L-MPV](https://github.com/Menely/L-MPV)** by Menely, under the same GPL-3.0 licence.
+> **Aura play is a fork of [L-MPV](https://github.com/Menely/L-MPV)** by Menely, under the same GPL-3.0 licence.
 >
 > What this fork changes: its own name, a "Cinema" control style that draws the controls straight on the picture, and the Nebula palette with a gold accent as the default look. The updater and AI upscaling are switched off here, and the native libraries are fetched from their publishers and checked against pinned hashes (see [Native libraries](#2-native-libraries) below).
 >
