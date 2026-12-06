@@ -1,6 +1,6 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { invoke } from "@tauri-apps/api/core";
-import { useCallback, useMemo, memo, useState, useEffect } from "react";
+import { useCallback, useMemo, memo, useState, useEffect, type ReactNode } from "react";
 import {
   Minus,
   X,
@@ -26,6 +26,8 @@ interface TitlebarProps {
   title: string;
   /** Название файла (строго по центру). */
   mediaTitle?: string;
+  /** Shown before the title, such as the button that opens the mini player. */
+  leading?: ReactNode;
 }
 
 /**
@@ -35,7 +37,7 @@ interface TitlebarProps {
  * Поддерживает перетаскивание окна (drag) и кнопки
  * свернуть / развернуть / закрыть.
  */
-export const Titlebar = memo(function Titlebar({ title, mediaTitle }: TitlebarProps) {
+export const Titlebar = memo(function Titlebar({ title, mediaTitle, leading }: TitlebarProps) {
   const appWindow = useMemo(() => getCurrentWindow(), []);
   const { isFullscreen, toggleFullscreen, hasMedia, mediaInfo } = usePlayerState();
   const { dict } = useTranslation();
@@ -133,6 +135,7 @@ export const Titlebar = memo(function Titlebar({ title, mediaTitle }: TitlebarPr
     <div className="titlebar" data-tauri-drag-region={dragAttr}>
       {/* Левая часть: логотип L-MPV */}
       <div className="titlebar__left" data-tauri-drag-region={dragAttr}>
+        {leading}
         <span className="titlebar__title" data-tauri-drag-region={dragAttr}>
           {title}
         </span>

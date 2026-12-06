@@ -4,7 +4,7 @@
  * folders asks for one instead.
  */
 import { Film, FolderPlus, Music, X } from "lucide-react";
-import type { LibraryFolder, Section } from "../../utils/library";
+import { folderLabels, type LibraryFolder, type Section } from "../../utils/library";
 import { libraryText } from "../../utils/libraryText";
 
 export type SectionTab = "folders" | "all" | "songs";
@@ -32,6 +32,7 @@ export function SectionHeader({
   onRemove: (folder: LibraryFolder) => void;
 }) {
   const t = libraryText();
+  const labels = folderLabels(folders);
   return (
     <header className="explorer-head">
       <div className="explorer-head__row">
@@ -65,9 +66,9 @@ export function SectionHeader({
               title={folder.missing ? `${folder.path}\n${t.missing}` : folder.path}
               onClick={() => onOpen(folder)}
             >
-              {folder.name}
+              {labels.get(folder.path) ?? folder.name}
             </button>
-            <button type="button" className="explorer-chip__remove" title={t.removeFolder(folder.name)} aria-label={t.removeFolder(folder.name)} onClick={() => onRemove(folder)}>
+            <button type="button" className="explorer-chip__remove" title={t.removeFolder(labels.get(folder.path) ?? folder.name)} aria-label={t.removeFolder(labels.get(folder.path) ?? folder.name)} onClick={() => onRemove(folder)}>
               <X size={13} />
             </button>
           </li>

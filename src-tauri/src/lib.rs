@@ -344,6 +344,8 @@ pub fn run() {
             commands::library_reveal,
             commands::play_paths,
             commands::play_next,
+            commands::set_mini_player,
+            commands::stop_playback,
             // Пресеты настроек
             commands::get_settings_presets,
             commands::save_settings_presets,

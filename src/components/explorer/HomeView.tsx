@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react";
 import { Play } from "lucide-react";
 import { useInView } from "../../hooks/useExplorer";
-import { baseName, clock, isAudioPath, isResumable, libraryApi, parentOf, stem, type LibraryEntry, type LibraryFolders, type RecentItem, type Section } from "../../utils/library";
+import { baseName, clock, folderLabels, isAudioPath, isResumable, libraryApi, parentOf, stem, type LibraryEntry, type LibraryFolders, type RecentItem, type Section } from "../../utils/library";
 import { libraryText } from "../../utils/libraryText";
 import { AskForFolder } from "./SectionView";
 import { FolderTile, Picture, dragMedia, type TileHandlers } from "./Tiles";
@@ -74,9 +74,9 @@ export function HomeView({
   }, []);
 
   const seen = new Set<string>();
-  const library: LibraryEntry[] = [...(folders?.videos ?? []), ...(folders?.music ?? [])]
-    .filter((folder) => !folder.missing && !seen.has(folder.path) && seen.add(folder.path))
-    .map((folder) => ({ name: folder.name, path: folder.path, kind: "directory", size: 0, modified: 0 }));
+  const present = [...(folders?.videos ?? []), ...(folders?.music ?? [])].filter((folder) => !folder.missing && !seen.has(folder.path) && seen.add(folder.path));
+  const labels = folderLabels(present);
+  const library: LibraryEntry[] = present.map((folder) => ({ name: labels.get(folder.path) ?? folder.name, path: folder.path, kind: "directory", size: 0, modified: 0 }));
   const empty = folders !== null && !folders.videos.length && !folders.music.length;
 
   return (
