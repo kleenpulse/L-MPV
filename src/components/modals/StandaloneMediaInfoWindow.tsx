@@ -33,6 +33,7 @@ import {
 import "../../styles/modals/mediainfo-modal/mediainfo-modal.css";
 import { getCustomHotkeys, isKeyboardEventMatch } from "../../utils/hotkeyUtils";
 import { getEffectiveLocale } from "../../i18n";
+import { APP_NAME } from "../../utils/auraName";
 import {
   getSavedControlBarStyle,
   type ControlBarStyle,
@@ -432,8 +433,8 @@ export const StandaloneMediaInfoWindow: React.FC = () => {
             </span>
             <span className="mediainfo-standalone__drag-sub">
               {useRussian
-                ? "Aura мгновенно сформирует отчёт MediaInfo"
-                : "Aura will instantly analyze media container properties"}
+                ? `${APP_NAME} мгновенно сформирует отчёт MediaInfo`
+                : `${APP_NAME} will instantly analyze media container properties`}
             </span>
           </div>
         </div>

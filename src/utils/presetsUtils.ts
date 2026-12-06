@@ -98,6 +98,7 @@ import {
   saveSkipOpeningSeconds,
 } from "./seekUtils";
 import { getUserPresetsCache, setUserPresetsCache, userPresetsCacheRevision } from "./userPresetsCache";
+import { APP_NAME } from "./auraName";
 
 export interface SettingsPresetData {
   /** Режим оформления интерфейса плеера (L-MPV или Liquid Glass) */
@@ -1309,7 +1310,7 @@ export async function exportPresetToFile(preset: SettingsPreset): Promise<string
       defaultPath: defaultFileName,
       filters: [
         {
-          name: "Пресет Aura (*.json)",
+          name: `Пресет ${APP_NAME} (*.json)`,
           extensions: ["json"],
         },
       ],
@@ -1341,7 +1342,7 @@ export async function exportAllPresetsToFile(presets: SettingsPreset[]): Promise
       defaultPath: defaultFileName,
       filters: [
         {
-          name: "Пресеты Aura (*.json)",
+          name: `Пресеты ${APP_NAME} (*.json)`,
           extensions: ["json"],
         },
       ],

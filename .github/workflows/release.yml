@@ -1,4 +1,4 @@
-name: "Автоматический релиз Aura"
+name: "Автоматический релиз Aura play"
 run-name: "Релиз ${{ inputs.version_tag != '' && inputs.version_tag || github.ref_name }}"
 
 on:
@@ -75,8 +75,8 @@ jobs:
         with:
           tauriScript: bun run tauri
           tagName: v__VERSION__
-          releaseName: 'Aura v__VERSION__'
-          releaseBody: 'Aura media player: installer and portable build.'
+          releaseName: 'Aura play v__VERSION__'
+          releaseBody: 'Aura play media player: installer and portable build.'
           releaseDraft: false
           prerelease: false
 
@@ -134,7 +134,7 @@ jobs:
 
           Copy-Item "checksums.json" -Destination "Portable-L-MPV/checksums.json" -Force
 
-          $portableZip = "Aura-$tag-portable.zip"
+          $portableZip = "Aura-Play-$tag-portable.zip"
           Write-Host "Создание архива $portableZip..."
           Compress-Archive -Path "Portable-L-MPV/*" -DestinationPath $portableZip -Force
           

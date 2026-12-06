@@ -2,6 +2,7 @@ import React from "react";
 import type { RenderingAndSystemStats } from "./mediaInfoOverlayUtils";
 import { formatBytes } from "./mediaInfoOverlayUtils";
 import { useTranslation } from "../../../i18n/LanguageContext";
+import { APP_NAME } from "../../../utils/auraName";
 
 /**
  * Пропсы секции телеметрии оборудования и рендеринга.
@@ -24,11 +25,11 @@ export const MediaInfoRenderingSection: React.FC<MediaInfoRenderingSectionProps>
   const { dict } = useTranslation();
 
   const cpuText = stats
-    ? `Aura: ${stats.cpu_app_percent.toFixed(1)}% | ${dict.mediaInfoModal.pcLabel}: ${stats.cpu_total_percent.toFixed(1)}%`
+    ? `${APP_NAME}: ${stats.cpu_app_percent.toFixed(1)}% | ${dict.mediaInfoModal.pcLabel}: ${stats.cpu_total_percent.toFixed(1)}%`
     : "—";
 
   const ramText = stats
-    ? `Aura: ${formatBytes(stats.ram_app_bytes)} | ${dict.mediaInfoModal.pcLabel}: ${formatBytes(
+    ? `${APP_NAME}: ${formatBytes(stats.ram_app_bytes)} | ${dict.mediaInfoModal.pcLabel}: ${formatBytes(
         stats.ram_total_used_bytes
       )} / ${formatBytes(stats.ram_total_bytes)}`
     : "—";
@@ -36,12 +37,12 @@ export const MediaInfoRenderingSection: React.FC<MediaInfoRenderingSectionProps>
   const gpuName = stats?.gpu_name || undefined;
   const gpuLoadText =
     stats && stats.gpu_load_available
-      ? `Aura: ${stats.gpu_app_percent.toFixed(1)}% | ${dict.mediaInfoModal.pcLabel}: ${stats.gpu_total_percent.toFixed(1)}%`
+      ? `${APP_NAME}: ${stats.gpu_app_percent.toFixed(1)}% | ${dict.mediaInfoModal.pcLabel}: ${stats.gpu_total_percent.toFixed(1)}%`
       : "—";
   const vramText =
     stats && stats.vram_total_bytes > 0
       ? stats.vram_used_bytes > 0
-        ? `Aura: ${formatBytes(stats.vram_used_bytes)} / ${formatBytes(
+        ? `${APP_NAME}: ${formatBytes(stats.vram_used_bytes)} / ${formatBytes(
             stats.vram_total_bytes
           )}`
         : formatBytes(stats.vram_total_bytes)

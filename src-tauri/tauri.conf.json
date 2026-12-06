@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Aura",
+  "productName": "Aura play",
   "mainBinaryName": "Aura",
   "version": "../package.json",
   "identifier": "io.github.kleenpulse.aura",
@@ -14,7 +14,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Aura",
+        "title": "Aura play",
         "width": 1280,
         "height": 720,
         "minWidth": 560,
@@ -28,7 +28,7 @@
       {
         "label": "mediainfo",
         "create": false,
-        "title": "Aura MediaInfo",
+        "title": "Aura play MediaInfo",
         "width": 655,
         "height": 685,
         "minWidth": 460,
