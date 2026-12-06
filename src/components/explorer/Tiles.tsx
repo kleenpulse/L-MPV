@@ -3,7 +3,7 @@
  * a folder icon; a film shows a frame from a little way in, a song its cover.
  * Pictures and tags load only once a tile is near the screen.
  */
-import { memo, type DragEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { memo, useState, type CSSProperties, type DragEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { Clapperboard, Folder, Music2 } from "lucide-react";
 import { useBatched, useInView, useTile } from "../../hooks/useExplorer";
 import {
@@ -17,6 +17,7 @@ import {
   type LibraryKind,
 } from "../../utils/library";
 import { libraryText } from "../../utils/libraryText";
+import { bandsOf, withoutBands, type Bands } from "../../utils/letterbox";
 import { WatchProgressBar } from "../player/WatchProgressBar";
 import { WatchedCheckIcon } from "../common/WatchedCheckIcon";
 import { PlayingEqualizerBars } from "../common/PlayingEqualizerBars";
@@ -57,9 +58,12 @@ export function Picture({
 }) {
   const square = kind === "audio";
   const url = useTile(kind === "directory" ? null : { path, seconds, width, square }, visible);
+  // A song's cover that was a video thumbnail: shown without the tile's black bands.
+  const [bands, setBands] = useState<{ url: string; value: Bands | null } | null>(null);
+  const trimmed = square && bands && bands.url === url ? (withoutBands(bands.value) as CSSProperties) : undefined;
   return (
     <span className={`explorer-picture ${square ? "explorer-picture--square" : ""} ${className}`} data-state={url ? "ready" : url === null ? "none" : "loading"}>
-      {url ? <img src={url} alt="" draggable={false} decoding="async" /> : <span className="explorer-picture__icon"><KindIcon kind={kind} /></span>}
+      {url ? <img src={url} alt="" draggable={false} decoding="async" style={trimmed} onLoad={square ? (event) => setBands({ url, value: bandsOf(event.currentTarget) }) : undefined} /> : <span className="explorer-picture__icon"><KindIcon kind={kind} /></span>}
     </span>
   );
 }

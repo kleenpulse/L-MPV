@@ -1,0 +1,390 @@
+/* Now Playing (components/player/nowplaying/).
+
+   Fills only: the art lends a tint that colours the field behind everything.
+   Nothing here floats, so nothing casts a shadow. Container queries fit the
+   view to a full window, a narrow one, and the small Float window. */
+
+.now-playing {
+  --np-tint: 96 96 110;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  container-type: size;
+  display: grid;
+  padding: calc(var(--titlebar-height, 40px) + 24px) clamp(20px, 6vw, 88px) 132px;
+  background:
+    radial-gradient(120% 90% at 18% 22%, rgb(var(--np-tint) / 0.36), transparent 62%),
+    radial-gradient(90% 80% at 92% 105%, rgb(var(--np-tint) / 0.16), transparent 70%),
+    /* One step above black: pure black lets the picture mpv draws beneath (a
+       song's cover) show through in window captures and screen recordings. */
+    #010101;
+  color: var(--text-primary, #fff);
+  font-family: var(--font-family);
+  user-select: none;
+  overflow: hidden;
+  animation: np-in 260ms var(--ease-out, ease-out);
+}
+
+@keyframes np-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.now-playing__body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 560px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5cqw, 64px);
+  min-height: 0;
+}
+
+/* ─── Art ───────────────────────────────────────────── */
+
+.np-art-frame {
+  width: min(46cqh, 38cqw, 440px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgb(var(--np-tint) / 0.25);
+}
+
+.np-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: np-in 320ms var(--ease-out, ease-out);
+}
+
+.np-art--made {
+  display: grid;
+  place-items: center;
+}
+
+.np-art__shape {
+  width: 72%;
+  height: 46%;
+  fill: rgba(255, 255, 255, 0.42);
+}
+
+.np-art--made[data-loading] .np-art__shape {
+  opacity: 0;
+}
+
+/* ─── Names ─────────────────────────────────────────── */
+
+.np-info {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.np-names {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.np-title {
+  display: -webkit-box;
+  margin: 0;
+  /* Inner room for the first glyph, pulled back out to keep the edge. */
+  margin-inline: -2px;
+  padding-inline: 2px;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: clamp(22px, 3.6cqw, 42px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.np-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin: 0;
+  font-size: var(--fs-md, 15px);
+  color: var(--text-secondary, rgba(255, 255, 255, 0.72));
+}
+
+.np-sub[data-plain] {
+  font-size: var(--fs-sm, 13px);
+  letter-spacing: 0.04em;
+  color: var(--text-muted, rgba(255, 255, 255, 0.5));
+}
+
+.np-sub__more::before {
+  content: "·";
+  margin-right: 8px;
+  color: var(--text-muted, rgba(255, 255, 255, 0.45));
+}
+
+/* ─── Spectrum and shape ────────────────────────────── */
+
+/* ─── Visualizers (nowplaying/visualizers/) ───────────── */
+
+.np-visual {
+  display: block;
+  pointer-events: none;
+  animation: np-in 420ms var(--ease-out, ease-out);
+}
+
+.np-visual--strip {
+  width: 100%;
+  height: 52px;
+}
+
+/* The island's four bars keep the island's size and sit with the text. */
+.np-visual--strip[data-visual="island"] {
+  width: 64px;
+}
+
+.np-visual--backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The island glow: a liquid of light. The island fogs it with a 12px blur on
+   a card a few hundred pixels wide; across a whole window that much reads as
+   haze, so here the blur only softens the surface into a liquid edge. The
+   canvas runs past the edges so even that never shows a hard side. */
+.np-visual--blur {
+  inset: -8px;
+  width: calc(100% + 16px);
+  height: calc(100% + 16px);
+  filter: blur(2px);
+}
+
+/* Drawn on black, added as light: black adds nothing to the tinted field. */
+.np-visual--screen {
+  mix-blend-mode: screen;
+}
+
+.np-shape {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.np-shape__bars {
+  position: relative;
+  height: 64px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.np-shape__canvas {
+  display: block;
+}
+
+.np-shape__bars[data-loading] .np-shape__canvas {
+  animation: np-breathe 1.4s ease-in-out infinite;
+}
+
+@keyframes np-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.np-shape__hint {
+  position: absolute;
+  top: -26px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.72);
+  font-size: var(--fs-2xs, 11px);
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.np-shape__times {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-xs, 12px);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted, rgba(255, 255, 255, 0.5));
+}
+
+/* ─── Up next ───────────────────────────────────────── */
+
+.np-next {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.np-next__heading {
+  margin: 0 0 2px;
+  font-size: var(--fs-2xs, 11px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted, rgba(255, 255, 255, 0.5));
+}
+
+.np-next__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.np-next__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 10px 6px 6px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-smooth, ease);
+}
+
+.np-next__item:hover,
+.np-next__item:focus-visible {
+  background: rgba(255, 255, 255, 0.07);
+  outline: none;
+}
+
+.np-next__art {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* Without a cover, the song's own colours show behind its note. */
+.np-next__art .explorer-picture[data-state="none"] {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.np-next__names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.np-next__title,
+.np-next__artist {
+  margin-inline: -2px;
+  padding-inline: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.np-next__title {
+  font-size: var(--fs-sm, 13px);
+  font-weight: 600;
+}
+
+.np-next__artist {
+  font-size: var(--fs-2xs, 11px);
+  color: var(--text-muted, rgba(255, 255, 255, 0.5));
+}
+
+.np-next__time {
+  flex: none;
+  font-size: var(--fs-2xs, 11px);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted, rgba(255, 255, 255, 0.5));
+}
+
+/* ─── Smaller windows ───────────────────────────────── */
+
+@container (max-width: 760px) {
+  .now-playing__body {
+    grid-template-columns: minmax(0, 520px);
+    justify-items: center;
+    align-content: center;
+    gap: 22px;
+  }
+
+  .np-art-frame {
+    width: min(34cqh, 56cqw, 320px);
+  }
+
+  .np-info {
+    width: 100%;
+    text-align: center;
+  }
+
+  .np-sub {
+    justify-content: center;
+  }
+
+  .np-visual--strip[data-visual="island"] {
+    margin-inline: auto;
+  }
+
+  .np-next {
+    display: none;
+  }
+}
+
+@container (max-height: 430px) {
+  .np-visual--strip,
+  .np-next {
+    display: none;
+  }
+}
+
+/* The Float window: the art alone, on its tint; Float's own controls do the rest. */
+html[data-float] .now-playing {
+  padding: 12px;
+}
+
+html[data-float] .now-playing__body {
+  grid-template-columns: auto;
+  justify-content: center;
+}
+
+html[data-float] .np-info {
+  display: none;
+}
+
+/* Float is small and sits over other work: the backdrop stays quiet there. */
+html[data-float] .np-visual--backdrop {
+  display: none;
+}
+
+html[data-float] .np-art-frame {
+  width: min(78cqh, 78cqw);
+  border-radius: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .now-playing,
+  .np-visual,
+  .np-art,
+  .np-shape__bars[data-loading] .np-shape__canvas {
+    animation: none;
+  }
+}

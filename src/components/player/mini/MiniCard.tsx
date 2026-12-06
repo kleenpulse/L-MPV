@@ -12,6 +12,7 @@ import { Maximize2, Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
 import { usePlayerProgress, usePlayerState } from "../../../contexts/PlayerStateContext";
 import { useBatched } from "../../../hooks/useExplorer";
 import { clock, metaBatcher, stem } from "../../../utils/library";
+import { songName } from "../../../utils/songName";
 import {
   CARD_WIDTH,
   SONG_CARD_HEIGHT,
@@ -211,8 +212,9 @@ export function MiniCard({ path, paused, aspect, isSong }: { path: string; pause
     }, DOUBLE_CLICK_MS);
   };
 
-  const title = isSong && meta?.title ? meta.title : stem(path);
-  const subtitle = isSong && meta?.artist ? meta.artist : duration > 0 ? `${clock(position)} / ${clock(duration)}` : clock(position);
+  const song = isSong ? songName(path, meta) : null;
+  const title = song ? song.title : stem(path);
+  const subtitle = song?.artist ? song.artist : duration > 0 ? `${clock(position)} / ${clock(duration)}` : clock(position);
   const hint = miniPlayerKeyHint();
 
   const transport = (
