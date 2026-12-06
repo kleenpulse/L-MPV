@@ -8,6 +8,7 @@ import {
 
 import { invoke } from "@tauri-apps/api/core";
 import { AccordionSection } from "../components/AccordionSection";
+import { WindowSizeSection } from "../sections/WindowSizeSection";
 import { ContextMenuSettingsTab } from "./ContextMenuSettingsTab";
 import { SectionHeader } from "../components/SettingBlocks";
 import {
@@ -597,6 +598,8 @@ export function GeneralSettingsTab(props: GeneralSettingsTabProps) {
 
         </div>
       </AccordionSection>
+
+      <WindowSizeSection isOpen={openSections["gen_window"] === true} onToggle={() => toggleSection("gen_window")} />
 
       {/* ── 3. Аудиодорожки и субтитры ── */}
       <AccordionSection

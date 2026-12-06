@@ -77,6 +77,7 @@ import {
 } from "./components/settings/lib/settingsModulePreload";
 import { SettingsPresence } from "./components/settings/SettingsPresence";
 import { APP_NAME } from "./utils/auraName";
+import { useWindowRectMemory, useWindowSizeMode } from "./utils/windowMemory";
 import {
   MediaInfoModalView,
   useMediaInfoModulePreload,
@@ -121,6 +122,9 @@ function App() {
   }, [hasMedia]);
   // Float: the whole window is a small player on top of everything.
   const floating = useFloatMode() && hasMedia;
+  // The window keeps the user's size unless they chose to fit it to each video.
+  const windowFitsVideo = useWindowSizeMode() === "fit";
+  useWindowRectMemory();
   useEffect(() => {
     if (hasMedia) return;
     // One file replacing another leaves a moment with no media; only a real stop ends Float.
@@ -568,6 +572,11 @@ function App() {
   useEffect(() => {
     // Under the mini card the window holds the library; it keeps the size it has.
     if (isMiniPlayer()) return;
+    // Kept at the user's size: a film that does not match it is letterboxed.
+    if (!windowFitsVideo) {
+      if (mediaInfo?.path) revealWindow();
+      return;
+    }
     if (mediaInfo?.path && mediaInfo.width> 0 && mediaInfo.height> 0) {
       const prev = lastSizedVideoRef.current;
       const isNewFile = !prev || prev.path !== mediaInfo.path;
@@ -602,6 +611,7 @@ function App() {
     mediaInfo?.video_track,
     mediaInfo?.video_ready,
     floating,
+    windowFitsVideo,
     resizeWindowForVideo,
     revealWindow,
   ]);
