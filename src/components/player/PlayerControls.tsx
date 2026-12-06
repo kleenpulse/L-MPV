@@ -7,6 +7,7 @@ import { ControlsVisibilityContext } from "./controls/ControlsVisibilityContext"
 import { MorphTooltip } from "./controls/MorphTooltip";
 import { ElasticTimeButton } from "./controls/ElasticTimeButton";
 import { GhostsButton } from "./controls/GhostsButton";
+import { CutsButton } from "./controls/CutsButton";
 import { useTranslation } from "../../i18n/LanguageContext";
 import { showOsd } from "../../hooks/useOsd";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -1052,6 +1053,7 @@ export function PlayerControls({
     <>
     <ElasticTimeButton />
     <GhostsButton />
+    <CutsButton />
     <button
       key="more"
       ref={moreButtonRef}

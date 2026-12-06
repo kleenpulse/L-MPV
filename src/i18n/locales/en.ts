@@ -1000,6 +1000,7 @@ export const en: TranslationDict = {
         speedReset: "Reset speed (1.0x)",
         toggleElasticTime: "Elastic time (off / on)",
         toggleGhosts: "Ghosts (off / on)",
+        cutMark: "Cut files: start a skip / end it here",
         fullscreen: "Fullscreen",
         alwaysOnTop: "Always on top",
         openContextMenu: "Open context menu",

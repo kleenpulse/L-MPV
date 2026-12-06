@@ -7,6 +7,7 @@ import { getDict, getEffectiveLocale } from "../i18n";
 import { playbackPollDelay } from "../utils/playbackPolling";
 import { elasticOnPoll } from "../utils/elasticTime";
 import { ghostsOnPoll } from "../utils/ghosts";
+import { cutsOnPoll } from "../utils/cuts";
 
 export interface PlaylistItem {
   index: number;
@@ -544,6 +545,7 @@ export function PlayerStateProvider({ children }: { children: ReactNode }) {
         if (isCancelled) return;
         elasticOnPoll(dynState);
         ghostsOnPoll(dynState);
+        cutsOnPoll(dynState);
         nextDelay = playbackPollDelay(dynState, hasMediaInfoRef.current);
         
         if (!hasMediaInfoRef.current || dynState.path !== currentPathRef.current) {

@@ -127,6 +127,11 @@ export class GhostRecorder {
     return added;
   }
 
+  /** Jumps seen before `wall` are the player's own doing (a cut moving on), not the viewer's. */
+  quietUntil(wall: number): void {
+    this.armAt = Math.max(this.armAt, wall);
+  }
+
   /** Closes a jump that had no time to settle, for example when the file is left right after it. */
   flush(): boolean {
     return this.gesture ? this.closeGesture() : false;

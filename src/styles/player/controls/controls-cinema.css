@@ -592,6 +592,12 @@
   color: #fff;
 }
 
+/* Several lines of text do not sit in a pill: the ends flatten into corners. */
+.glass-hud-pill.glass-hud-pill--cinema.glass-hud-pill--multiline {
+  padding: 10px 18px 10px 10px;
+  border-radius: 20px;
+}
+
 .glass-hud-pill.glass-hud-pill--cinema .glass-hud-pill__icon-slot {
   background: transparent;
   border: none;
