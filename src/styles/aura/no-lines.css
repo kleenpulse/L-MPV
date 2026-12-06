@@ -139,7 +139,11 @@
     .timeline__pulse,
     .timeline__segment-progress,
     .timeline-preview-card__loading,
-    .color-picker-wheel-thumb
+    .color-picker-wheel-thumb,
+    .explorer-search__panel,
+    .explorer-menu,
+    .explorer-selection,
+    .ui-select__content
   ),
   *:not(.timeline__thumb)::before,
   *::after {

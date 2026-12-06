@@ -234,6 +234,11 @@ pub fn populate_folder_playlist(
     let mut keep_reading = || scan_gate.as_mut().is_none_or(|gate| gate.keep_reading());
     let Some(listing) = list_folder_while(parent, &mut keep_reading) else { return Ok(()); };
 
+    // An opened song queues the songs beside it; anything else queues videos.
+    let same_kind: fn(&str) -> bool = if target_path.extension().and_then(|e| e.to_str())
+        .is_some_and(|e| super::types::is_audio_extension(&e.to_ascii_lowercase())) {
+        super::types::is_audio_extension
+    } else { is_video_extension };
     let mut video_files: Vec<std::path::PathBuf> =
         listing
             .entries
@@ -242,7 +247,7 @@ pub fn populate_folder_playlist(
                 e.is_file
                     && e.extension_lower
                         .as_deref()
-                        .is_some_and(is_video_extension)
+                        .is_some_and(same_kind)
             })
             .map(|e| e.path.clone())
             .collect();

@@ -48,8 +48,12 @@ fn command(ffmpeg: &Path, request: &DecodeRequest<'_>) -> Command {
         // Exact refinement still decodes intervening frames with accurate seeking.
         cmd.args(["-noaccurate_seek", "-skip_frame", "nokey"]);
     }
-    cmd.args(["-ss", &format!("{:.3}", request.seconds), "-i"])
-        .arg(request.path);
+    // Seeking to the start changes nothing for a film, but any input seek drops
+    // a song's attached cover picture, so the start is read without one.
+    if request.seconds > 0.0 {
+        cmd.args(["-ss", &format!("{:.3}", request.seconds)]);
+    }
+    cmd.arg("-i").arg(request.path);
     let filter = preview_filter(request.hdr, request.size);
     cmd.args([
         "-map",

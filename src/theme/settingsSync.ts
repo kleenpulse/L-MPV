@@ -11,6 +11,7 @@ import { parseNavigationPin, readNavigationPin, saveNavigationPin, NAVIGATION_PI
  */
 
 import { invoke } from "@tauri-apps/api/core";
+import { adoptOledDefault } from "./oledDefault";
 import { applyAnimationsFlagToDom } from "../utils/animationUtils";
 import { reportDiagnostic } from "../utils/appLogger";
 import { isVolumeIndicatorEnabled, setVolumeIndicatorEnabled, isVolumeOsdEnabled, setVolumeOsdEnabled } from "../utils/volumeFeedback";
@@ -635,6 +636,9 @@ export async function hydrateUiSettingsFromDisk(): Promise<void> {
       isApplyingHydration = false;
     }
   }
+  // Only once the saved settings are known, so a real choice is never mistaken for the old default.
+  const movedToOled = hydrationSucceeded && adoptOledDefault();
+  if (movedToOled && localSnapshot) localSnapshot = { ...localSnapshot, player_theme: "oled" };
   try {
     applyAllVisualSettings();
   } finally {
@@ -656,7 +660,7 @@ export async function hydrateUiSettingsFromDisk(): Promise<void> {
   }
   if (localSnapshot) {
     queueUiSettingsSnapshot(localSnapshot);
-  } else if (!restored) {
+  } else if (!restored || movedToOled) {
     queueUiSettingsSnapshot(collectCurrentUiSettings());
   }
 }

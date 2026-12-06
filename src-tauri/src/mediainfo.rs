@@ -127,6 +127,39 @@ pub fn find_mediainfo_dll() -> Result<PathBuf, String> {
     ))
 }
 
+/// A few fields of one file, from a quick read (`template` is a MediaInfo
+/// Inform template such as "General;%Duration%"). Used by the Explorer's tiles,
+/// where a full report per file would be far too slow.
+pub fn quick_fields(path: &Path, template: &str) -> Result<String, String> {
+    if !path.is_file() {
+        return Err("MEDIAINFO_NOT_A_FILE".into());
+    }
+    let api = MediaInfoApi::get()?;
+    let wide_path = to_wide(&path.to_string_lossy());
+    let parse_speed = to_wide("ParseSpeed");
+    let fast = to_wide("0");
+    let inform = to_wide("Inform");
+    let wide_template = to_wide(template);
+    // SAFETY: every buffer outlives the calls that read it, and the handle is
+    // closed and deleted on every path out of this block.
+    unsafe {
+        let handle = (api.new_fn)();
+        if handle.is_null() {
+            return Err("MEDIAINFO_HANDLE".into());
+        }
+        (api.option_fn)(handle, parse_speed.as_ptr(), fast.as_ptr());
+        if (api.open_fn)(handle, wide_path.as_ptr()) == 0 {
+            (api.delete_fn)(handle);
+            return Err("MEDIAINFO_OPEN".into());
+        }
+        (api.option_fn)(handle, inform.as_ptr(), wide_template.as_ptr());
+        let text = from_wide_ptr((api.inform_fn)(handle, 0));
+        (api.close_fn)(handle);
+        (api.delete_fn)(handle);
+        Ok(text)
+    }
+}
+
 /// Получение версии библиотеки MediaInfo через вызов C-API функции Option("Info_Version").
 pub fn get_mediainfo_version() -> Result<String, String> {
     let api = MediaInfoApi::get()?;

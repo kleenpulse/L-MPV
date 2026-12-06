@@ -825,6 +825,27 @@ pub async fn get_timeline_storyboard(
     .map_err(|e| e.to_string())?
 }
 
+/// One frame of any local file for the Explorer's tiles, through ffmpeg only:
+/// it reads nothing from the main player, so files that are not playing work.
+pub(crate) fn library_frame(
+    path: &Path,
+    stream: &str,
+    seconds: f64,
+    size: (u32, u32),
+    cancelled: &AtomicBool,
+) -> Result<Vec<u8>, String> {
+    let stopped = AtomicBool::new(false);
+    let running = Mutex::new(None);
+    decoder::extract(
+        &super::heatmap::resolve_ffmpeg_path(),
+        decoder::DecodeRequest { path, stream, seconds, exact: false, hdr: None, size },
+        cancelled,
+        &stopped,
+        &running,
+        Duration::from_secs(20),
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
