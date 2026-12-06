@@ -105,6 +105,8 @@ const { parseAnalysis, sampleMap, peakAhead, onsetAt, onsetsOf } = await import(
 const { createPlayClock } = await import("../src/utils/playClock");
 const { groupLevels, autoGain, easeBar, newGain, REST, GROUPS } = await import("../src/components/player/nowplaying/visualizers/island");
 const { VISUALIZERS, visualizersFor, DEFAULT_CHOICE } = await import("../src/components/player/nowplaying/visualizers");
+const await_ripples = await import("../src/components/player/nowplaying/visualizers/ripples");
+const { skylineOf } = await import("../src/components/player/nowplaying/visualizers/spectrogram");
 
 /** The bytes `song_analysis` answers with: a 16-byte header, the shape, then the map. */
 function packed(fps: number, bands: number, frames: number[][], shape: number[]): ArrayBuffer {
@@ -229,6 +231,49 @@ describe("the visualizer list", () => {
   test("the defaults are the island, one for each place", () => {
     expect(DEFAULT_CHOICE).toEqual({ strip: "island", backdrop: "island-glow" });
     expect(visualizersFor("strip").map((item) => item.id)).toContain("island");
-    expect(visualizersFor("backdrop").map((item) => item.id)).toEqual(["island-glow", "aurora"]);
+    expect(visualizersFor("backdrop").map((item) => item.id)).toEqual(["island-glow", "waterfall", "aurora", "nebula", "ripples", "starfield"]);
+    expect(visualizersFor("strip").slice(0, 3).map((item) => item.id)).toEqual(["island", "horizon", "foresight"]);
+  });
+});
+
+describe("ripples", () => {
+  const { ringFrames, RING_ONSET } = await_ripples;
+  const map = (onset: number[]) => ({ fps: 50, bands: 2, frames: onset.length, data: new Uint8Array(onset.length * 2), onset: Float32Array.from(onset) });
+
+  test("a ring starts on the frame its hit peaks, once", () => {
+    const song = map([0, 0.2, 0.9, 0.5, 0, 0, 0, 0, 0, 0, 0, 0.6, 0.6, 0.1]);
+    expect(ringFrames(song, 0, 13)).toEqual([2, 11]);
+    // Already past frame 2: only the later hit.
+    expect(ringFrames(song, 2, 13)).toEqual([11]);
+  });
+
+  test("hits closer together than the gap make one ring", () => {
+    const song = map([0, 0.9, 0, 0.9, 0, 0, 0, 0, 0, 0, 0.9, 0]);
+    expect(ringFrames(song, 0, 11)).toEqual([1, 10]);
+    // The gap holds across calls, from the last ring made.
+    expect(ringFrames(song, 2, 11, 1)).toEqual([10]);
+  });
+
+  test("hits weaker than the threshold make no ring", () => {
+    expect(ringFrames(map([0, RING_ONSET - 0.01, 0]), 0, 2)).toEqual([]);
+  });
+});
+
+describe("horizon's skyline", () => {
+  test("a song mastered loud still rises and falls across its own range", () => {
+    // Two bands; every frame loud (200 to 240 of 255), as a compressed master is.
+    const frames = 200;
+    const data = new Uint8Array(frames * 2);
+    for (let index = 0; index < frames; index++) data.fill(200 + (index % 5) * 10, index * 2, index * 2 + 2);
+    const { level } = skylineOf(data, 2, frames);
+    expect(Math.min(...level)).toBe(0);
+    expect(Math.max(...level)).toBe(1);
+  });
+
+  test("tone follows where the sound sits, low to high", () => {
+    const data = Uint8Array.from([255, 0, 0, 255]);
+    const { tone } = skylineOf(data, 2, 2);
+    expect(tone[0]).toBe(0);
+    expect(tone[1]).toBe(1);
   });
 });

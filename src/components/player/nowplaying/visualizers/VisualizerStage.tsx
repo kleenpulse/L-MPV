@@ -72,7 +72,7 @@ export function VisualizerStage({
     const fit = () => {
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, placement === "backdrop" ? 1 : 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, placement === "backdrop" ? 1 : 2) * (def.resolution ?? 1);
       if (width <= 0 || height <= 0) return;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -150,10 +150,10 @@ export function VisualizerStage({
     };
   }, [def, placement, clock]);
 
-  // A play, a new song or a new tint wakes a resting loop.
+  // A play, a seek, a new song or a new tint wakes a resting loop (a running one ignores it).
   useEffect(() => {
     wake.current();
-  }, [playing, map, tint]);
+  }, [playing, position, map, tint]);
 
   if (!def) return null;
   // A fresh canvas per visual: a canvas keeps the first kind of context it gave (2D or WebGL).

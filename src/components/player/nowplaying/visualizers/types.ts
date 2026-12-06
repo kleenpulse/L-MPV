@@ -49,6 +49,8 @@ export interface VisualizerDef {
   placement: Placement;
   /** A class for the canvas, for a visual that wants CSS (a blur, a blend). */
   className?: string;
+  /** Draw at this part of the canvas's resolution (soft visuals need less). Default 1. */
+  resolution?: number;
   create(canvas: HTMLCanvasElement): Visual | null;
 }
 

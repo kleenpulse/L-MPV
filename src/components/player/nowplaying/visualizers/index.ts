@@ -7,12 +7,29 @@
 import { useSyncExternalStore } from "react";
 import { AURORA } from "./aurora";
 import { CLASSIC } from "./classic";
+import { FORESIGHT } from "./foresight";
 import { ISLAND_BARS, ISLAND_GLOW } from "./island";
+import { NEBULA } from "./nebula";
+import { RIPPLES } from "./ripples";
+import { HORIZON, WATERFALL } from "./spectrogram";
+import { STARFIELD } from "./starfield";
 import type { Placement, VisualizerDef } from "./types";
 
 export const OFF = "off";
 
-export const VISUALIZERS: readonly VisualizerDef[] = [ISLAND_BARS, ISLAND_GLOW, AURORA, ...CLASSIC];
+/** In the order Settings lists them: the island first, then the ones that see ahead. */
+export const VISUALIZERS: readonly VisualizerDef[] = [
+  ISLAND_BARS,
+  HORIZON,
+  FORESIGHT,
+  ...CLASSIC,
+  ISLAND_GLOW,
+  WATERFALL,
+  AURORA,
+  NEBULA,
+  RIPPLES,
+  STARFIELD,
+];
 
 export const DEFAULT_CHOICE: Record<Placement, string> = { strip: ISLAND_BARS.id, backdrop: ISLAND_GLOW.id };
 const KEYS: Record<Placement, string> = { strip: "aura-np-visual-strip", backdrop: "aura-np-visual-backdrop" };
